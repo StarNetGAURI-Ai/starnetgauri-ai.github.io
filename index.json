@@ -11,5 +11,10 @@
     "catalog": "catalog.json",
     "playlists": "playlists.json",
     "guides": "guides.json"
-  }
+  },
+  "feeds": {
+    "rss": "feed.xml",
+    "json": "feed.json"
+  },
+  "discoveryPage": "https://cccv12-ai.github.io/starnet-gauri-public-api/"
 }
