@@ -1,0 +1,53 @@
+{
+  "apiVersion": "1.0",
+  "metadataUpdatedOn": "2026-11-29",
+  "publisher": "StarNet가우리",
+  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "rights": "© 2026 StarNet가우리. All Rights Reserved.",
+  "name": "StarNet가우리",
+  "alternateName": "StarNet Gauri",
+  "description": {
+    "ko": "소울·팝·힙합·K-pop부터 재즈와 샹송까지, 다양한 장르로 일상의 감정과 이야기를 전합니다. 지친 날의 위로, 다시 시작할 용기, 마음껏 움직이고 싶은 순간. 음악과 이야기로 우리만의 우주를 만들어갑니다.",
+    "en": "Explore soul, pop, hip-hop, K-pop, jazz and chanson — from quiet reflection to the energy of a fresh start. Music and stories that connect us, from Korea to listeners around the world."
+  },
+  "youtubeChannelUrl": "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA",
+  "musicLinksUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/links/",
+  "profiles": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA",
+      "ko": "음악과 영상 · StarNet가우리",
+      "en": "Original music and videos"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/artist/30EiXH0W9bBQydKeZxzG2O",
+      "ko": "발매 음원 듣기",
+      "en": "Listen to released music"
+    },
+    {
+      "name": "Apple Music",
+      "url": "https://music.apple.com/us/artist/starnet%EA%B0%80%EC%9A%B0%EB%A6%AC/1849487655",
+      "ko": "앨범과 싱글 듣기",
+      "en": "Explore albums and singles"
+    },
+    {
+      "name": "Amazon Music",
+      "url": "https://music.amazon.in/artists/B0FY8H8B3W/starnet%EA%B0%80%EC%9A%B0%EB%A6%AC",
+      "ko": "앨범과 싱글 · 지역에 따라 이용 조건이 달라요",
+      "en": "Albums and singles · availability varies by region"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@starnetgauri",
+      "ko": "짧게 만나는 StarNet가우리",
+      "en": "Short-form moments from StarNet Gauri"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/StarNet_gauri/",
+      "ko": "음악과 소식 · @StarNet_gauri",
+      "en": "Music and updates · @StarNet_gauri"
+    }
+  ]
+}

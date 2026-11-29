@@ -1,0 +1,15 @@
+{
+  "apiVersion": "1.0",
+  "metadataUpdatedOn": "2026-11-29",
+  "publisher": "StarNet가우리",
+  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "rights": "© 2026 StarNet가우리. All Rights Reserved.",
+  "documentationUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/music-data/",
+  "openApiUrl": "openapi.json",
+  "endpoints": {
+    "artist": "artist.json",
+    "catalog": "catalog.json",
+    "playlists": "playlists.json",
+    "guides": "guides.json"
+  }
+}

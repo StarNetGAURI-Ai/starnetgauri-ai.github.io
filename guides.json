@@ -1,0 +1,54 @@
+{
+  "apiVersion": "1.0",
+  "metadataUpdatedOn": "2026-11-29",
+  "publisher": "StarNet가우리",
+  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "rights": "© 2026 StarNet가우리. All Rights Reserved.",
+  "scope": "Editorial listening suggestions based on published song stories.",
+  "guides": [
+    {
+      "id": "hard-day",
+      "title": {
+        "ko": "힘든 하루 끝에 듣는 위로의 노래",
+        "en": "Songs for the end of a hard day"
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/hard-day/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/hard-day/"
+      },
+      "featuredVideoIds": [
+        "still-here",
+        "born-to-feel"
+      ]
+    },
+    {
+      "id": "fresh-start",
+      "title": {
+        "ko": "다시 시작하고 싶은 날 듣는 노래",
+        "en": "Original songs for a fresh start"
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/fresh-start/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/fresh-start/"
+      },
+      "featuredVideoIds": [
+        "love-your-fate",
+        "still-here"
+      ]
+    },
+    {
+      "id": "feel-good",
+      "title": {
+        "ko": "기분 전환이 필요할 때 듣는 K-pop 댄스곡",
+        "en": "An original K-pop dance pick for a mood change"
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/feel-good/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/feel-good/"
+      },
+      "featuredVideoIds": [
+        "just-watch"
+      ]
+    }
+  ]
+}

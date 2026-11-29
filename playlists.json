@@ -1,0 +1,57 @@
+{
+  "apiVersion": "1.0",
+  "metadataUpdatedOn": "2026-11-29",
+  "publisher": "StarNet가우리",
+  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "rights": "© 2026 StarNet가우리. All Rights Reserved.",
+  "playlists": [
+    {
+      "id": "start",
+      "title": {
+        "ko": "처음 만나는 StarNet가우리",
+        "en": "Start here: five original songs"
+      },
+      "description": {
+        "ko": "어디서 시작할지 모르겠다면. 서로 다른 마음을 담은 다섯 곡을 한자리에서 만나봐.",
+        "en": "New to StarNet Gauri? Meet five original songs, from reflection to a burst of K-pop energy."
+      },
+      "listenUrl": "https://www.youtube.com/playlist?list=PLFhDbFC5KlZ0"
+    },
+    {
+      "id": "kpop",
+      "title": {
+        "ko": "내 리듬대로 움직이고 싶은 날",
+        "en": "Move to your own rhythm"
+      },
+      "description": {
+        "ko": "StarNetGAURI K-POP. 오늘은 볼륨을 올리고 내 기분을 따라가 봐.",
+        "en": "StarNetGAURI K-POP. Turn it up and follow your mood."
+      },
+      "listenUrl": "https://www.youtube.com/playlist?list=PLVlekQFNBwPRneBqZB-4comPwUFl4Lg21"
+    },
+    {
+      "id": "jazz",
+      "title": {
+        "ko": "하루 끝, 조금 천천히",
+        "en": "Slow down at the end of the day"
+      },
+      "description": {
+        "ko": "MIDNIGHT JAZZ LOUNGE. 밤의 음악을 찾고 있다면 여기서 골라봐.",
+        "en": "MIDNIGHT JAZZ LOUNGE. Find your soundtrack for the evening."
+      },
+      "listenUrl": "https://www.youtube.com/playlist?list=PLVlekQFNBwPRsXcnMcuoyVMm0ZjEHi_oN"
+    },
+    {
+      "id": "vibes",
+      "title": {
+        "ko": "지금은, 기분 전환",
+        "en": "Time for a change of mood"
+      },
+      "description": {
+        "ko": "GAURI CRAZY VIBES. 익숙한 하루에 다른 바이브를 더해봐.",
+        "en": "GAURI CRAZY VIBES. Bring a different vibe to an ordinary day."
+      },
+      "listenUrl": "https://www.youtube.com/playlist?list=PLVlekQFNBwPTolGxnRLiD9r5Di2boJNmM"
+    }
+  ]
+}
