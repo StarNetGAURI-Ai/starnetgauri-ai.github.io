@@ -36,3 +36,7 @@ Original music for real-life feelings — K-pop, hip-hop, soul, pop, jazz and ch
 Public read-only metadata. HTTP GET, JSON and cross-origin reads were verified on 2026-11-29. This is a selected catalogue, not the entire archive. The mirror is a separately published snapshot; updates are not automatically synchronized from the official website. No audio files or music redistribution licence are granted. Listening suggestions are artist-authored.
 
 © 2026 StarNet가우리. All Rights Reserved.
+## Make a video with our music · 내 영상에 우리 음악 쓰기
+Make a personal video with existing StarNet Gauri CapCut templates. Start with one photo or an 11-clip story. Template and audio use follows the conditions shown in CapCut.
+- [Open the creator page in English](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/create/?utm_source=github_readme)
+- [한글 템플릿 안내와 공유 문구](https://starnet-gauri-music.workspace-676069.chatgpt.site/create/?utm_source=github_readme)
