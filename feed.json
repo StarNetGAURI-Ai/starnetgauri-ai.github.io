@@ -1,13 +1,52 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "StarNet Gauri · Featured Original Music",
-  "home_page_url": "https://cccv12-ai.github.io/starnet-gauri-public-api/",
-  "feed_url": "https://cccv12-ai.github.io/starnet-gauri-public-api/feed.json",
-  "description": "Selected original songs and artist-authored stories. Listening links only; no audio files.",
+  "home_page_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/press/",
+  "feed_url": "https://starnetgauri-ai.github.io/feed.json",
+  "description": "Selected original songs and artist-authored stories. Listening links only.",
   "language": "en",
   "items": [
     {
-      "id": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/still-here/",
+      "id": "https://www.youtube.com/watch?v=syP9ubX0uI4",
+      "url": "https://www.youtube.com/watch?v=syP9ubX0uI4",
+      "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/",
+      "title": "WHAT REMAINS",
+      "content_text": "A song about the feelings left after love fades.\n\n사랑이 흐려진 뒤에도 남아 있는 마음을 담은 곡.",
+      "authors": [
+        {
+          "name": "StarNet가우리",
+          "url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
+      "url": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
+      "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/",
+      "title": "THE LAST CONFESSION",
+      "content_text": "A song about identity and the parts of ourselves we keep hidden.\n\n자신의 정체성과 쉽게 드러내지 못하는 마음을 돌아보는 곡.",
+      "authors": [
+        {
+          "name": "StarNet가우리",
+          "url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+      "url": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+      "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/",
+      "title": "No Need To Prove",
+      "content_text": "Korean hip-hop about quiet resilience and no longer needing to prove yourself.\n\n더는 나를 증명하려 애쓰지 않는 마음과 조용한 버팀을 담은 한국어 힙합.",
+      "authors": [
+        {
+          "name": "StarNet가우리",
+          "url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.youtube.com/watch?v=4cz-s9sQvoY",
       "url": "https://www.youtube.com/watch?v=4cz-s9sQvoY",
       "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/still-here/",
       "title": "Still Here (English Ver.)",
@@ -20,7 +59,7 @@
       ]
     },
     {
-      "id": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/just-watch/",
+      "id": "https://www.youtube.com/watch?v=7HHBTNx-eQA",
       "url": "https://www.youtube.com/watch?v=7HHBTNx-eQA",
       "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/just-watch/",
       "title": "JUST WATCH",
@@ -33,7 +72,7 @@
       ]
     },
     {
-      "id": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/love-your-fate/",
+      "id": "https://www.youtube.com/watch?v=F7tSjMcrOp8",
       "url": "https://www.youtube.com/watch?v=F7tSjMcrOp8",
       "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/love-your-fate/",
       "title": "LOVE YOUR FATE",
@@ -46,7 +85,7 @@
       ]
     },
     {
-      "id": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/born-to-feel/",
+      "id": "https://www.youtube.com/watch?v=hAaqn2iAZ1s",
       "url": "https://www.youtube.com/watch?v=hAaqn2iAZ1s",
       "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/born-to-feel/",
       "title": "Born to Feel",
@@ -59,7 +98,7 @@
       ]
     },
     {
-      "id": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/fireborn/",
+      "id": "https://www.youtube.com/watch?v=0UmdSvkP8t0",
       "url": "https://www.youtube.com/watch?v=0UmdSvkP8t0",
       "external_url": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/fireborn/",
       "title": "Fireborn",

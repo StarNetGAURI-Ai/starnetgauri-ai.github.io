@@ -1,0 +1,145 @@
+{
+  "apiVersion": "1.1",
+  "metadataUpdatedOn": "2026-12-03",
+  "publisher": "StarNet가우리",
+  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "rights": "© 2026 StarNet가우리. All Rights Reserved.",
+  "mediaKitUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/press/",
+  "artist": {
+    "name": "StarNet가우리",
+    "alternateName": "StarNet Gauri",
+    "creatorName": "Gauri",
+    "origin": "South Korea",
+    "languages": [
+      "ko",
+      "en",
+      "ja"
+    ],
+    "youtubeChannelUrl": "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA"
+  },
+  "biography": {
+    "en": "StarNet Gauri / StarNet가우리 is an independent music project from South Korea. Its songs explore everyday feelings, resilience and the things people find hard to say, across pop, soul and hip-hop. The project releases Korean- and English-language music, with Japanese-language releases as well.",
+    "ko": "StarNet가우리는 한국에서 시작한 독립 음악 프로젝트입니다. 팝·소울·힙합을 넘나들며 일상의 감정, 버티는 마음, 쉽게 꺼내지 못한 이야기를 노래합니다. 한국어와 영어 음악을 중심으로 일본어 곡도 선보입니다."
+  },
+  "production": {
+    "en": "Recordings and vocals are generated using Suno; lyrics and creative direction are developed by Gauri in collaboration with ChatGPT.",
+    "ko": "녹음 음원과 보컬은 Suno로 생성하며, 가사와 창작 방향은 가우리가 ChatGPT와 협업해 개발합니다."
+  },
+  "selectedTracks": [
+    {
+      "id": "what-remains",
+      "title": "WHAT REMAINS",
+      "publicTitle": "WHAT REMAINS | When Love Fades, What Stays?",
+      "listenUrl": "https://www.youtube.com/watch?v=syP9ubX0uI4",
+      "language": "en",
+      "durationSeconds": 191,
+      "genres": [
+        "Pop",
+        "Soul"
+      ],
+      "story": {
+        "en": "A song about the feelings left after love fades.",
+        "ko": "사랑이 흐려진 뒤에도 남아 있는 마음을 담은 곡."
+      },
+      "listeningSuggestion": {
+        "en": "For a quiet evening or the long way home.",
+        "ko": "조용한 밤, 집으로 돌아가는 길에."
+      },
+      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+    },
+    {
+      "id": "the-last-confession",
+      "title": "THE LAST CONFESSION",
+      "publicTitle": "THE LAST CONFESSION",
+      "listenUrl": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
+      "language": "en",
+      "durationSeconds": 268,
+      "story": {
+        "en": "A song about identity and the parts of ourselves we keep hidden.",
+        "ko": "자신의 정체성과 쉽게 드러내지 못하는 마음을 돌아보는 곡."
+      },
+      "listeningSuggestion": {
+        "en": "For the moment you want to stop hiding how you feel.",
+        "ko": "마음속 이야기를 꺼내고 싶은 순간에."
+      },
+      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+    },
+    {
+      "id": "no-need-to-prove",
+      "title": "No Need To Prove",
+      "publicTitle": "증명은 끝났어 / No Need To Prove",
+      "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+      "alternateListenUrl": "https://soundcloud.com/starnetgauri/no-need-to-prove",
+      "language": "ko",
+      "genres": [
+        "Hip-hop"
+      ],
+      "story": {
+        "en": "Korean hip-hop about quiet resilience and no longer needing to prove yourself.",
+        "ko": "더는 나를 증명하려 애쓰지 않는 마음과 조용한 버팀을 담은 한국어 힙합."
+      },
+      "listeningSuggestion": {
+        "en": "For finding your own footing after a hard day.",
+        "ko": "힘든 하루 뒤, 내 중심을 되찾고 싶을 때."
+      },
+      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+    }
+  ],
+  "japaneseListeningReference": {
+    "title": "風に乗る歌",
+    "language": "ja",
+    "listenUrl": "https://www.youtube.com/playlist?list=OLAK5uy_kwIqnZKXNnureRRDMW16lOMWjloiydFoQ"
+  },
+  "officialLinks": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA",
+      "ko": "음악과 영상 · StarNet가우리",
+      "en": "Original music and videos"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/artist/30EiXH0W9bBQydKeZxzG2O",
+      "ko": "발매 음원 듣기",
+      "en": "Listen to released music"
+    },
+    {
+      "name": "Apple Music",
+      "url": "https://music.apple.com/us/artist/starnet%EA%B0%80%EC%9A%B0%EB%A6%AC/1849487655",
+      "ko": "앨범과 싱글 듣기",
+      "en": "Explore albums and singles"
+    },
+    {
+      "name": "Amazon Music",
+      "url": "https://music.amazon.in/artists/B0FY8H8B3W/starnet%EA%B0%80%EC%9A%B0%EB%A6%AC",
+      "ko": "앨범과 싱글 · 지역에 따라 이용 조건이 달라요",
+      "en": "Albums and singles · availability varies by region"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@starnetgauri",
+      "ko": "짧게 만나는 StarNet가우리",
+      "en": "Short-form moments from StarNet Gauri"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/StarNet_gauri/",
+      "ko": "음악과 소식 · @StarNet_gauri",
+      "en": "Music and updates · @StarNet_gauri"
+    },
+    {
+      "name": "SoundCloud",
+      "url": "https://soundcloud.com/starnetgauri",
+      "ko": "원곡과 음악 소식 · StarNet Gauri",
+      "en": "Original songs and music updates"
+    },
+    {
+      "name": "Suno",
+      "url": "https://suno.com/@starnetgauri",
+      "ko": "오리지널 곡과 창작 프로필 · @starnetgauri",
+      "en": "Original songs and creator profile · @starnetgauri"
+    }
+  ],
+  "usageNote": "Public artist information and listening links. Audio files, broadcast permission and a music-use licence are not provided by this feed.",
+  "metadataUpdatedAt": "2026-12-02T13:36:08.022824Z"
+}

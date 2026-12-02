@@ -1,6 +1,6 @@
 {
-  "apiVersion": "1.0",
-  "metadataUpdatedOn": "2026-11-29",
+  "apiVersion": "1.1",
+  "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
   "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
@@ -48,6 +48,53 @@
       },
       "featuredVideoIds": [
         "just-watch"
+      ]
+    },
+    {
+      "id": "emotional-kpop",
+      "title": {
+        "ko": "감성 K-pop 추천 · 한국어 힙합과 댄스곡 고르기",
+        "en": "Emotional K-pop picks · Korean hip-hop and dance music"
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/emotional-kpop/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/emotional-kpop/"
+      },
+      "featuredVideoIds": [
+        "no-need-to-prove",
+        "just-watch"
+      ]
+    },
+    {
+      "id": "ai-original-soundtracks",
+      "title": {
+        "ko": "AI 오리지널 사운드트랙 · 곡 이야기와 제작 과정",
+        "en": "AI original soundtracks · Song stories and the creative process"
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/ai-original-soundtracks/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/ai-original-soundtracks/"
+      },
+      "featuredVideoIds": [
+        "what-remains",
+        "the-last-confession",
+        "no-need-to-prove"
+      ]
+    },
+    {
+      "id": "drive",
+      "title": {
+        "ko": "집으로 돌아가는 긴 밤을 위한 음악",
+        "en": "Songs for the long way home"
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/drive/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/drive/"
+      },
+      "featuredVideoIds": [
+        "what-remains",
+        "the-last-confession",
+        "no-need-to-prove"
       ]
     }
   ]

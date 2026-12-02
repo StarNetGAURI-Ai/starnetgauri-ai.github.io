@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "StarNet Gauri Public Music Metadata",
-    "version": "1.0.0",
+    "version": "1.1.1",
     "description": "Read-only public metadata and listening links. No audio files or playback entitlement are provided."
   },
   "servers": [
     {
-      "url": ".",
-      "description": "Current public data mirror"
+      "url": "https://starnetgauri-ai.github.io",
+      "description": "Public metadata mirror · StarNetGAURI-Ai"
     }
   ],
   "security": [],
@@ -92,6 +92,51 @@
                           "en"
                         ]
                       }
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "alternateNames": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "sameAs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "image": {
+                      "type": "string"
+                    },
+                    "mediaKitUrl": {
+                      "type": "string"
+                    },
+                    "origin": {
+                      "type": "string"
+                    },
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "production": {
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ko": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en",
+                        "ko"
+                      ]
                     }
                   },
                   "required": [
@@ -105,7 +150,15 @@
                     "description",
                     "youtubeChannelUrl",
                     "musicLinksUrl",
-                    "profiles"
+                    "profiles",
+                    "id",
+                    "alternateNames",
+                    "sameAs",
+                    "image",
+                    "mediaKitUrl",
+                    "origin",
+                    "languages",
+                    "production"
                   ]
                 }
               }
@@ -210,50 +263,68 @@
                           "title": {
                             "type": "string"
                           },
+                          "publicTitle": {
+                            "type": "string"
+                          },
                           "listenUrl": {
                             "type": "string"
                           },
-                          "storyUrl": {
+                          "language": {
                             "type": "string"
+                          },
+                          "durationSeconds": {
+                            "type": "integer"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
                           },
                           "story": {
                             "type": "object",
                             "properties": {
-                              "ko": {
+                              "en": {
                                 "type": "string"
                               },
-                              "en": {
+                              "ko": {
                                 "type": "string"
                               }
                             },
                             "required": [
-                              "ko",
-                              "en"
+                              "en",
+                              "ko"
                             ]
                           },
                           "listeningSuggestion": {
                             "type": "object",
                             "properties": {
-                              "ko": {
+                              "en": {
                                 "type": "string"
                               },
-                              "en": {
+                              "ko": {
                                 "type": "string"
                               }
                             },
                             "required": [
-                              "ko",
-                              "en"
+                              "en",
+                              "ko"
                             ]
+                          },
+                          "storyUrl": {
+                            "type": "string"
+                          },
+                          "alternateListenUrl": {
+                            "type": "string"
                           }
                         },
                         "required": [
                           "id",
                           "title",
                           "listenUrl",
-                          "storyUrl",
                           "story",
-                          "listeningSuggestion"
+                          "listeningSuggestion",
+                          "storyUrl"
                         ]
                       }
                     }
@@ -353,6 +424,99 @@
                           "listenUrl"
                         ]
                       }
+                    },
+                    "websiteSelections": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "object",
+                            "properties": {
+                              "ko": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ko",
+                              "en"
+                            ]
+                          },
+                          "description": {
+                            "type": "object",
+                            "properties": {
+                              "ko": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ko",
+                              "en"
+                            ]
+                          },
+                          "url": {
+                            "type": "object",
+                            "properties": {
+                              "ko": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ko",
+                              "en"
+                            ]
+                          },
+                          "scope": {
+                            "type": "string"
+                          },
+                          "tracks": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "listenUrl": {
+                                  "type": "string"
+                                },
+                                "storyUrl": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "title",
+                                "listenUrl",
+                                "storyUrl"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "description",
+                          "url",
+                          "scope",
+                          "tracks"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -361,7 +525,8 @@
                     "publisher",
                     "website",
                     "rights",
-                    "playlists"
+                    "playlists",
+                    "websiteSelections"
                   ]
                 }
               }
@@ -417,13 +582,62 @@
                         },
                         "guides": {
                           "type": "string"
+                        },
+                        "media": {
+                          "type": "string"
                         }
                       },
                       "required": [
                         "artist",
                         "catalog",
                         "playlists",
-                        "guides"
+                        "guides",
+                        "media"
+                      ]
+                    },
+                    "mediaKitUrl": {
+                      "type": "string"
+                    },
+                    "feeds": {
+                      "type": "object",
+                      "properties": {
+                        "rss": {
+                          "type": "string"
+                        },
+                        "json": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "rss",
+                        "json"
+                      ]
+                    },
+                    "discovery": {
+                      "type": "object",
+                      "properties": {
+                        "apisJson": {
+                          "type": "string"
+                        },
+                        "websub": {
+                          "type": "object",
+                          "properties": {
+                            "hub": {
+                              "type": "string"
+                            },
+                            "topic": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "hub",
+                            "topic"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "apisJson",
+                        "websub"
                       ]
                     }
                   },
@@ -435,7 +649,10 @@
                     "rights",
                     "documentationUrl",
                     "openApiUrl",
-                    "endpoints"
+                    "endpoints",
+                    "mediaKitUrl",
+                    "feeds",
+                    "discovery"
                   ]
                 }
               }
@@ -536,6 +753,253 @@
                     "rights",
                     "scope",
                     "guides"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media.json": {
+      "get": {
+        "operationId": "getStarNetMedia",
+        "summary": "Artist media kit, production credits and selected listening links",
+        "responses": {
+          "200": {
+            "description": "Public read-only JSON metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiVersion": {
+                      "type": "string"
+                    },
+                    "metadataUpdatedOn": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "website": {
+                      "type": "string"
+                    },
+                    "rights": {
+                      "type": "string"
+                    },
+                    "mediaKitUrl": {
+                      "type": "string"
+                    },
+                    "artist": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "alternateName": {
+                          "type": "string"
+                        },
+                        "creatorName": {
+                          "type": "string"
+                        },
+                        "origin": {
+                          "type": "string"
+                        },
+                        "languages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "youtubeChannelUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "alternateName",
+                        "creatorName",
+                        "origin",
+                        "languages",
+                        "youtubeChannelUrl"
+                      ]
+                    },
+                    "biography": {
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ko": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en",
+                        "ko"
+                      ]
+                    },
+                    "production": {
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ko": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en",
+                        "ko"
+                      ]
+                    },
+                    "selectedTracks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "publicTitle": {
+                            "type": "string"
+                          },
+                          "listenUrl": {
+                            "type": "string"
+                          },
+                          "language": {
+                            "type": "string"
+                          },
+                          "durationSeconds": {
+                            "type": "integer"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "story": {
+                            "type": "object",
+                            "properties": {
+                              "en": {
+                                "type": "string"
+                              },
+                              "ko": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "en",
+                              "ko"
+                            ]
+                          },
+                          "listeningSuggestion": {
+                            "type": "object",
+                            "properties": {
+                              "en": {
+                                "type": "string"
+                              },
+                              "ko": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "en",
+                              "ko"
+                            ]
+                          },
+                          "storyUrl": {
+                            "type": "string"
+                          },
+                          "alternateListenUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "publicTitle",
+                          "listenUrl",
+                          "language",
+                          "story",
+                          "listeningSuggestion",
+                          "storyUrl"
+                        ]
+                      }
+                    },
+                    "japaneseListeningReference": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        },
+                        "listenUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "language",
+                        "listenUrl"
+                      ]
+                    },
+                    "officialLinks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "ko": {
+                            "type": "string"
+                          },
+                          "en": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "url",
+                          "ko",
+                          "en"
+                        ]
+                      }
+                    },
+                    "usageNote": {
+                      "type": "string"
+                    },
+                    "metadataUpdatedAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "apiVersion",
+                    "metadataUpdatedOn",
+                    "publisher",
+                    "website",
+                    "rights",
+                    "mediaKitUrl",
+                    "artist",
+                    "biography",
+                    "production",
+                    "selectedTracks",
+                    "japaneseListeningReference",
+                    "officialLinks",
+                    "usageNote",
+                    "metadataUpdatedAt"
                   ]
                 }
               }

@@ -1,6 +1,6 @@
 {
-  "apiVersion": "1.0",
-  "metadataUpdatedOn": "2026-11-29",
+  "apiVersion": "1.1",
+  "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
   "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
@@ -48,6 +48,53 @@
       "url": "https://www.instagram.com/StarNet_gauri/",
       "ko": "음악과 소식 · @StarNet_gauri",
       "en": "Music and updates · @StarNet_gauri"
+    },
+    {
+      "name": "SoundCloud",
+      "url": "https://soundcloud.com/starnetgauri",
+      "ko": "원곡과 음악 소식 · StarNet Gauri",
+      "en": "Original songs and music updates"
+    },
+    {
+      "name": "Suno",
+      "url": "https://suno.com/@starnetgauri",
+      "ko": "오리지널 곡과 창작 프로필 · @starnetgauri",
+      "en": "Original songs and creator profile · @starnetgauri"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/StarNetGAURI-Ai",
+      "ko": "공식 공개 음악 정보 · StarNetGAURI-Ai",
+      "en": "Official public music information · StarNetGAURI-Ai"
     }
-  ]
+  ],
+  "id": "https://starnet-gauri-music.workspace-676069.chatgpt.site/#artist",
+  "alternateNames": [
+    "StarNet Gauri",
+    "starnetgauri"
+  ],
+  "sameAs": [
+    "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA",
+    "https://open.spotify.com/artist/30EiXH0W9bBQydKeZxzG2O",
+    "https://music.apple.com/us/artist/starnet%EA%B0%80%EC%9A%B0%EB%A6%AC/1849487655",
+    "https://music.amazon.in/artists/B0FY8H8B3W/starnet%EA%B0%80%EC%9A%B0%EB%A6%AC",
+    "https://www.tiktok.com/@starnetgauri",
+    "https://www.instagram.com/StarNet_gauri/",
+    "https://soundcloud.com/starnetgauri",
+    "https://suno.com/@starnetgauri",
+    "https://github.com/StarNetGAURI-Ai",
+    "https://www.lunarboommusic.com/music/ai-music-artists/starnet-starnet-gauri"
+  ],
+  "image": "https://starnet-gauri-music.workspace-676069.chatgpt.site/assets/identity/artist-avatar.jpg",
+  "mediaKitUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/press/",
+  "origin": "South Korea",
+  "languages": [
+    "ko",
+    "en",
+    "ja"
+  ],
+  "production": {
+    "en": "Recordings and vocals are generated using Suno; lyrics and creative direction are developed by Gauri in collaboration with ChatGPT.",
+    "ko": "녹음 음원과 보컬은 Suno로 생성하며, 가사와 창작 방향은 가우리가 ChatGPT와 협업해 개발합니다."
+  }
 }

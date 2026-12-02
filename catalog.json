@@ -1,6 +1,6 @@
 {
-  "apiVersion": "1.0",
-  "metadataUpdatedOn": "2026-11-29",
+  "apiVersion": "1.1",
+  "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
   "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
@@ -153,6 +153,64 @@
     }
   ],
   "featuredVideos": [
+    {
+      "id": "what-remains",
+      "title": "WHAT REMAINS",
+      "publicTitle": "WHAT REMAINS | When Love Fades, What Stays?",
+      "listenUrl": "https://www.youtube.com/watch?v=syP9ubX0uI4",
+      "language": "en",
+      "durationSeconds": 191,
+      "genres": [
+        "Pop",
+        "Soul"
+      ],
+      "story": {
+        "en": "A song about the feelings left after love fades.",
+        "ko": "사랑이 흐려진 뒤에도 남아 있는 마음을 담은 곡."
+      },
+      "listeningSuggestion": {
+        "en": "For a quiet evening or the long way home.",
+        "ko": "조용한 밤, 집으로 돌아가는 길에."
+      },
+      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+    },
+    {
+      "id": "the-last-confession",
+      "title": "THE LAST CONFESSION",
+      "publicTitle": "THE LAST CONFESSION",
+      "listenUrl": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
+      "language": "en",
+      "durationSeconds": 268,
+      "story": {
+        "en": "A song about identity and the parts of ourselves we keep hidden.",
+        "ko": "자신의 정체성과 쉽게 드러내지 못하는 마음을 돌아보는 곡."
+      },
+      "listeningSuggestion": {
+        "en": "For the moment you want to stop hiding how you feel.",
+        "ko": "마음속 이야기를 꺼내고 싶은 순간에."
+      },
+      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+    },
+    {
+      "id": "no-need-to-prove",
+      "title": "No Need To Prove",
+      "publicTitle": "증명은 끝났어 / No Need To Prove",
+      "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+      "alternateListenUrl": "https://soundcloud.com/starnetgauri/no-need-to-prove",
+      "language": "ko",
+      "genres": [
+        "Hip-hop"
+      ],
+      "story": {
+        "en": "Korean hip-hop about quiet resilience and no longer needing to prove yourself.",
+        "ko": "더는 나를 증명하려 애쓰지 않는 마음과 조용한 버팀을 담은 한국어 힙합."
+      },
+      "listeningSuggestion": {
+        "en": "For finding your own footing after a hard day.",
+        "ko": "힘든 하루 뒤, 내 중심을 되찾고 싶을 때."
+      },
+      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+    },
     {
       "id": "still-here",
       "title": "Still Here (English Ver.)",

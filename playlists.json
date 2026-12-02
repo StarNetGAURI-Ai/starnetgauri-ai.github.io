@@ -1,6 +1,6 @@
 {
-  "apiVersion": "1.0",
-  "metadataUpdatedOn": "2026-11-29",
+  "apiVersion": "1.1",
+  "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
   "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
@@ -20,12 +20,12 @@
     {
       "id": "kpop",
       "title": {
-        "ko": "내 리듬대로 움직이고 싶은 날",
-        "en": "Move to your own rhythm"
+        "ko": "기분 전환 K-pop 댄스 | 신나는 음악 · StarNet가우리",
+        "en": "Feel-good K-pop dance · StarNet Gauri"
       },
       "description": {
-        "ko": "StarNetGAURI K-POP. 오늘은 볼륨을 올리고 내 기분을 따라가 봐.",
-        "en": "StarNetGAURI K-POP. Turn it up and follow your mood."
+        "ko": "기분 전환이 필요한 날 듣는 StarNet가우리 K-pop 댄스. OVERTHINK LESS, RIGHT NOW, Fire On The Floor로 시작해봐.",
+        "en": "K-pop dance for a change of mood, opening with OVERTHINK LESS, RIGHT NOW and Fire On The Floor."
       },
       "listenUrl": "https://www.youtube.com/playlist?list=PLVlekQFNBwPRneBqZB-4comPwUFl4Lg21"
     },
@@ -52,6 +52,134 @@
         "en": "GAURI CRAZY VIBES. Bring a different vibe to an ordinary day."
       },
       "listenUrl": "https://www.youtube.com/playlist?list=PLVlekQFNBwPTolGxnRLiD9r5Di2boJNmM"
+    },
+    {
+      "id": "drive",
+      "title": {
+        "ko": "감성 드라이브 음악 | Night Drive · StarNet가우리",
+        "en": "Night drive music · StarNet Gauri"
+      },
+      "description": {
+        "ko": "WHAT REMAINS, THE LAST CONFESSION, No Need To Prove로 이어지는 밤의 감상 재생목록.",
+        "en": "A late-night listening sequence opening with WHAT REMAINS, THE LAST CONFESSION and No Need To Prove."
+      },
+      "listenUrl": "https://www.youtube.com/playlist?list=PLVlekQFNBwPRcGJOVTy2UhiS3Zww5P26F"
+    },
+    {
+      "id": "comfort",
+      "title": {
+        "ko": "퇴근길 위로 노래 | 하루 끝 감성 음악 · StarNet가우리",
+        "en": "Songs for the way home · StarNet Gauri"
+      },
+      "description": {
+        "ko": "Still Here, Born to Feel, LOVE YOUR FATE, No Need To Prove. 하루를 마친 나에게 건네는 네 곡.",
+        "en": "Still Here, Born to Feel, LOVE YOUR FATE and No Need To Prove: four songs for the end of a hard day."
+      },
+      "listenUrl": "https://www.youtube.com/playlist?list=PLIRDMi7ByYfk"
+    }
+  ],
+  "websiteSelections": [
+    {
+      "id": "drive",
+      "title": {
+        "ko": "야간 드라이브 플레이리스트",
+        "en": "Night drive playlist"
+      },
+      "description": {
+        "ko": "사랑 뒤에 남은 마음에서 시작해, 꺼내지 못한 이야기와 내 중심을 되찾는 마음으로. 집으로 돌아가는 길을 떠올리며 고른 세 곡이야.",
+        "en": "Three original songs for the long way home: feelings after love, a story kept hidden, and the thought of finding your own footing."
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/drive/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/drive/"
+      },
+      "scope": "Editorial sequence on the artist website. Separate from the channel playlists.",
+      "tracks": [
+        {
+          "id": "what-remains",
+          "title": "WHAT REMAINS",
+          "listenUrl": "https://www.youtube.com/watch?v=syP9ubX0uI4",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+        },
+        {
+          "id": "the-last-confession",
+          "title": "THE LAST CONFESSION",
+          "listenUrl": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+        },
+        {
+          "id": "no-need-to-prove",
+          "title": "No Need To Prove",
+          "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+        }
+      ]
+    },
+    {
+      "id": "emotional-kpop",
+      "title": {
+        "ko": "감성 K-pop·한국어 힙합 선곡",
+        "en": "Emotional K-pop and Korean hip-hop picks"
+      },
+      "description": {
+        "ko": "먼저 내 자리를 확인하고, 다음에는 내 리듬을 드러내는 순서. 자기 인정의 한국어 힙합과 자신감을 담은 K-pop 댄스곡을 이어 들어봐.",
+        "en": "Start with self-acceptance, then turn toward movement. Two different genres, connected by a move from quiet resilience to outward confidence."
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/emotional-kpop/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/emotional-kpop/"
+      },
+      "scope": "Editorial sequence on the artist website. Separate from the channel playlists.",
+      "tracks": [
+        {
+          "id": "no-need-to-prove",
+          "title": "No Need To Prove",
+          "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+        },
+        {
+          "id": "just-watch",
+          "title": "JUST WATCH",
+          "listenUrl": "https://www.youtube.com/watch?v=7HHBTNx-eQA",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/just-watch/"
+        }
+      ]
+    },
+    {
+      "id": "ai-original-soundtracks",
+      "title": {
+        "ko": "AI 오리지널 사운드트랙 선곡",
+        "en": "AI original soundtrack selection"
+      },
+      "description": {
+        "ko": "가우리와 ChatGPT가 가사·창작 방향을 함께 개발하고 Suno로 녹음 음원과 보컬을 생성한 음악. 각기 다른 세 이야기를 원곡으로 만나봐.",
+        "en": "Gauri develops lyrics and creative direction with ChatGPT; recordings and vocals are generated using Suno. Meet three different stories through the original videos."
+      },
+      "url": {
+        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/ai-original-soundtracks/",
+        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/ai-original-soundtracks/"
+      },
+      "scope": "Editorial sequence on the artist website. Separate from the channel playlists.",
+      "tracks": [
+        {
+          "id": "what-remains",
+          "title": "WHAT REMAINS",
+          "listenUrl": "https://www.youtube.com/watch?v=syP9ubX0uI4",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+        },
+        {
+          "id": "the-last-confession",
+          "title": "THE LAST CONFESSION",
+          "listenUrl": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+        },
+        {
+          "id": "no-need-to-prove",
+          "title": "No Need To Prove",
+          "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
+          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+        }
+      ]
     }
   ]
 }

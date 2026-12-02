@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://starnetgauri-ai.github.io/sitemap.xml
