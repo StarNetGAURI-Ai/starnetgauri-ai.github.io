@@ -1,5 +1,14 @@
 # StarNet가우리 · StarNet Gauri
 
+StarNet가우리(StarNet Gauri)는 팝·소울·한국어 힙합·K-pop을 선보이는
+오리지널 음악 채널입니다. 드라이브 뮤직, 감성 음악과 오리지널 사운드트랙을
+곡 이야기와 공식 원곡으로 만나보세요.
+
+- [감성 야간 드라이브 음악](https://starnetgauri-ai.github.io/drive/)
+- [퇴근길 위로 노래](https://starnetgauri-ai.github.io/listen/hard-day/)
+- [기분 전환 K-pop 댄스곡](https://starnetgauri-ai.github.io/listen/feel-good/)
+- [AI 오리지널 사운드트랙과 제작 과정](https://starnetgauri-ai.github.io/listen/ai-original-soundtracks/)
+
 Official public music information hub maintained as **StarNetGAURI-Ai**.
 StarNet가우리 and StarNet Gauri identify the same music project.
 
