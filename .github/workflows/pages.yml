@@ -24,9 +24,31 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Validate and build the public music snapshot
         run: python3 build_hub.py
-      - uses: actions/upload-pages-artifact@v4
+      - name: Package verified public files including API discovery
+        run: |
+          tar --dereference --hard-dereference \
+            --directory _site \
+            -cf "$RUNNER_TEMP/artifact.tar" \
+            --exclude=.git --exclude=.github .
+          python3 - <<'PY'
+          import os
+          import tarfile
+          from pathlib import Path
+          archive_path = Path(os.environ["RUNNER_TEMP"]) / "artifact.tar"
+          with tarfile.open(archive_path) as archive:
+              names = {member.name.removeprefix("./") for member in archive.getmembers()}
+              assert ".well-known/apis.json" in names, "API discovery metadata missing"
+              assert all(member.isfile() or member.isdir() for member in archive.getmembers())
+              expected = {path.relative_to("_site").as_posix() for path in Path("_site").rglob("*") if path.is_file()}
+              actual = {member.name.removeprefix("./") for member in archive.getmembers() if member.isfile()}
+              assert actual == expected, "Published archive differs from validated site"
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
