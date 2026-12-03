@@ -31,6 +31,125 @@ with ZipFile('music-site.zip') as archive:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
+
+def schema_types(node):
+    value = node.get('@type', [])
+    return [value] if isinstance(value, str) else value
+
+
+class MainText(HTMLParser):
+    """Read the existing article's complete visible text for its RSS entry."""
+    BLOCKS = {'p', 'div', 'section', 'article', 'h1', 'h2', 'h3', 'li', 'br', 'tr'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_main = False
+        self.ignored = 0
+        self.text = []
+        self.heading = []
+        self.in_h1 = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'main':
+            self.in_main = True
+        if not self.in_main:
+            return
+        if tag in {'script', 'style'}:
+            self.ignored += 1
+        if self.ignored:
+            return
+        if tag in self.BLOCKS:
+            self.text.append('\n')
+        if tag == 'h1':
+            self.in_h1 = True
+
+    def handle_endtag(self, tag):
+        if self.in_main and tag in {'script', 'style'}:
+            self.ignored -= 1
+        elif self.in_main and not self.ignored and tag in self.BLOCKS:
+            self.text.append('\n')
+        if tag == 'h1':
+            self.in_h1 = False
+        if tag == 'main':
+            self.in_main = False
+
+    def handle_data(self, data):
+        if self.in_main and not self.ignored:
+            self.text.append(data)
+            if self.in_h1:
+                self.heading.append(data)
+
+    def article_text(self):
+        return '\n'.join(
+            ' '.join(line.split())
+            for line in ''.join(self.text).splitlines()
+            if line.strip()
+        )
+
+
+# This host publishes its own article feed; the original music/video feed and
+# existing entry identifiers remain intact in the verified snapshot.
+feed = ET.Element('rss', {'version': '2.0'})
+channel = ET.SubElement(feed, 'channel')
+ET.SubElement(channel, 'title').text = 'StarNet가우리 · 오리지널 음악과 곡 이야기'
+ET.SubElement(channel, 'link').text = ORIGIN + '/songs/'
+ET.SubElement(channel, 'description').text = 'StarNet가우리의 오리지널 곡 소개와 감상 이야기.'
+ET.SubElement(channel, 'language').text = 'ko-kr'
+article_files = sorted((DESTINATION / 'songs').glob('*/index.html'))
+assert len(article_files) == 8
+for article in article_files:
+    html = article.read_text()
+    parser = MainText()
+    parser.feed(html)
+    body = parser.article_text()
+    assert body and parser.heading, article
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)"', html)
+    assert len(canonical) == 1 and canonical[0].startswith(ORIGIN + '/songs/'), article
+    item = ET.SubElement(channel, 'item')
+    ET.SubElement(item, 'title').text = ' '.join(''.join(parser.heading).split())
+    ET.SubElement(item, 'link').text = canonical[0]
+    ET.SubElement(item, 'guid', {'isPermaLink': 'true'}).text = canonical[0]
+    ET.SubElement(item, 'description').text = body
+
+ET.indent(feed, space='  ')
+naver_rss = DESTINATION / 'naver-rss.xml'
+naver_rss.write_bytes(ET.tostring(feed, encoding='utf-8', xml_declaration=True) + b'\n')
+assert naver_rss.stat().st_size < 10_000_000
+
+
+def prepare_homepage(path):
+    text = path.read_text()
+    artist_count = 0
+
+    def channel_markup(match):
+        nonlocal artist_count
+        data = json.loads(match.group(1))
+        for node in data.get('@graph', [data]):
+            if 'MusicGroup' in schema_types(node):
+                artist_count += 1
+                # MusicGroup is an Organization subtype. Keep the established
+                # artist ID and properties, adding the explicit channel type.
+                node['@type'] = list(dict.fromkeys(schema_types(node) + ['Organization']))
+                assert node['url'] == ORIGIN + '/' and node['sameAs'], path
+        return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+    text = re.sub(r'<script type="application/ld\+json">(.*?)</script>',
+                  channel_markup, text, flags=re.S)
+    assert artist_count == 1, path
+    if 'data-naver-rss' not in text:
+        text = text.replace(
+            '</head>',
+            '<link data-naver-rss rel="alternate" type="application/rss+xml" '
+            'title="StarNet가우리 곡 이야기" href="' + ORIGIN + '/naver-rss.xml">\n</head>',
+            1,
+        )
+    path.write_text(text)
+
+
+for homepage in [DESTINATION / 'index.html', DESTINATION / 'en/index.html']:
+    prepare_homepage(homepage)
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -67,7 +186,7 @@ for file in pages:
     for schema in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         data = json.loads(schema)
         for node in data.get('@graph', [data]):
-            if node.get('@type') == 'MusicGroup':
+            if 'MusicGroup' in schema_types(node):
                 assert 'https://github.com/StarNetGAURI-Ai' in node['sameAs'], route
     for link in page.links:
         parsed = urlsplit(urljoin(ORIGIN+route, link))
@@ -85,4 +204,5 @@ assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos'
 assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) == 6
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
 assert 'noindex' in (DESTINATION/'404.html').read_text()
-print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data and sitemap.')
+print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data, sitemap and eight full-text Naver RSS entries.')
+
