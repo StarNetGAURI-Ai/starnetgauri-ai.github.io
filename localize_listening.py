@@ -21,6 +21,8 @@ STYLE = '''
 .language-guide-nav ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
 .language-guide-nav a,.language-guide-nav span{display:inline-block;border:1px solid #586573;border-radius:24px;padding:8px 14px;text-decoration:none;font-size:1rem}
 .language-guide-nav [aria-current]{border-color:var(--accent);color:var(--accent)}
+.language-guide-top{display:block;margin:0 0 12px;padding:16px 20px;background:#121b27}
+.language-guide-top+.hero{padding-top:32px}
 .localized-guide .hero{padding-top:42px}.localized-guide .guide-grid article:first-child{grid-column:auto}
 .localized-guide .guide-grid h3{font-size:1.35rem;line-height:1.6;letter-spacing:normal}
 .localized-guide h1{font-size:clamp(2rem,5.2vw,3.75rem);line-height:1.5;letter-spacing:normal;overflow-wrap:anywhere}
@@ -141,6 +143,14 @@ def add_localized_indexes(destination, origin, data_path=Path('listening-transla
         text = target.read_text(encoding='utf-8')
         label = '내 언어로 음악 고르기' if code == 'ko' else 'Find music in your language'
         text = text.replace('</footer>', language_nav(None, label) + '</footer>', 1)
+        primary_label = '음악 안내 언어 · Music guide language' if code == 'ko' else 'Music guide language'
+        primary_nav = language_nav(None, primary_label).replace(
+            'class="language-guide-nav"',
+            'class="language-guide-nav language-guide-top" data-primary-listening-languages',
+            1,
+        )
+        assert text.count('<main>') == 1, home
+        text = text.replace('<main>', '<main>' + primary_nav, 1)
         text = text.replace('</head>', '<style data-listening-language-style>' + STYLE + '</style></head>', 1)
 
         def website_languages(match):

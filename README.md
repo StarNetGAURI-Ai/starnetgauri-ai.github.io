@@ -89,8 +89,9 @@ Designed by GAURI STUDIO · 🎧 Original Soundtrack
 
 ## Search and listening pages
 
-The public music website contains 43 static pages: the original 36 Korean and
-English pages plus seven translated listening indexes. Each page
+The public music website contains 50 canonical static pages, with English as the
+default homepage and full homepages in nine languages. The previous `/en/`
+homepage redirects to `/` and is excluded from the sitemap. Each canonical page
 has its own title, description, canonical URL and artist identity data. Listening
 notes link directly to the original songs and verified channel playlists.
 
@@ -121,7 +122,7 @@ the eight existing song-story pages. Its item links and stable GUIDs point to th
 host. Submit it with `sitemap.xml` after verifying this host in Search Advisor.
 The existing music/video RSS and JSON Feed keep their original URLs and entries.
 
-Both homepages retain the established MusicGroup identity and add its explicit
+All nine homepages retain the established MusicGroup identity and add its explicit
 Organization type for Naver's channel markup, plus discovery of the article RSS.
 They also link to the [official Naver blog](https://blog.naver.com/starnetgauri)
 in their visible footers and include it in the artist's `sameAs` channel list.
@@ -148,6 +149,42 @@ Singapore, India, the Philippines and other English-reading audiences.
 `listening-translations.json` stores the translated copy. `localize_listening.py`
 generates the seven pages, a reciprocal nine-language hreflang group, visible
 language selectors and the sitemap entries after the verified snapshot is
-extracted. The builder then validates all 43 canonical pages. Existing artist
+extracted. The builder then validates all 50 canonical pages. Existing artist
 identifiers, verification files, RSS entries and public API contracts are kept.
+
+## English default and translated homepages
+
+The default homepage is English. Its language buttons appear above the hero and
+in the footer. Selecting a language opens the same complete homepage in that
+language, including playlist descriptions, featured song cards, sharing text,
+copy/share status messages and accessibility labels. The music and its original
+song titles stay unchanged. Translation is prebuilt HTML: visitors do not need a
+translation service, API account or browser translation extension.
+
+| Language | Homepage | Listening overview |
+| --- | --- | --- |
+| English | [/](https://starnetgauri-ai.github.io/) | [/en/listen/](https://starnetgauri-ai.github.io/en/listen/) |
+| 한국어 | [/ko/](https://starnetgauri-ai.github.io/ko/) | [/listen/](https://starnetgauri-ai.github.io/listen/) |
+| हिन्दी | [/hi/](https://starnetgauri-ai.github.io/hi/) | [/hi/listen/](https://starnetgauri-ai.github.io/hi/listen/) |
+| Bahasa Indonesia | [/id/](https://starnetgauri-ai.github.io/id/) | [/id/listen/](https://starnetgauri-ai.github.io/id/listen/) |
+| Tiếng Việt | [/vi/](https://starnetgauri-ai.github.io/vi/) | [/vi/listen/](https://starnetgauri-ai.github.io/vi/listen/) |
+| ไทย | [/th/](https://starnetgauri-ai.github.io/th/) | [/th/listen/](https://starnetgauri-ai.github.io/th/listen/) |
+| Bahasa Melayu | [/ms/](https://starnetgauri-ai.github.io/ms/) | [/ms/listen/](https://starnetgauri-ai.github.io/ms/listen/) |
+| Español | [/es/](https://starnetgauri-ai.github.io/es/) | [/es/listen/](https://starnetgauri-ai.github.io/es/listen/) |
+| Português (Brasil) | [/pt-br/](https://starnetgauri-ai.github.io/pt-br/) | [/pt-br/listen/](https://starnetgauri-ai.github.io/pt-br/listen/) |
+
+`home_localization.py` generates these homepages from the existing English
+homepage and the 153 copy units in `homepage-translations.json`. It checks the
+source text before rendering, so later source changes require corresponding
+translation updates. The nine homepages and the nine listening overviews have
+separate reciprocal hreflang groups. The default home alternate is `/`; the
+default listening overview is `/en/listen/`.
+
+This covers the full homepage and listening overview. Detailed song stories,
+catalog, artist information and other linked pages remain Korean or English;
+a localized notice on each homepage explains that coverage. Korean links open
+existing Korean counterparts; other translated homes link to English detailed
+pages. All eight featured videos, six playlists, three sharing controls, artist
+identifiers, ownership-verification files, RSS entries and public API contracts
+are preserved.
 
