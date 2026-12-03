@@ -4,9 +4,9 @@ Official public music information hub maintained as **StarNetGAURI-Ai**.
 StarNet가우리 and StarNet Gauri identify the same music project.
 
 - [Music hub](https://starnetgauri-ai.github.io/)
-- [Official artist website](https://starnet-gauri-music.workspace-676069.chatgpt.site/)
+- [Official artist website](https://starnetgauri-ai.github.io/)
 - [YouTube channel](https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA)
-- [All official listening platforms](https://starnet-gauri-music.workspace-676069.chatgpt.site/links/)
+- [All official listening platforms](https://starnetgauri-ai.github.io/links/)
 
 Original music from Korea spanning soul, pop, hip-hop, K-pop, jazz and chanson.
 Explore song stories and listening suggestions for quiet evenings, night drives,
@@ -14,23 +14,23 @@ fresh starts, dance breaks and the end of a hard day.
 
 ## Featured songs
 
-- [WHAT REMAINS](https://www.youtube.com/watch?v=syP9ubX0uI4) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/)
-- [THE LAST CONFESSION](https://www.youtube.com/watch?v=dg9y0VNYVaM) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/)
-- [No Need To Prove](https://www.youtube.com/watch?v=m8q9w9liMfg) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/)
-- [Still Here (English Ver.)](https://www.youtube.com/watch?v=4cz-s9sQvoY) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/still-here/)
-- [JUST WATCH](https://www.youtube.com/watch?v=7HHBTNx-eQA) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/just-watch/)
-- [LOVE YOUR FATE](https://www.youtube.com/watch?v=F7tSjMcrOp8) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/love-your-fate/)
-- [Born to Feel](https://www.youtube.com/watch?v=hAaqn2iAZ1s) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/born-to-feel/)
-- [Fireborn](https://www.youtube.com/watch?v=0UmdSvkP8t0) · [Song story](https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/fireborn/)
+- [WHAT REMAINS](https://www.youtube.com/watch?v=syP9ubX0uI4) · [Song story](https://starnetgauri-ai.github.io/songs/what-remains/)
+- [THE LAST CONFESSION](https://www.youtube.com/watch?v=dg9y0VNYVaM) · [Song story](https://starnetgauri-ai.github.io/songs/the-last-confession/)
+- [No Need To Prove](https://www.youtube.com/watch?v=m8q9w9liMfg) · [Song story](https://starnetgauri-ai.github.io/songs/no-need-to-prove/)
+- [Still Here (English Ver.)](https://www.youtube.com/watch?v=4cz-s9sQvoY) · [Song story](https://starnetgauri-ai.github.io/songs/still-here/)
+- [JUST WATCH](https://www.youtube.com/watch?v=7HHBTNx-eQA) · [Song story](https://starnetgauri-ai.github.io/songs/just-watch/)
+- [LOVE YOUR FATE](https://www.youtube.com/watch?v=F7tSjMcrOp8) · [Song story](https://starnetgauri-ai.github.io/songs/love-your-fate/)
+- [Born to Feel](https://www.youtube.com/watch?v=hAaqn2iAZ1s) · [Song story](https://starnetgauri-ai.github.io/songs/born-to-feel/)
+- [Fireborn](https://www.youtube.com/watch?v=0UmdSvkP8t0) · [Song story](https://starnetgauri-ai.github.io/songs/fireborn/)
 
 ## Listening guides
 
-- [Songs for the end of a hard day](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/hard-day/) · [힘든 하루 끝에 듣는 위로의 노래](https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/hard-day/)
-- [Original songs for a fresh start](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/fresh-start/) · [다시 시작하고 싶은 날 듣는 노래](https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/fresh-start/)
-- [An original K-pop dance pick for a mood change](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/feel-good/) · [기분 전환이 필요할 때 듣는 K-pop 댄스곡](https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/feel-good/)
-- [Emotional K-pop picks · Korean hip-hop and dance music](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/emotional-kpop/) · [감성 K-pop 추천 · 한국어 힙합과 댄스곡 고르기](https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/emotional-kpop/)
-- [AI original soundtracks · Song stories and the creative process](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/ai-original-soundtracks/) · [AI 오리지널 사운드트랙 · 곡 이야기와 제작 과정](https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/ai-original-soundtracks/)
-- [Songs for the long way home](https://starnet-gauri-music.workspace-676069.chatgpt.site/en/drive/) · [집으로 돌아가는 긴 밤을 위한 음악](https://starnet-gauri-music.workspace-676069.chatgpt.site/drive/)
+- [Songs for the end of a hard day](https://starnetgauri-ai.github.io/en/listen/hard-day/) · [힘든 하루 끝에 듣는 위로의 노래](https://starnetgauri-ai.github.io/listen/hard-day/)
+- [Original songs for a fresh start](https://starnetgauri-ai.github.io/en/listen/fresh-start/) · [다시 시작하고 싶은 날 듣는 노래](https://starnetgauri-ai.github.io/listen/fresh-start/)
+- [An original K-pop dance pick for a mood change](https://starnetgauri-ai.github.io/en/listen/feel-good/) · [기분 전환이 필요할 때 듣는 K-pop 댄스곡](https://starnetgauri-ai.github.io/listen/feel-good/)
+- [Emotional K-pop picks · Korean hip-hop and dance music](https://starnetgauri-ai.github.io/en/listen/emotional-kpop/) · [감성 K-pop 추천 · 한국어 힙합과 댄스곡 고르기](https://starnetgauri-ai.github.io/listen/emotional-kpop/)
+- [AI original soundtracks · Song stories and the creative process](https://starnetgauri-ai.github.io/en/listen/ai-original-soundtracks/) · [AI 오리지널 사운드트랙 · 곡 이야기와 제작 과정](https://starnetgauri-ai.github.io/listen/ai-original-soundtracks/)
+- [Songs for the long way home](https://starnetgauri-ai.github.io/en/drive/) · [집으로 돌아가는 긴 밤을 위한 음악](https://starnetgauri-ai.github.io/drive/)
 
 ## Public metadata
 
@@ -71,3 +71,30 @@ recommendations depend on external platforms.
 
 Designed by GAURI STUDIO · 🎧 Original Soundtrack  
 © 2026 StarNet가우리. All Rights Reserved.
+
+
+## Search and listening pages
+
+The public music website contains 36 static Korean and English pages. Each page
+has its own title, description, canonical URL and artist identity data. Listening
+notes link directly to the original songs and verified channel playlists.
+
+| Listening intent | Korean | English |
+| --- | --- | --- |
+| Drive music | [드라이브 뮤직](https://starnetgauri-ai.github.io/drive/) | [Korean drive music](https://starnetgauri-ai.github.io/en/drive/) |
+| Songs for a hard day | [퇴근길 위로 노래](https://starnetgauri-ai.github.io/listen/hard-day/) | [Comfort music](https://starnetgauri-ai.github.io/en/listen/hard-day/) |
+| K-pop dance | [기분 전환 K-pop](https://starnetgauri-ai.github.io/listen/feel-good/) | [Feel-good K-pop](https://starnetgauri-ai.github.io/en/listen/feel-good/) |
+| Emotional K-pop and Korean hip-hop | [감성 K-pop](https://starnetgauri-ai.github.io/listen/emotional-kpop/) | [Korean hip-hop picks](https://starnetgauri-ai.github.io/en/listen/emotional-kpop/) |
+
+## Publishing
+
+`music-site.zip` is the public static export: HTML, artist metadata, public cover
+images, JavaScript, CSS and the sitemap. Server code, radio transfer files, private
+routes and credentials are excluded. `build_hub.py` verifies its file checksums,
+36 canonical pages, internal links, structured data and metadata before creating
+`_site/`. GitHub Pages deploys that verified directory through
+`.github/workflows/pages.yml`.
+
+The root JSON and feed URLs are retained as aliases. Dynamic services and the
+original website API remain on the companion host. Public music-page migration
+preserves the established artist identifier.

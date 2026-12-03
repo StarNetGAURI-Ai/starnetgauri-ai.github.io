@@ -1,10 +1,10 @@
 {
   "apiVersion": "1.1",
-  "metadataUpdatedOn": "2026-12-03",
+  "metadataUpdatedOn": "2026-12-02",
   "publisher": "StarNet가우리",
-  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "website": "https://starnetgauri-ai.github.io/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
-  "mediaKitUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/press/",
+  "mediaKitUrl": "https://starnetgauri-ai.github.io/press/",
   "artist": {
     "name": "StarNet가우리",
     "alternateName": "StarNet Gauri",
@@ -45,7 +45,7 @@
         "en": "For a quiet evening or the long way home.",
         "ko": "조용한 밤, 집으로 돌아가는 길에."
       },
-      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+      "storyUrl": "https://starnetgauri-ai.github.io/songs/what-remains/"
     },
     {
       "id": "the-last-confession",
@@ -62,7 +62,7 @@
         "en": "For the moment you want to stop hiding how you feel.",
         "ko": "마음속 이야기를 꺼내고 싶은 순간에."
       },
-      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+      "storyUrl": "https://starnetgauri-ai.github.io/songs/the-last-confession/"
     },
     {
       "id": "no-need-to-prove",
@@ -82,7 +82,7 @@
         "en": "For finding your own footing after a hard day.",
         "ko": "힘든 하루 뒤, 내 중심을 되찾고 싶을 때."
       },
-      "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+      "storyUrl": "https://starnetgauri-ai.github.io/songs/no-need-to-prove/"
     }
   ],
   "japaneseListeningReference": {

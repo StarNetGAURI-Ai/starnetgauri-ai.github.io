@@ -7,8 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://starnetgauri-ai.github.io",
-      "description": "Public metadata mirror · StarNetGAURI-Ai"
+      "url": "https://starnetgauri-ai.github.io/api/v1"
     }
   ],
   "security": [],

@@ -2,7 +2,7 @@
   "apiVersion": "1.1",
   "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
-  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "website": "https://starnetgauri-ai.github.io/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
   "scope": "Editorial listening suggestions based on published song stories.",
   "guides": [
@@ -13,8 +13,8 @@
         "en": "Songs for the end of a hard day"
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/hard-day/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/hard-day/"
+        "ko": "https://starnetgauri-ai.github.io/listen/hard-day/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/hard-day/"
       },
       "featuredVideoIds": [
         "still-here",
@@ -28,8 +28,8 @@
         "en": "Original songs for a fresh start"
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/fresh-start/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/fresh-start/"
+        "ko": "https://starnetgauri-ai.github.io/listen/fresh-start/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/fresh-start/"
       },
       "featuredVideoIds": [
         "love-your-fate",
@@ -43,8 +43,8 @@
         "en": "An original K-pop dance pick for a mood change"
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/feel-good/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/feel-good/"
+        "ko": "https://starnetgauri-ai.github.io/listen/feel-good/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/feel-good/"
       },
       "featuredVideoIds": [
         "just-watch"
@@ -57,8 +57,8 @@
         "en": "Emotional K-pop picks · Korean hip-hop and dance music"
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/emotional-kpop/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/emotional-kpop/"
+        "ko": "https://starnetgauri-ai.github.io/listen/emotional-kpop/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/emotional-kpop/"
       },
       "featuredVideoIds": [
         "no-need-to-prove",
@@ -72,8 +72,8 @@
         "en": "AI original soundtracks · Song stories and the creative process"
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/ai-original-soundtracks/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/ai-original-soundtracks/"
+        "ko": "https://starnetgauri-ai.github.io/listen/ai-original-soundtracks/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/ai-original-soundtracks/"
       },
       "featuredVideoIds": [
         "what-remains",
@@ -88,8 +88,8 @@
         "en": "Songs for the long way home"
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/drive/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/drive/"
+        "ko": "https://starnetgauri-ai.github.io/drive/",
+        "en": "https://starnetgauri-ai.github.io/en/drive/"
       },
       "featuredVideoIds": [
         "what-remains",

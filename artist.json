@@ -2,7 +2,7 @@
   "apiVersion": "1.1",
   "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
-  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "website": "https://starnetgauri-ai.github.io/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
   "name": "StarNet가우리",
   "alternateName": "StarNet Gauri",
@@ -11,7 +11,7 @@
     "en": "Explore soul, pop, hip-hop, K-pop, jazz and chanson — from quiet reflection to the energy of a fresh start. Music and stories that connect us, from Korea to listeners around the world."
   },
   "youtubeChannelUrl": "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA",
-  "musicLinksUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/links/",
+  "musicLinksUrl": "https://starnetgauri-ai.github.io/links/",
   "profiles": [
     {
       "name": "YouTube",
@@ -83,10 +83,11 @@
     "https://soundcloud.com/starnetgauri",
     "https://suno.com/@starnetgauri",
     "https://github.com/StarNetGAURI-Ai",
-    "https://www.lunarboommusic.com/music/ai-music-artists/starnet-starnet-gauri"
+    "https://www.lunarboommusic.com/music/ai-music-artists/starnet-starnet-gauri",
+    "https://starnetgauri-ai.github.io/"
   ],
-  "image": "https://starnet-gauri-music.workspace-676069.chatgpt.site/assets/identity/artist-avatar.jpg",
-  "mediaKitUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/press/",
+  "image": "https://starnetgauri-ai.github.io/assets/identity/artist-avatar.jpg",
+  "mediaKitUrl": "https://starnetgauri-ai.github.io/press/",
   "origin": "South Korea",
   "languages": [
     "ko",
@@ -96,5 +97,6 @@
   "production": {
     "en": "Recordings and vocals are generated using Suno; lyrics and creative direction are developed by Gauri in collaboration with ChatGPT.",
     "ko": "녹음 음원과 보컬은 Suno로 생성하며, 가사와 창작 방향은 가우리가 ChatGPT와 협업해 개발합니다."
-  }
+  },
+  "canonicalWebsite": "https://starnetgauri-ai.github.io/"
 }

@@ -2,22 +2,23 @@
   "apiVersion": "1.1",
   "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
-  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "website": "https://starnetgauri-ai.github.io/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
-  "documentationUrl": "https://starnetgauri-ai.github.io/#data",
+  "documentationUrl": "https://starnetgauri-ai.github.io/music-data/",
   "openApiUrl": "https://starnetgauri-ai.github.io/openapi.json",
   "endpoints": {
-    "artist": "https://starnetgauri-ai.github.io/artist.json",
-    "catalog": "https://starnetgauri-ai.github.io/catalog.json",
-    "playlists": "https://starnetgauri-ai.github.io/playlists.json",
-    "guides": "https://starnetgauri-ai.github.io/guides.json",
-    "media": "https://starnetgauri-ai.github.io/media.json"
+    "artist": "https://starnetgauri-ai.github.io/api/v1/artist.json",
+    "catalog": "https://starnetgauri-ai.github.io/api/v1/catalog.json",
+    "playlists": "https://starnetgauri-ai.github.io/api/v1/playlists.json",
+    "guides": "https://starnetgauri-ai.github.io/api/v1/guides.json",
+    "media": "https://starnetgauri-ai.github.io/api/v1/media.json"
   },
-  "mediaKitUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/press/",
+  "mediaKitUrl": "https://starnetgauri-ai.github.io/press/",
   "feeds": {
-    "rss": "https://starnetgauri-ai.github.io/feed.xml",
-    "json": "https://starnetgauri-ai.github.io/feed.json"
+    "rss": "https://starnetgauri-ai.github.io/api/v1/feed.xml",
+    "json": "https://starnetgauri-ai.github.io/api/v1/feed.json"
   },
-  "sourceRepositoryUrl": "https://github.com/StarNetGAURI-Ai/starnetgauri-ai.github.io",
-  "authoritativeApiUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/api/v1/index.json"
+  "discovery": {
+    "apisJson": "https://starnetgauri-ai.github.io/.well-known/apis.json"
+  }
 }

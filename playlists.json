@@ -2,7 +2,7 @@
   "apiVersion": "1.1",
   "metadataUpdatedOn": "2026-12-03",
   "publisher": "StarNet가우리",
-  "website": "https://starnet-gauri-music.workspace-676069.chatgpt.site/",
+  "website": "https://starnetgauri-ai.github.io/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
   "playlists": [
     {
@@ -90,8 +90,8 @@
         "en": "Three original songs for the long way home: feelings after love, a story kept hidden, and the thought of finding your own footing."
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/drive/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/drive/"
+        "ko": "https://starnetgauri-ai.github.io/drive/",
+        "en": "https://starnetgauri-ai.github.io/en/drive/"
       },
       "scope": "Editorial sequence on the artist website. Separate from the channel playlists.",
       "tracks": [
@@ -99,19 +99,19 @@
           "id": "what-remains",
           "title": "WHAT REMAINS",
           "listenUrl": "https://www.youtube.com/watch?v=syP9ubX0uI4",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/what-remains/"
         },
         {
           "id": "the-last-confession",
           "title": "THE LAST CONFESSION",
           "listenUrl": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/the-last-confession/"
         },
         {
           "id": "no-need-to-prove",
           "title": "No Need To Prove",
           "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/no-need-to-prove/"
         }
       ]
     },
@@ -126,8 +126,8 @@
         "en": "Start with self-acceptance, then turn toward movement. Two different genres, connected by a move from quiet resilience to outward confidence."
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/emotional-kpop/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/emotional-kpop/"
+        "ko": "https://starnetgauri-ai.github.io/listen/emotional-kpop/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/emotional-kpop/"
       },
       "scope": "Editorial sequence on the artist website. Separate from the channel playlists.",
       "tracks": [
@@ -135,13 +135,13 @@
           "id": "no-need-to-prove",
           "title": "No Need To Prove",
           "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/no-need-to-prove/"
         },
         {
           "id": "just-watch",
           "title": "JUST WATCH",
           "listenUrl": "https://www.youtube.com/watch?v=7HHBTNx-eQA",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/just-watch/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/just-watch/"
         }
       ]
     },
@@ -156,8 +156,8 @@
         "en": "Gauri develops lyrics and creative direction with ChatGPT; recordings and vocals are generated using Suno. Meet three different stories through the original videos."
       },
       "url": {
-        "ko": "https://starnet-gauri-music.workspace-676069.chatgpt.site/listen/ai-original-soundtracks/",
-        "en": "https://starnet-gauri-music.workspace-676069.chatgpt.site/en/listen/ai-original-soundtracks/"
+        "ko": "https://starnetgauri-ai.github.io/listen/ai-original-soundtracks/",
+        "en": "https://starnetgauri-ai.github.io/en/listen/ai-original-soundtracks/"
       },
       "scope": "Editorial sequence on the artist website. Separate from the channel playlists.",
       "tracks": [
@@ -165,19 +165,19 @@
           "id": "what-remains",
           "title": "WHAT REMAINS",
           "listenUrl": "https://www.youtube.com/watch?v=syP9ubX0uI4",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/what-remains/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/what-remains/"
         },
         {
           "id": "the-last-confession",
           "title": "THE LAST CONFESSION",
           "listenUrl": "https://www.youtube.com/watch?v=dg9y0VNYVaM",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/the-last-confession/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/the-last-confession/"
         },
         {
           "id": "no-need-to-prove",
           "title": "No Need To Prove",
           "listenUrl": "https://www.youtube.com/watch?v=m8q9w9liMfg",
-          "storyUrl": "https://starnet-gauri-music.workspace-676069.chatgpt.site/songs/no-need-to-prove/"
+          "storyUrl": "https://starnetgauri-ai.github.io/songs/no-need-to-prove/"
         }
       ]
     }
