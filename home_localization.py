@@ -75,8 +75,8 @@ html[dir="rtl"] main,html[dir="rtl"] article,html[dir="rtl"] footer{min-width:0;
             if value and value.strip() and not re.search(r'[\u0600-\u06ff]', value) and any(c.isalpha() for c in value):
                 return '<bdi dir="auto">' + value + '</bdi>'
             return token.group(0)
-        head, body = text.split('<body', 1)
-        text = head + '<body' + TOKENS.sub(isolate, body)
+        body_start = re.search(r'<body\b[^>]*>', text).end()
+        text = text[:body_start] + TOKENS.sub(isolate, text[body_start:])
         target.write_text(text, encoding='utf-8')
 
 
