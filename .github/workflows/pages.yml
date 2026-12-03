@@ -10,6 +10,8 @@ on:
       - listening-translations.json
       - home_localization.py
       - homepage-translations.json
+      - localize_latin_guides.py
+      - latin-guide-translations.json
       - .github/workflows/pages.yml
   workflow_dispatch:
 
