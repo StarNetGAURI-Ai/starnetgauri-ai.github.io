@@ -6,6 +6,10 @@ on:
     paths:
       - music-site.zip
       - build_hub.py
+      - localize_listening.py
+      - listening-translations.json
+      - home_localization.py
+      - homepage-translations.json
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -63,3 +67,4 @@ jobs:
       - name: Publish verified music pages
         id: deployment
         uses: actions/deploy-pages@v4
+
