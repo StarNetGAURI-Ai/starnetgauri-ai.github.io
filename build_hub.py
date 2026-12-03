@@ -60,10 +60,11 @@ class MainText(HTMLParser):
     """Read the existing article's complete visible text for its RSS entry."""
     BLOCKS = {'p', 'div', 'section', 'article', 'h1', 'h2', 'h3', 'li', 'br', 'tr'}
 
-    def __init__(self):
+    def __init__(self, ignored_tags=('script', 'style')):
         super().__init__(convert_charrefs=True)
         self.in_main = False
         self.ignored = 0
+        self.ignored_tags = set(ignored_tags)
         self.text = []
         self.heading = []
         self.in_h1 = False
@@ -73,7 +74,7 @@ class MainText(HTMLParser):
             self.in_main = True
         if not self.in_main:
             return
-        if tag in {'script', 'style'}:
+        if tag in self.ignored_tags:
             self.ignored += 1
         if self.ignored:
             return
@@ -83,7 +84,7 @@ class MainText(HTMLParser):
             self.in_h1 = True
 
     def handle_endtag(self, tag):
-        if self.in_main and tag in {'script', 'style'}:
+        if self.in_main and tag in self.ignored_tags:
             self.ignored -= 1
         elif self.in_main and not self.ignored and tag in self.BLOCKS:
             self.text.append('\n')
@@ -110,9 +111,9 @@ class MainText(HTMLParser):
 # existing entry identifiers remain intact in the verified snapshot.
 feed = ET.Element('rss', {'version': '2.0'})
 channel = ET.SubElement(feed, 'channel')
-ET.SubElement(channel, 'title').text = 'StarNet가우리 · 오리지널 음악과 곡 이야기'
-ET.SubElement(channel, 'link').text = ORIGIN + '/songs/'
-ET.SubElement(channel, 'description').text = 'StarNet가우리의 오리지널 곡 소개와 감상 이야기.'
+ET.SubElement(channel, 'title').text = 'StarNet가우리 · 곡 이야기와 한국어 음악 감상 안내'
+ET.SubElement(channel, 'link').text = ORIGIN + '/listen/'
+ET.SubElement(channel, 'description').text = '드라이브 음악, 퇴근길 위로 노래, 새 출발, K-pop과 한국어 힙합, AI 오리지널 음악의 감상 안내와 곡 이야기.'
 ET.SubElement(channel, 'language').text = 'ko-kr'
 article_files = sorted((DESTINATION / 'songs').glob('*/index.html'))
 assert len(article_files) == 8
@@ -129,6 +130,33 @@ for article in article_files:
     ET.SubElement(item, 'link').text = canonical[0]
     ET.SubElement(item, 'guid', {'isPermaLink': 'true'}).text = canonical[0]
     ET.SubElement(item, 'description').text = body
+
+# Keep all eight story entries and their stable identifiers. Include the six
+# existing Korean listening articles so both Korean crawlers can discover
+# topic-led music pages through the already registered full-text feed.
+listening_routes = [
+    '/drive/', '/listen/hard-day/', '/listen/fresh-start/',
+    '/listen/feel-good/', '/listen/emotional-kpop/',
+    '/listen/ai-original-soundtracks/',
+]
+for route in listening_routes:
+    article = DESTINATION / route.lstrip('/') / 'index.html'
+    html = article.read_text()
+    assert '<html lang="ko">' in html, route
+    parser = MainText(ignored_tags=('script', 'style', 'nav', 'button'))
+    parser.feed(html)
+    body = parser.article_text()
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)"', html)
+    assert canonical == [ORIGIN + route] and parser.heading and len(body) > 300, route
+    item = ET.SubElement(channel, 'item')
+    ET.SubElement(item, 'title').text = ' '.join(''.join(parser.heading).split())
+    ET.SubElement(item, 'link').text = canonical[0]
+    ET.SubElement(item, 'guid', {'isPermaLink': 'true'}).text = canonical[0]
+    ET.SubElement(item, 'description').text = body
+
+feed_items = channel.findall('item')
+assert len(feed_items) == 14
+assert len({item.findtext('guid') for item in feed_items}) == 14
 
 ET.indent(feed, space='  ')
 naver_rss = DESTINATION / 'naver-rss.xml'
@@ -250,5 +278,5 @@ assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos'
 assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) == 6
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
 assert 'noindex' in (DESTINATION/'404.html').read_text()
-print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data, sitemap and eight full-text Naver RSS entries.')
+print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data, sitemap and {len(feed_items)} full-text Korean RSS entries.')
 

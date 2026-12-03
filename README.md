@@ -117,9 +117,16 @@ preserves the established artist identifier.
 
 ## Naver Search Advisor
 
-The GitHub Pages build generates `naver-rss.xml` from the complete visible text of
-the eight existing song-story pages. Its item links and stable GUIDs point to this
-host. Submit it with `sitemap.xml` after verifying this host in Search Advisor.
+The GitHub Pages build generates `naver-rss.xml` with 14 full-text entries:
+the eight existing song stories and six Korean listening guides for night
+drives, a hard day, fresh starts, feel-good K-pop, emotional K-pop/Korean
+hip-hop and AI original soundtracks. The original eight story items and GUIDs
+are retained. Each guide links to its own canonical URL; navigation and player
+buttons are omitted from its feed text. No release dates are invented.
+Its item links and stable GUIDs point to this host. The same feed URL is already
+registered in Naver Search Advisor and Daum's collection seeds; both can discover
+the added guides on their next feed visit. A feed update does not establish that
+either crawler has fetched or indexed it. The sitemap contains 70 canonical pages.
 The existing music/video RSS and JSON Feed keep their original URLs and entries.
 
 All ten homepages retain the established MusicGroup identity and add its explicit
@@ -189,7 +196,7 @@ alongside the original English and Korean versions. Song stories, catalog and
 artist information remain Korean or English; localized notices explain that
 coverage. Korean links open existing Korean counterparts. Spanish, Brazilian
 Portuguese and Arabic home/overview links open their native detailed guides. All eight featured videos, six playlists, three sharing controls, artist
-identifiers, ownership-verification files, RSS entries and public API contracts
+identifiers, ownership-verification files, original RSS identifiers and public API contracts
 are preserved.
 
 
