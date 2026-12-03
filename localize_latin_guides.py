@@ -212,7 +212,7 @@ def add_latin_guides(destination, origin, data_path=Path('latin-guide-translatio
     sitemap = ET.parse(destination / 'sitemap.xml')
     root = sitemap.getroot()
     existing = {entry.find('{' + namespace + '}loc').text: entry for entry in root}
-    for target in changed:
+    for target in sorted(changed):
         url = origin + '/' + target.relative_to(destination).as_posix().removesuffix('index.html')
         if url not in existing:
             entry = ET.SubElement(root, '{' + namespace + '}url')
