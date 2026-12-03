@@ -24,12 +24,30 @@
       "api": "सार्वजनिक संगीत जानकारी और API",
       "press": "कलाकार परिचय और मीडिया किट (English)",
       "cards": [
-        ["रात की ड्राइव के लिए संगीत", "WHAT REMAINS से शुरू करें, फिर THE LAST CONFESSION और No Need To Prove सुनें। यह क्रम प्यार के बाद बची भावनाओं से शुरू होकर अनकही बातों और अपने भरोसे को फिर पाने तक जाता है।"],
-        ["थके हुए दिन के बाद सुकून", "हर दिन जीतना ज़रूरी नहीं; कभी दिन पूरा कर लेना भी बहुत है। Still Here और हौसला देने वाले दूसरे गानों से शुरुआत करें, जब शाम को कुछ देर अपने साथ बैठना चाहें।"],
-        ["नई शुरुआत के लिए गाने", "बड़ा बदलाव हमेशा एक साथ नहीं आता। नई शुरुआत वाली गाइड में ऐसे गाने चुनें जिनकी कहानियाँ फिर उठने, अपने फैसलों और आगे बढ़ने की हिम्मत से जुड़ी हैं।"],
-        ["मूड बदलने के लिए K-pop", "कुछ देर रोज़मर्रा की सोच से बाहर निकलें और अपनी लय चुनें। इस डांस-केंद्रित चयन में ओरिजिनल गाने और आधिकारिक सुनने के लिंक हैं; पहले गाने से पूरी प्लेलिस्ट तक जा सकते हैं।"],
-        ["इमोशनल K-pop और कोरियाई हिप-हॉप", "आज आपको सुकून चाहिए या थोड़ी ऊर्जा? गाने की कहानी और भाव देखकर चुनें। गाइड बताती है कि किस माहौल में कौन-सा चयन सुनना अच्छा लग सकता है।"],
-        ["AI ओरिजिनल साउंडट्रैक कैसे बनते हैं", "गाने के पीछे की रचनात्मक प्रक्रिया जानें: Gauri की दिशा, ChatGPT के साथ शब्दों पर काम और Suno से बनी रिकॉर्डिंग। फिर कहानी से जुड़ने वाला गाना आधिकारिक लिंक पर सुनें।"]
+        [
+          "रात की ड्राइव के लिए संगीत",
+          "WHAT REMAINS से शुरू करें, फिर THE LAST CONFESSION और No Need To Prove सुनें। यह क्रम प्यार के बाद बची भावनाओं से शुरू होकर अनकही बातों और अपने भरोसे को फिर पाने तक जाता है।"
+        ],
+        [
+          "थके हुए दिन के बाद सुकून",
+          "हर दिन जीतना ज़रूरी नहीं; कभी दिन पूरा कर लेना भी बहुत है। Still Here और हौसला देने वाले दूसरे गानों से शुरुआत करें, जब शाम को कुछ देर अपने साथ बैठना चाहें।"
+        ],
+        [
+          "नई शुरुआत के लिए गाने",
+          "बड़ा बदलाव हमेशा एक साथ नहीं आता। नई शुरुआत वाली गाइड में ऐसे गाने चुनें जिनकी कहानियाँ फिर उठने, अपने फैसलों और आगे बढ़ने की हिम्मत से जुड़ी हैं।"
+        ],
+        [
+          "मूड बदलने के लिए K-pop",
+          "कुछ देर रोज़मर्रा की सोच से बाहर निकलें और अपनी लय चुनें। इस डांस-केंद्रित चयन में ओरिजिनल गाने और आधिकारिक सुनने के लिंक हैं; पहले गाने से पूरी प्लेलिस्ट तक जा सकते हैं।"
+        ],
+        [
+          "इमोशनल K-pop और कोरियाई हिप-हॉप",
+          "आज आपको सुकून चाहिए या थोड़ी ऊर्जा? गाने की कहानी और भाव देखकर चुनें। गाइड बताती है कि किस माहौल में कौन-सा चयन सुनना अच्छा लग सकता है।"
+        ],
+        [
+          "AI ओरिजिनल साउंडट्रैक कैसे बनते हैं",
+          "गाने के पीछे की रचनात्मक प्रक्रिया जानें: Gauri की दिशा, ChatGPT के साथ शब्दों पर काम और Suno से बनी रिकॉर्डिंग। फिर कहानी से जुड़ने वाला गाना आधिकारिक लिंक पर सुनें।"
+        ]
       ],
       "songs": [
         "प्यार कम हो जाने के बाद मन में क्या रह जाता है? रात की ड्राइव वाले चयन की शुरुआत इसी भावना से होती है। पहले सुनें, फिर गाइड में आगे के दो गानों का क्रम देखें।",
@@ -60,12 +78,30 @@
       "api": "Informasi musik publik dan API",
       "press": "Profil artis dan materi media (English)",
       "cards": [
-        ["Musik untuk perjalanan malam", "Mulai dengan WHAT REMAINS, lanjutkan ke THE LAST CONFESSION dan No Need To Prove. Urutannya bergerak dari perasaan yang tersisa setelah cinta, ke cerita yang dipendam, lalu menemukan pijakan sendiri."],
-        ["Teman di akhir hari yang melelahkan", "Ada hari ketika bertahan saja sudah cukup. Mulai dengan Still Here dan pilihan lagu penyemangat lainnya saat kamu ingin berhenti sejenak, menarik napas, dan memberi ruang untuk diri sendiri."],
-        ["Lagu untuk memulai lagi", "Awal baru tidak harus menunggu semuanya sempurna. Panduan ini mengajakmu memilih lagu lewat cerita tentang bangkit, mengambil keputusan, dan melangkah lagi dengan kehidupan yang kamu punya sekarang."],
-        ["K-pop untuk mengganti suasana", "Istirahat sejenak dari pikiran yang berputar dan cari ritmemu sendiri. Pilihan bernuansa dance ini menghubungkanmu ke lagu orisinal dan playlist resmi, supaya kamu bisa mulai dari satu lagu lalu melanjutkan."],
-        ["K-pop emosional dan hip-hop Korea", "Lagi ingin tenang atau perlu tambahan energi? Pilih lewat perasaan dan cerita di balik lagunya. Panduan ini menjelaskan pilihan mendengarkan dan mengarahkanmu ke musik asli melalui tautan resmi."],
-        ["Di balik soundtrack orisinal AI", "Kenali proses kreatifnya: arahan Gauri, pengembangan kata bersama ChatGPT, serta rekaman dan vokal dengan Suno. Setelah membaca ceritanya, pilih lagu yang terasa dekat dan dengarkan versi resminya."]
+        [
+          "Musik untuk perjalanan malam",
+          "Mulai dengan WHAT REMAINS, lanjutkan ke THE LAST CONFESSION dan No Need To Prove. Urutannya bergerak dari perasaan yang tersisa setelah cinta, ke cerita yang dipendam, lalu menemukan pijakan sendiri."
+        ],
+        [
+          "Teman di akhir hari yang melelahkan",
+          "Ada hari ketika bertahan saja sudah cukup. Mulai dengan Still Here dan pilihan lagu penyemangat lainnya saat kamu ingin berhenti sejenak, menarik napas, dan memberi ruang untuk diri sendiri."
+        ],
+        [
+          "Lagu untuk memulai lagi",
+          "Awal baru tidak harus menunggu semuanya sempurna. Panduan ini mengajakmu memilih lagu lewat cerita tentang bangkit, mengambil keputusan, dan melangkah lagi dengan kehidupan yang kamu punya sekarang."
+        ],
+        [
+          "K-pop untuk mengganti suasana",
+          "Istirahat sejenak dari pikiran yang berputar dan cari ritmemu sendiri. Pilihan bernuansa dance ini menghubungkanmu ke lagu orisinal dan playlist resmi, supaya kamu bisa mulai dari satu lagu lalu melanjutkan."
+        ],
+        [
+          "K-pop emosional dan hip-hop Korea",
+          "Lagi ingin tenang atau perlu tambahan energi? Pilih lewat perasaan dan cerita di balik lagunya. Panduan ini menjelaskan pilihan mendengarkan dan mengarahkanmu ke musik asli melalui tautan resmi."
+        ],
+        [
+          "Di balik soundtrack orisinal AI",
+          "Kenali proses kreatifnya: arahan Gauri, pengembangan kata bersama ChatGPT, serta rekaman dan vokal dengan Suno. Setelah membaca ceritanya, pilih lagu yang terasa dekat dan dengarkan versi resminya."
+        ]
       ],
       "songs": [
         "Apa yang masih tinggal setelah cinta mereda? Perasaan itu membuka pilihan musik perjalanan malam ini. Dengarkan dulu, lalu lihat bagaimana dua lagu berikutnya meneruskan suasananya.",
@@ -96,12 +132,30 @@
       "api": "Thông tin âm nhạc công khai và API",
       "press": "Hồ sơ nghệ sĩ và tư liệu báo chí (English)",
       "cards": [
-        ["Âm nhạc cho hành trình đêm", "Bắt đầu với WHAT REMAINS, tiếp nối bằng THE LAST CONFESSION và No Need To Prove. Mạch nghe đi từ cảm xúc còn lại sau tình yêu, đến câu chuyện chưa nói, rồi cảm giác tìm lại chỗ đứng của chính mình."],
-        ["Lời an ủi sau một ngày dài", "Có những ngày, chỉ cần đi hết ngày đã là đủ. Hãy bắt đầu với Still Here và những lựa chọn tiếp thêm tinh thần khi bạn muốn dừng lại một chút, thở chậm hơn và dành khoảng lặng cho bản thân."],
-        ["Ca khúc cho một khởi đầu mới", "Bạn không cần đợi mọi thứ hoàn hảo mới bắt đầu lại. Hướng dẫn này giúp chọn nhạc qua những câu chuyện về việc đứng dậy, tự quyết định và tiếp tục bước đi với cuộc sống mình đang có."],
-        ["Đổi tâm trạng cùng K-pop", "Tạm nghỉ khỏi những suy nghĩ lặp lại và tìm nhịp điệu của riêng bạn. Tuyển chọn thiên về dance này dẫn đến các ca khúc gốc và danh sách phát chính thức để bạn nghe tiếp từ bài hát đầu tiên."],
-        ["K-pop giàu cảm xúc và hip-hop Hàn Quốc", "Bạn cần một chút bình yên hay thêm năng lượng? Hãy chọn theo cảm xúc và câu chuyện phía sau ca khúc. Hướng dẫn giải thích cách chọn nhạc và đưa bạn đến những liên kết nghe chính thức."],
-        ["Phía sau nhạc gốc được tạo cùng AI", "Tìm hiểu quá trình sáng tạo: định hướng của Gauri, phát triển lời cùng ChatGPT, bản thu và giọng hát bằng Suno. Sau khi đọc câu chuyện, hãy chọn ca khúc chạm đến mình và nghe bản chính thức."]
+        [
+          "Âm nhạc cho hành trình đêm",
+          "Bắt đầu với WHAT REMAINS, tiếp nối bằng THE LAST CONFESSION và No Need To Prove. Mạch nghe đi từ cảm xúc còn lại sau tình yêu, đến câu chuyện chưa nói, rồi cảm giác tìm lại chỗ đứng của chính mình."
+        ],
+        [
+          "Lời an ủi sau một ngày dài",
+          "Có những ngày, chỉ cần đi hết ngày đã là đủ. Hãy bắt đầu với Still Here và những lựa chọn tiếp thêm tinh thần khi bạn muốn dừng lại một chút, thở chậm hơn và dành khoảng lặng cho bản thân."
+        ],
+        [
+          "Ca khúc cho một khởi đầu mới",
+          "Bạn không cần đợi mọi thứ hoàn hảo mới bắt đầu lại. Hướng dẫn này giúp chọn nhạc qua những câu chuyện về việc đứng dậy, tự quyết định và tiếp tục bước đi với cuộc sống mình đang có."
+        ],
+        [
+          "Đổi tâm trạng cùng K-pop",
+          "Tạm nghỉ khỏi những suy nghĩ lặp lại và tìm nhịp điệu của riêng bạn. Tuyển chọn thiên về dance này dẫn đến các ca khúc gốc và danh sách phát chính thức để bạn nghe tiếp từ bài hát đầu tiên."
+        ],
+        [
+          "K-pop giàu cảm xúc và hip-hop Hàn Quốc",
+          "Bạn cần một chút bình yên hay thêm năng lượng? Hãy chọn theo cảm xúc và câu chuyện phía sau ca khúc. Hướng dẫn giải thích cách chọn nhạc và đưa bạn đến những liên kết nghe chính thức."
+        ],
+        [
+          "Phía sau nhạc gốc được tạo cùng AI",
+          "Tìm hiểu quá trình sáng tạo: định hướng của Gauri, phát triển lời cùng ChatGPT, bản thu và giọng hát bằng Suno. Sau khi đọc câu chuyện, hãy chọn ca khúc chạm đến mình và nghe bản chính thức."
+        ]
       ],
       "songs": [
         "Điều gì còn ở lại khi tình yêu đã nhạt dần? Cảm xúc ấy mở đầu tuyển chọn cho hành trình đêm. Hãy nghe trước, rồi khám phá cách hai ca khúc tiếp theo nối tiếp mạch cảm xúc này.",
@@ -132,12 +186,30 @@
       "api": "ข้อมูลเพลงสาธารณะและ API",
       "press": "ประวัติศิลปินและข้อมูลสำหรับสื่อ (English)",
       "cards": [
-        ["เพลงสำหรับการเดินทางยามค่ำคืน", "เริ่มด้วย WHAT REMAINS แล้วต่อด้วย THE LAST CONFESSION และ No Need To Prove ลำดับนี้พาจากความรู้สึกที่เหลือหลังความรัก เรื่องราวที่ยังไม่ได้พูด ไปสู่การกลับมายืนอย่างมั่นคงในแบบของตัวเอง"],
-        ["เพลงปลอบใจหลังวันที่เหนื่อยล้า", "บางวัน แค่ผ่านวันนั้นมาได้ก็เพียงพอแล้ว เริ่มจาก Still Here และเพลงที่ช่วยเติมกำลังใจ เมื่ออยากหยุดพัก หายใจช้าลง และให้เวลากับตัวเองสักนิด"],
-        ["เพลงสำหรับการเริ่มต้นใหม่", "ไม่จำเป็นต้องรอให้ทุกอย่างสมบูรณ์แบบก่อนจะเริ่มใหม่ ลองเลือกเพลงจากเรื่องราวของการลุกขึ้น การตัดสินใจด้วยตัวเอง และการเดินหน้าต่อด้วยชีวิตที่คุณมีอยู่ตอนนี้"],
-        ["เปลี่ยนอารมณ์ด้วย K-pop", "พักจากความคิดที่วนอยู่เดิม ๆ แล้วหาจังหวะของตัวเอง เพลงที่เน้นบรรยากาศแดนซ์ในหน้านี้เชื่อมไปยังเพลงต้นฉบับและเพลย์ลิสต์ทางการ เพื่อให้ฟังต่อจากเพลงแรกได้สะดวก"],
-        ["K-pop ถ่ายทอดอารมณ์และฮิปฮอปเกาหลี", "วันนี้ต้องการความสงบหรือพลังเพิ่มอีกนิด? เลือกจากความรู้สึกและเรื่องราวเบื้องหลังเพลง คำแนะนำจะอธิบายเหตุผลของการเลือกฟัง พร้อมลิงก์เพลงทางการ"],
-        ["เบื้องหลังเพลงต้นฉบับที่สร้างร่วมกับ AI", "ทำความรู้จักกระบวนการสร้างสรรค์ ตั้งแต่ทิศทางของ Gauri การพัฒนาถ้อยคำร่วมกับ ChatGPT ไปจนถึงเสียงร้องและบันทึกเสียงด้วย Suno จากนั้นเลือกเพลงที่เรื่องราวตรงกับใจ แล้วฟังฉบับทางการ"]
+        [
+          "เพลงสำหรับการเดินทางยามค่ำคืน",
+          "เริ่มด้วย WHAT REMAINS แล้วต่อด้วย THE LAST CONFESSION และ No Need To Prove ลำดับนี้พาจากความรู้สึกที่เหลือหลังความรัก เรื่องราวที่ยังไม่ได้พูด ไปสู่การกลับมายืนอย่างมั่นคงในแบบของตัวเอง"
+        ],
+        [
+          "เพลงปลอบใจหลังวันที่เหนื่อยล้า",
+          "บางวัน แค่ผ่านวันนั้นมาได้ก็เพียงพอแล้ว เริ่มจาก Still Here และเพลงที่ช่วยเติมกำลังใจ เมื่ออยากหยุดพัก หายใจช้าลง และให้เวลากับตัวเองสักนิด"
+        ],
+        [
+          "เพลงสำหรับการเริ่มต้นใหม่",
+          "ไม่จำเป็นต้องรอให้ทุกอย่างสมบูรณ์แบบก่อนจะเริ่มใหม่ ลองเลือกเพลงจากเรื่องราวของการลุกขึ้น การตัดสินใจด้วยตัวเอง และการเดินหน้าต่อด้วยชีวิตที่คุณมีอยู่ตอนนี้"
+        ],
+        [
+          "เปลี่ยนอารมณ์ด้วย K-pop",
+          "พักจากความคิดที่วนอยู่เดิม ๆ แล้วหาจังหวะของตัวเอง เพลงที่เน้นบรรยากาศแดนซ์ในหน้านี้เชื่อมไปยังเพลงต้นฉบับและเพลย์ลิสต์ทางการ เพื่อให้ฟังต่อจากเพลงแรกได้สะดวก"
+        ],
+        [
+          "K-pop ถ่ายทอดอารมณ์และฮิปฮอปเกาหลี",
+          "วันนี้ต้องการความสงบหรือพลังเพิ่มอีกนิด? เลือกจากความรู้สึกและเรื่องราวเบื้องหลังเพลง คำแนะนำจะอธิบายเหตุผลของการเลือกฟัง พร้อมลิงก์เพลงทางการ"
+        ],
+        [
+          "เบื้องหลังเพลงต้นฉบับที่สร้างร่วมกับ AI",
+          "ทำความรู้จักกระบวนการสร้างสรรค์ ตั้งแต่ทิศทางของ Gauri การพัฒนาถ้อยคำร่วมกับ ChatGPT ไปจนถึงเสียงร้องและบันทึกเสียงด้วย Suno จากนั้นเลือกเพลงที่เรื่องราวตรงกับใจ แล้วฟังฉบับทางการ"
+        ]
       ],
       "songs": [
         "อะไรยังคงอยู่เมื่อความรักค่อย ๆ จางลง? ความรู้สึกนี้เปิดลำดับเพลงสำหรับการเดินทางยามค่ำคืน ลองฟังก่อน แล้วดูว่าสองเพลงถัดไปสานต่ออารมณ์อย่างไร",
@@ -168,12 +240,30 @@
       "api": "Maklumat muzik awam dan API",
       "press": "Profil artis dan kit media (English)",
       "cards": [
-        ["Muzik untuk perjalanan malam", "Mulakan dengan WHAT REMAINS, kemudian THE LAST CONFESSION dan No Need To Prove. Susunannya bergerak daripada perasaan yang masih tinggal selepas cinta, kepada cerita yang terpendam, lalu mencari keyakinan diri semula."],
-        ["Teman selepas hari yang memenatkan", "Ada hari, berjaya mengharunginya pun sudah memadai. Mulakan dengan Still Here dan pilihan lagu yang memberi semangat ketika anda mahu berhenti seketika, menarik nafas dan meluangkan sedikit masa untuk diri sendiri."],
-        ["Lagu untuk permulaan baharu", "Anda tidak perlu menunggu semuanya sempurna untuk bermula semula. Panduan ini membantu anda memilih lagu melalui cerita tentang bangkit, membuat keputusan sendiri dan terus melangkah dengan kehidupan yang ada sekarang."],
-        ["Tukar suasana dengan K-pop", "Berehat sebentar daripada fikiran yang berulang dan temukan rentak sendiri. Pilihan bernuansa tarian ini menghubungkan anda dengan lagu asli dan senarai main rasmi supaya anda boleh meneruskan pendengaran daripada lagu pertama."],
-        ["K-pop penuh emosi dan hip-hop Korea", "Anda perlukan ketenangan atau sedikit tambahan tenaga? Pilih melalui perasaan dan cerita di sebalik lagu. Panduan ini menerangkan cadangan mendengar serta membawa anda terus ke pautan muzik rasmi."],
-        ["Di sebalik muzik asli bersama AI", "Kenali proses kreatifnya: hala tuju Gauri, pengembangan kata bersama ChatGPT, serta rakaman dan vokal menggunakan Suno. Selepas membaca ceritanya, pilih lagu yang dekat di hati dan dengar versi rasminya."]
+        [
+          "Muzik untuk perjalanan malam",
+          "Mulakan dengan WHAT REMAINS, kemudian THE LAST CONFESSION dan No Need To Prove. Susunannya bergerak daripada perasaan yang masih tinggal selepas cinta, kepada cerita yang terpendam, lalu mencari keyakinan diri semula."
+        ],
+        [
+          "Teman selepas hari yang memenatkan",
+          "Ada hari, berjaya mengharunginya pun sudah memadai. Mulakan dengan Still Here dan pilihan lagu yang memberi semangat ketika anda mahu berhenti seketika, menarik nafas dan meluangkan sedikit masa untuk diri sendiri."
+        ],
+        [
+          "Lagu untuk permulaan baharu",
+          "Anda tidak perlu menunggu semuanya sempurna untuk bermula semula. Panduan ini membantu anda memilih lagu melalui cerita tentang bangkit, membuat keputusan sendiri dan terus melangkah dengan kehidupan yang ada sekarang."
+        ],
+        [
+          "Tukar suasana dengan K-pop",
+          "Berehat sebentar daripada fikiran yang berulang dan temukan rentak sendiri. Pilihan bernuansa tarian ini menghubungkan anda dengan lagu asli dan senarai main rasmi supaya anda boleh meneruskan pendengaran daripada lagu pertama."
+        ],
+        [
+          "K-pop penuh emosi dan hip-hop Korea",
+          "Anda perlukan ketenangan atau sedikit tambahan tenaga? Pilih melalui perasaan dan cerita di sebalik lagu. Panduan ini menerangkan cadangan mendengar serta membawa anda terus ke pautan muzik rasmi."
+        ],
+        [
+          "Di sebalik muzik asli bersama AI",
+          "Kenali proses kreatifnya: hala tuju Gauri, pengembangan kata bersama ChatGPT, serta rakaman dan vokal menggunakan Suno. Selepas membaca ceritanya, pilih lagu yang dekat di hati dan dengar versi rasminya."
+        ]
       ],
       "songs": [
         "Apakah yang masih tinggal apabila cinta mulai pudar? Perasaan itu membuka pilihan muzik perjalanan malam ini. Dengarkan dahulu, kemudian lihat bagaimana dua lagu seterusnya menyambung perjalanan emosi tersebut.",
@@ -189,12 +279,12 @@
       "description": "Descubre música original de StarNet Gauri para viajar de noche, encontrar calma después de un día difícil, empezar de nuevo o cambiar de ánimo con K-pop. Guía en español y enlaces oficiales.",
       "heading": "Una canción para lo que sientes hoy",
       "intro": "A veces quieres una canción que te acompañe de regreso a casa. Otras veces solo necesitas sentarte un momento después de un día largo. Descubre el pop, soul, hip hop coreano y K-pop de StarNet Gauri, un proyecto musical independiente de Corea del Sur, y elige lo que conecte contigo hoy.",
-      "language_note": "Esta es una guía para escuchar música en español. Las canciones conservan su idioma original; esta selección incluye temas en coreano y en inglés. Las guías detalladas que aparecen abajo están en inglés.",
+      "language_note": "Estas guías están en español. Las canciones conservan su idioma original; las historias de cada canción y otras páginas pueden estar en inglés o coreano.",
       "moods_heading": "¿Qué te gustaría escuchar ahora?",
       "songs_heading": "Empieza con estas tres canciones",
       "editorial_note": "Estas recomendaciones son una selección del artista basada en las historias publicadas de cada canción. Gauri desarrolla las letras y la dirección creativa junto con ChatGPT; las grabaciones y las voces se generan con Suno.",
       "watch": "Escucha la canción completa en YouTube",
-      "details": "Lee la guía completa en inglés",
+      "details": "Leer la guía",
       "nav_label": "Navegación musical",
       "language_label": "Elige el idioma de la guía",
       "home": "Inicio (en inglés)",
@@ -204,12 +294,30 @@
       "api": "Información musical pública y API",
       "press": "Presentación del artista y material de prensa (en inglés)",
       "cards": [
-        ["Música para viajar de noche", "Empieza con WHAT REMAINS y sigue con THE LAST CONFESSION y No Need To Prove. El recorrido va de lo que queda después del amor a las historias que no contamos, hasta recuperar la confianza en uno mismo."],
-        ["Compañía al final de un día difícil", "Hay días en los que llegar al final ya es suficiente. Empieza con Still Here y otras canciones que dan ánimo cuando necesitas hacer una pausa, respirar con calma y reservar un momento para ti."],
-        ["Canciones para empezar de nuevo", "No hace falta esperar a que todo sea perfecto para volver a empezar. Esta guía propone escuchar historias sobre levantarse, tomar decisiones propias y seguir adelante con la vida que tienes ahora."],
-        ["K-pop para cambiar de ánimo", "Descansa un momento de los pensamientos que dan vueltas y encuentra tu propio ritmo. Esta selección de música para bailar te lleva a canciones originales y listas oficiales para seguir escuchando después del primer tema."],
-        ["K-pop emotivo y hip hop coreano", "¿Hoy buscas tranquilidad o un poco más de energía? Elige según la emoción y la historia de cada canción. La guía explica las propuestas de escucha y te conecta con la música a través de enlaces oficiales."],
-        ["Cómo se crea la música original con IA", "Conoce el proceso creativo: la dirección de Gauri, el trabajo con las palabras junto con ChatGPT y las grabaciones y voces generadas con Suno. Después, elige la historia que más te llegue y escucha la versión oficial."]
+        [
+          "Música para viajar de noche",
+          "Empieza con WHAT REMAINS y sigue con THE LAST CONFESSION y No Need To Prove. El recorrido va de lo que queda después del amor a las historias que no contamos, hasta recuperar la confianza en uno mismo."
+        ],
+        [
+          "Compañía al final de un día difícil",
+          "Hay días en los que llegar al final ya es suficiente. Empieza con Still Here y otras canciones que dan ánimo cuando necesitas hacer una pausa, respirar con calma y reservar un momento para ti."
+        ],
+        [
+          "Canciones para empezar de nuevo",
+          "No hace falta esperar a que todo sea perfecto para volver a empezar. Esta guía propone escuchar historias sobre levantarse, tomar decisiones propias y seguir adelante con la vida que tienes ahora."
+        ],
+        [
+          "K-pop para cambiar de ánimo",
+          "Descansa un momento de los pensamientos que dan vueltas y encuentra tu propio ritmo. Esta selección de música para bailar te lleva a canciones originales y listas oficiales para seguir escuchando después del primer tema."
+        ],
+        [
+          "K-pop emotivo y hip hop coreano",
+          "¿Hoy buscas tranquilidad o un poco más de energía? Elige según la emoción y la historia de cada canción. La guía explica las propuestas de escucha y te conecta con la música a través de enlaces oficiales."
+        ],
+        [
+          "Cómo se crea la música original con IA",
+          "Conoce el proceso creativo: la dirección de Gauri, el trabajo con las palabras junto con ChatGPT y las grabaciones y voces generadas con Suno. Después, elige la historia que más te llegue y escucha la versión oficial."
+        ]
       ],
       "songs": [
         "¿Qué permanece cuando el amor se va apagando? Esa pregunta abre esta selección para viajar de noche. Escucha primero la canción y descubre cómo los dos temas siguientes continúan el recorrido emocional.",
@@ -225,12 +333,12 @@
       "description": "Descubra músicas originais do StarNet Gauri para viagens à noite, dias difíceis, recomeços e momentos de mudar o clima com K-pop. Guia em português do Brasil com links oficiais.",
       "heading": "Uma música para o que você sente hoje",
       "intro": "Às vezes, a volta para casa pede uma música de companhia. Em outros dias, a gente só quer sentar um pouco depois de tanta correria. Conheça o pop, soul, hip-hop coreano e K-pop do StarNet Gauri, um projeto musical independente da Coreia do Sul, e escolha o que combina com o seu momento.",
-      "language_note": "Este é um guia de escuta em português do Brasil. As músicas continuam no idioma original; esta seleção inclui faixas em coreano e em inglês. Os guias detalhados abaixo estão em inglês.",
+      "language_note": "Estes guias estão em português do Brasil. As músicas mantêm o idioma original; as histórias de cada música e outras páginas podem estar em inglês ou coreano.",
       "moods_heading": "O que você está com vontade de ouvir?",
       "songs_heading": "Comece por estas três músicas",
       "editorial_note": "Estas sugestões foram escolhidas pelo artista com base nas histórias publicadas de cada música. Gauri desenvolve as letras e a direção criativa em parceria com o ChatGPT; as gravações e as vozes são geradas com o Suno.",
       "watch": "Ouça a música completa no YouTube",
-      "details": "Leia o guia completo em inglês",
+      "details": "Ver o guia",
       "nav_label": "Navegação musical",
       "language_label": "Escolha o idioma do guia",
       "home": "Início (em inglês)",
@@ -240,12 +348,30 @@
       "api": "Informações públicas sobre as músicas e API",
       "press": "Apresentação do artista e material de imprensa (em inglês)",
       "cards": [
-        ["Música para viagens à noite", "Comece com WHAT REMAINS e siga com THE LAST CONFESSION e No Need To Prove. A sequência vai dos sentimentos que ficam depois do amor às histórias guardadas, até a busca por confiança para seguir do seu jeito."],
-        ["Companhia depois de um dia difícil", "Tem dia em que chegar ao fim já é o bastante. Comece com Still Here e outras escolhas que trazem ânimo quando você quer fazer uma pausa, respirar com calma e reservar um tempo para si."],
-        ["Músicas para recomeçar", "Você não precisa esperar tudo ficar perfeito para começar de novo. Este guia sugere músicas por meio de histórias sobre se levantar, fazer suas próprias escolhas e seguir em frente com a vida que você tem agora."],
-        ["K-pop para mudar o clima", "Dê uma pausa nos pensamentos que ficam se repetindo e encontre seu próprio ritmo. Esta seleção com clima de dança leva a músicas originais e playlists oficiais para você continuar ouvindo depois da primeira faixa."],
-        ["K-pop emotivo e hip-hop coreano", "Hoje você precisa de tranquilidade ou de um pouco mais de energia? Escolha pela emoção e pela história de cada música. O guia explica as sugestões de escuta e conecta você às faixas por links oficiais."],
-        ["Como nasce a música original com IA", "Conheça o processo criativo: a direção de Gauri, o desenvolvimento das palavras com o ChatGPT e as gravações e vozes geradas com o Suno. Depois, escolha a história que tocar você e ouça a versão oficial."]
+        [
+          "Música para viagens à noite",
+          "Comece com WHAT REMAINS e siga com THE LAST CONFESSION e No Need To Prove. A sequência vai dos sentimentos que ficam depois do amor às histórias guardadas, até a busca por confiança para seguir do seu jeito."
+        ],
+        [
+          "Companhia depois de um dia difícil",
+          "Tem dia em que chegar ao fim já é o bastante. Comece com Still Here e outras escolhas que trazem ânimo quando você quer fazer uma pausa, respirar com calma e reservar um tempo para si."
+        ],
+        [
+          "Músicas para recomeçar",
+          "Você não precisa esperar tudo ficar perfeito para começar de novo. Este guia sugere músicas por meio de histórias sobre se levantar, fazer suas próprias escolhas e seguir em frente com a vida que você tem agora."
+        ],
+        [
+          "K-pop para mudar o clima",
+          "Dê uma pausa nos pensamentos que ficam se repetindo e encontre seu próprio ritmo. Esta seleção com clima de dança leva a músicas originais e playlists oficiais para você continuar ouvindo depois da primeira faixa."
+        ],
+        [
+          "K-pop emotivo e hip-hop coreano",
+          "Hoje você precisa de tranquilidade ou de um pouco mais de energia? Escolha pela emoção e pela história de cada música. O guia explica as sugestões de escuta e conecta você às faixas por links oficiais."
+        ],
+        [
+          "Como nasce a música original com IA",
+          "Conheça o processo criativo: a direção de Gauri, o desenvolvimento das palavras com o ChatGPT e as gravações e vozes geradas com o Suno. Depois, escolha a história que tocar você e ouça a versão oficial."
+        ]
       ],
       "songs": [
         "O que permanece quando o amor vai se apagando? Essa pergunta abre a seleção para viagens à noite. Ouça primeiro a música e descubra como as duas faixas seguintes continuam esse caminho de sentimentos.",

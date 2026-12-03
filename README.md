@@ -89,7 +89,7 @@ Designed by GAURI STUDIO · 🎧 Original Soundtrack
 
 ## Search and listening pages
 
-The public music website contains 50 canonical static pages, with English as the
+The public music website contains 62 canonical static pages, with English as the
 default homepage and full homepages in nine languages. The previous `/en/`
 homepage redirects to `/` and is excluded from the sitemap. Each canonical page
 has its own title, description, canonical URL and artist identity data. Listening
@@ -134,8 +134,10 @@ ranking or a channel display in Naver search.
 
 Hindi, Indonesian, Vietnamese, Thai, Malay, Spanish and Brazilian Portuguese listening indexes introduce the
 same original music through translated editorial text, six listening choices
-and three official song links. The detailed linked guides remain in English;
-the songs keep their original languages. English also serves listeners in
+and three official song links. Hindi, Indonesian, Vietnamese, Thai and Malay
+overviews link to English detailed guides. Spanish and Brazilian Portuguese
+overviews link to six fully localized detailed guides each. Songs keep their
+original languages. English also serves listeners in
 Singapore, India, the Philippines and other English-reading audiences.
 
 - [हिन्दी](https://starnetgauri-ai.github.io/hi/listen/)
@@ -149,7 +151,7 @@ Singapore, India, the Philippines and other English-reading audiences.
 `listening-translations.json` stores the translated copy. `localize_listening.py`
 generates the seven pages, a reciprocal nine-language hreflang group, visible
 language selectors and the sitemap entries after the verified snapshot is
-extracted. The builder then validates all 50 canonical pages. Existing artist
+extracted. The builder then validates all 62 canonical pages. Existing artist
 identifiers, verification files, RSS entries and public API contracts are kept.
 
 ## English default and translated homepages
@@ -180,11 +182,37 @@ translation updates. The nine homepages and the nine listening overviews have
 separate reciprocal hreflang groups. The default home alternate is `/`; the
 default listening overview is `/en/listen/`.
 
-This covers the full homepage and listening overview. Detailed song stories,
-catalog, artist information and other linked pages remain Korean or English;
-a localized notice on each homepage explains that coverage. Korean links open
-existing Korean counterparts; other translated homes link to English detailed
-pages. All eight featured videos, six playlists, three sharing controls, artist
+Full homepages and listening overviews are available in nine languages. Six
+detailed listening guides are also available in Spanish and Brazilian Portuguese,
+alongside the original English and Korean versions. Song stories, catalog and
+artist information remain Korean or English; localized notices explain that
+coverage. Korean links open existing Korean counterparts. Spanish and Brazilian
+Portuguese home/overview links open their native detailed guides. All eight featured videos, six playlists, three sharing controls, artist
 identifiers, ownership-verification files, RSS entries and public API contracts
 are preserved.
 
+
+## Spanish and Brazilian Portuguese listening searches
+
+`localize_latin_guides.py` builds six complete guides in each language from
+`latin-guide-translations.json`. The 210 shared copy units include page titles,
+descriptions, song introductions, listening sequences, navigation and structured
+data. The existing player also uses Spanish and Brazilian Portuguese labels and
+only loads YouTube after a listening button is selected. Original recording IDs,
+song order, YouTube links and artist identity stay the same.
+
+| Listening topic | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| Night drive music | [/es/drive/](https://starnetgauri-ai.github.io/es/drive/) | [/pt-br/drive/](https://starnetgauri-ai.github.io/pt-br/drive/) |
+| Songs for a hard day | [/es/listen/hard-day/](https://starnetgauri-ai.github.io/es/listen/hard-day/) | [/pt-br/listen/hard-day/](https://starnetgauri-ai.github.io/pt-br/listen/hard-day/) |
+| A fresh start | [/es/listen/fresh-start/](https://starnetgauri-ai.github.io/es/listen/fresh-start/) | [/pt-br/listen/fresh-start/](https://starnetgauri-ai.github.io/pt-br/listen/fresh-start/) |
+| Feel-good K-pop | [/es/listen/feel-good/](https://starnetgauri-ai.github.io/es/listen/feel-good/) | [/pt-br/listen/feel-good/](https://starnetgauri-ai.github.io/pt-br/listen/feel-good/) |
+| Emotional K-pop and Korean hip-hop | [/es/listen/emotional-kpop/](https://starnetgauri-ai.github.io/es/listen/emotional-kpop/) | [/pt-br/listen/emotional-kpop/](https://starnetgauri-ai.github.io/pt-br/listen/emotional-kpop/) |
+| AI original soundtracks | [/es/listen/ai-original-soundtracks/](https://starnetgauri-ai.github.io/es/listen/ai-original-soundtracks/) | [/pt-br/listen/ai-original-soundtracks/](https://starnetgauri-ai.github.io/pt-br/listen/ai-original-soundtracks/) |
+
+Each topic has its own reciprocal Korean/English/Spanish/Brazilian Portuguese
+hreflang group, self canonical, visible language selector and localized links
+to other listening topics. The Spanish copy uses Latin American terminology;
+Portuguese copy is for Brazil. These are language-specific music resources,
+not separate duplicate pages for each country. Publication and URL notification
+do not establish actual indexing, rankings or audience growth.

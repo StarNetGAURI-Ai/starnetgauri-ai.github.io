@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 from localize_listening import add_localized_indexes
 from home_localization import add_localized_homepages
+from localize_latin_guides import add_latin_guides
 
 ORIGIN = 'https://starnetgauri-ai.github.io'
 NAVER_BLOG = 'https://blog.naver.com/starnetgauri'
@@ -190,6 +191,7 @@ for homepage in [DESTINATION / 'index.html', DESTINATION / 'en/index.html']:
 
 localized_pages = add_localized_indexes(DESTINATION, ORIGIN)
 localized_homepages = add_localized_homepages(DESTINATION, ORIGIN)
+latin_guides = add_latin_guides(DESTINATION, ORIGIN)
 
 
 class Page(HTMLParser):
@@ -212,7 +214,7 @@ class Page(HTMLParser):
 
 pages = sorted(path for path in DESTINATION.rglob('index.html') if path != DESTINATION / 'en/index.html')
 assert manifest['pageCount'] == 36
-assert len(pages) == manifest['pageCount'] - 1 + len(localized_pages) + len(localized_homepages) - 1 == 50
+assert len(pages) == manifest['pageCount'] - 1 + len(localized_pages) + len(localized_homepages) - 1 + len(latin_guides) == 62
 titles = set()
 links = 0
 for file in pages:
@@ -242,7 +244,7 @@ for file in pages:
 
 sitemap = ET.parse(DESTINATION/'sitemap.xml')
 locations = sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-assert len(locations) == len(pages) == 50 and all(x.text.startswith(ORIGIN+'/') for x in locations)
+assert len(locations) == len(pages) == 62 and all(x.text.startswith(ORIGIN+'/') for x in locations)
 assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos']) == 8
 assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) == 6
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
