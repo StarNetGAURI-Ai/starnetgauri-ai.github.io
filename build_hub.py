@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 ORIGIN = 'https://starnetgauri-ai.github.io'
+NAVER_BLOG = 'https://blog.naver.com/starnetgauri'
 NAVER_VERIFICATION = '87b969b0642789e8200cf0a70e341e2600f5cb18'
 NAVER_OWNERSHIP_FILE = 'naver263e2cedf2a4fc5ece7aef7287250f5f.html'
 DESTINATION = Path('_site')
@@ -136,6 +137,7 @@ def prepare_homepage(path):
                 # artist ID and properties, adding the explicit channel type.
                 node['@type'] = list(dict.fromkeys(schema_types(node) + ['Organization']))
                 assert node['url'] == ORIGIN + '/' and node['sameAs'], path
+                node['sameAs'] = list(dict.fromkeys(node['sameAs'] + [NAVER_BLOG]))
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
     text = re.sub(r'<script type="application/ld\+json">(.*?)</script>',
@@ -155,6 +157,19 @@ def prepare_homepage(path):
         assert 'name="naver-site-verification"' not in text, path
         text = text.replace('</head>', verification_tag + '\n</head>', 1)
     assert text.split('</head>', 1)[0].count(verification_tag) == 1, path
+    if 'data-official-blog' not in text:
+        assert text.count('</footer>') == 1, path
+        blog_label = (
+            'Official Naver blog · Korean music notes and playlists'
+            if path.relative_to(DESTINATION).as_posix().startswith('en/')
+            else '공식 네이버 블로그 · 곡 이야기와 재생목록'
+        )
+        text = text.replace(
+            '</footer>',
+            '<p><a data-official-blog href="' + NAVER_BLOG + '">' + blog_label + '</a></p></footer>',
+            1,
+        )
+    assert text.count('data-official-blog') == 1, path
     path.write_text(text)
 
 
