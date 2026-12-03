@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 ORIGIN = 'https://starnetgauri-ai.github.io'
+NAVER_VERIFICATION = '87b969b0642789e8200cf0a70e341e2600f5cb18'
 DESTINATION = Path('_site')
 if DESTINATION.exists():
     shutil.rmtree(DESTINATION)
@@ -143,6 +144,13 @@ def prepare_homepage(path):
             'title="StarNet가우리 곡 이야기" href="' + ORIGIN + '/naver-rss.xml">\n</head>',
             1,
         )
+    verification_tag = (
+        '<meta name="naver-site-verification" content="' + NAVER_VERIFICATION + '" />'
+    )
+    if verification_tag not in text:
+        assert 'name="naver-site-verification"' not in text, path
+        text = text.replace('</head>', verification_tag + '\n</head>', 1)
+    assert text.split('</head>', 1)[0].count(verification_tag) == 1, path
     path.write_text(text)
 
 
