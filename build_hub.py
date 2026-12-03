@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 ORIGIN = 'https://starnetgauri-ai.github.io'
 NAVER_VERIFICATION = '87b969b0642789e8200cf0a70e341e2600f5cb18'
+NAVER_OWNERSHIP_FILE = 'naver263e2cedf2a4fc5ece7aef7287250f5f.html'
 DESTINATION = Path('_site')
 if DESTINATION.exists():
     shutil.rmtree(DESTINATION)
@@ -31,6 +32,9 @@ with ZipFile('music-site.zip') as archive:
         target = DESTINATION/name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+
+# Keep Naver's original ownership file available after every snapshot export.
+shutil.copyfile(NAVER_OWNERSHIP_FILE, DESTINATION / NAVER_OWNERSHIP_FILE)
 
 
 def schema_types(node):
