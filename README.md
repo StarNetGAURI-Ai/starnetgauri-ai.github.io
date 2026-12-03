@@ -9,7 +9,11 @@ StarNet가우리(StarNet Gauri)는 팝·소울·한국어 힙합·K-pop을 선�
 - [기분 전환 K-pop 댄스곡](https://starnetgauri-ai.github.io/listen/feel-good/)
 - [AI 오리지널 사운드트랙과 제작 과정](https://starnetgauri-ai.github.io/listen/ai-original-soundtracks/)
 
-Official public music information hub maintained as **StarNetGAURI-Ai**.
+StarNet Gauri is an independent music project from South Korea sharing original
+pop, soul, Korean hip-hop and K-pop. Explore [night-drive playlists](https://starnetgauri-ai.github.io/en/drive/),
+[songs for a hard day](https://starnetgauri-ai.github.io/en/listen/hard-day/) and
+[feel-good K-pop](https://starnetgauri-ai.github.io/en/listen/feel-good/), with song
+stories and official listening links. Maintained as **StarNetGAURI-Ai**;
 StarNet가우리 and StarNet Gauri identify the same music project.
 
 - [Music hub](https://starnetgauri-ai.github.io/)
