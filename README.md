@@ -89,8 +89,8 @@ Designed by GAURI STUDIO · 🎧 Original Soundtrack
 
 ## Search and listening pages
 
-The public music website contains 41 static pages: the original 36 Korean and
-English pages plus five translated listening indexes. Each page
+The public music website contains 43 static pages: the original 36 Korean and
+English pages plus seven translated listening indexes. Each page
 has its own title, description, canonical URL and artist identity data. Listening
 notes link directly to the original songs and verified channel playlists.
 
@@ -131,7 +131,7 @@ ranking or a channel display in Naver search.
 
 ## Listening guides in more languages
 
-Hindi, Indonesian, Vietnamese, Thai and Malay listening indexes introduce the
+Hindi, Indonesian, Vietnamese, Thai, Malay, Spanish and Brazilian Portuguese listening indexes introduce the
 same original music through translated editorial text, six listening choices
 and three official song links. The detailed linked guides remain in English;
 the songs keep their original languages. English also serves listeners in
@@ -142,10 +142,12 @@ Singapore, India, the Philippines and other English-reading audiences.
 - [Tiếng Việt](https://starnetgauri-ai.github.io/vi/listen/)
 - [ไทย](https://starnetgauri-ai.github.io/th/listen/)
 - [Bahasa Melayu](https://starnetgauri-ai.github.io/ms/listen/)
+- [Español](https://starnetgauri-ai.github.io/es/listen/)
+- [Português (Brasil)](https://starnetgauri-ai.github.io/pt-br/listen/)
 
 `listening-translations.json` stores the translated copy. `localize_listening.py`
-generates the five pages, a reciprocal seven-language hreflang group, visible
+generates the seven pages, a reciprocal nine-language hreflang group, visible
 language selectors and the sitemap entries after the verified snapshot is
-extracted. The builder then validates all 41 canonical pages. Existing artist
+extracted. The builder then validates all 43 canonical pages. Existing artist
 identifiers, verification files, RSS entries and public API contracts are kept.
 

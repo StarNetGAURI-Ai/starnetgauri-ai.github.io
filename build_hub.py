@@ -210,7 +210,7 @@ class Page(HTMLParser):
 
 pages = sorted(DESTINATION.rglob('index.html'))
 assert manifest['pageCount'] == 36
-assert len(pages) == manifest['pageCount'] + len(localized_pages) == 41
+assert len(pages) == manifest['pageCount'] + len(localized_pages) == 43
 titles = set()
 links = 0
 for file in pages:
@@ -240,7 +240,7 @@ for file in pages:
 
 sitemap = ET.parse(DESTINATION/'sitemap.xml')
 locations = sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-assert len(locations) == len(pages) == 41 and all(x.text.startswith(ORIGIN+'/') for x in locations)
+assert len(locations) == len(pages) == 43 and all(x.text.startswith(ORIGIN+'/') for x in locations)
 assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos']) == 8
 assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) == 6
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()

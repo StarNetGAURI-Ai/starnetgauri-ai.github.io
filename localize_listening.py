@@ -35,10 +35,10 @@ STYLE = '''
 def add_localized_indexes(destination, origin, data_path=Path('listening-translations.json')):
     data = json.loads(data_path.read_text(encoding='utf-8'))
     translations = data['languages']
-    assert {item['code'] for item in translations} == {'hi', 'id', 'vi', 'th', 'ms'}
-    assert len(translations) == 5
+    assert {item['code'] for item in translations} == {'hi', 'id', 'vi', 'th', 'ms', 'es', 'pt-BR'}
+    assert len(translations) == 7
     variants = [('ko', '한국어', '/listen/'), ('en', 'English', '/en/listen/')]
-    variants += [(item['code'], item['label'], '/' + item['code'] + '/listen/') for item in translations]
+    variants += [(item['code'], item['label'], '/' + item['code'].lower() + '/listen/') for item in translations]
     alternates = ''.join(
         '<link rel="alternate" hreflang="' + code + '" href="' + origin + route + '">'
         for code, label, route in variants
@@ -63,7 +63,7 @@ def add_localized_indexes(destination, origin, data_path=Path('listening-transla
     for item in translations:
         code = item['code']
         assert len(item['cards']) == 6 and len(item['songs']) == 3
-        route = '/' + code + '/listen/'
+        route = '/' + code.lower() + '/listen/'
         url = origin + route
         text = template.replace('<html lang="en">', '<html lang="' + code + '">', 1)
         text = text.replace('<body>', '<body class="localized-guide">', 1)
@@ -121,13 +121,13 @@ def add_localized_indexes(destination, origin, data_path=Path('listening-transla
         text = text.replace('Public music information & API', escape(item['api']))
         text = text.replace('Artist introduction & media kit', escape(item['press']))
         text = prepare_head(text)
-        target = destination / code / 'listen/index.html'
+        target = destination / code.lower() / 'listen/index.html'
         assert not target.exists(), target
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding='utf-8')
         created.append(target)
 
-    # Every version points to the same seven-page language group, including itself.
+    # Every version points to the same nine-page language group, including itself.
     for code, label, route in variants[:2]:
         target = destination / route.lstrip('/') / 'index.html'
         text = prepare_head(target.read_text(encoding='utf-8'))
@@ -160,7 +160,7 @@ def add_localized_indexes(destination, origin, data_path=Path('listening-transla
     sitemap = ET.parse(destination / 'sitemap.xml')
     for item in translations:
         entry = ET.SubElement(sitemap.getroot(), '{' + namespace + '}url')
-        ET.SubElement(entry, '{' + namespace + '}loc').text = origin + '/' + item['code'] + '/listen/'
+        ET.SubElement(entry, '{' + namespace + '}loc').text = origin + '/' + item['code'].lower() + '/listen/'
         ET.SubElement(entry, '{' + namespace + '}lastmod').text = data['updated']
     sitemap.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     return created
