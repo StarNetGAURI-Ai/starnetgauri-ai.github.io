@@ -129,7 +129,7 @@ def add_localized_homepages(destination, origin, data_path=Path('homepage-transl
     original_verification = re.findall(r'<meta\b[^>]*(?:verification|msvalidate)[^>]*>', original_root)
     alternates = ''.join('<link rel="alternate" hreflang="' + code + '" href="' + origin + route + '">' for code, label, route, locale in HOME_LANGUAGES)
     alternates += '<link rel="alternate" hreflang="x-default" href="' + origin + '/">'
-    extra_style = '<style data-home-language-style>.home-language-switch{display:block;margin:0 0 12px;background:#121b27}.home-language-switch+.hero{padding-top:32px}html[lang="hi"] .brand-tagline,html[lang="th"] .brand-tagline{letter-spacing:normal;line-height:1.5;font-size:clamp(2rem,6vw,4.8rem)}</style>'
+    extra_style = '<style data-home-language-style>header>.brand{flex:0 0 auto;white-space:nowrap}header>nav{min-width:0}.home-language-switch{display:block;margin:0 0 12px;background:#121b27}.home-language-switch+.hero{padding-top:32px}html[lang="hi"] .brand-tagline,html[lang="th"] .brand-tagline{letter-spacing:normal;line-height:1.5;font-size:clamp(2rem,6vw,4.8rem)}</style>'
     generated = []
     updated_urls = {origin + entry[2] for entry in HOME_LANGUAGES}
 
