@@ -14,6 +14,7 @@ ORIGIN = 'https://starnetgauri-ai.github.io'
 NAVER_BLOG = 'https://blog.naver.com/starnetgauri'
 NAVER_VERIFICATION = '87b969b0642789e8200cf0a70e341e2600f5cb18'
 NAVER_OWNERSHIP_FILE = 'naver263e2cedf2a4fc5ece7aef7287250f5f.html'
+DAUM_OWNERSHIP_LINE = '#DaumWebMasterTool:80a5e236d8802bc9f8608f31b2d1e67955202ddc1ccd1e386781e606b35be94a:8E8zdFtPuKWBGgTlQXO7kQ=='
 DESTINATION = Path('_site')
 if DESTINATION.exists():
     shutil.rmtree(DESTINATION)
@@ -36,6 +37,15 @@ with ZipFile('music-site.zip') as archive:
 
 # Keep Naver's original ownership file available after every snapshot export.
 shutil.copyfile(NAVER_OWNERSHIP_FILE, DESTINATION / NAVER_OWNERSHIP_FILE)
+
+# Keep Daum's public ownership comment when regenerating the static snapshot.
+robots_path = DESTINATION / 'robots.txt'
+robots_lines = [
+    line for line in robots_path.read_text().splitlines()
+    if not line.startswith('#DaumWebMasterTool:')
+]
+robots_path.write_text('\n'.join(robots_lines).rstrip() + '\n\n' + DAUM_OWNERSHIP_LINE + '\n')
+assert robots_path.read_text().splitlines().count(DAUM_OWNERSHIP_LINE) == 1
 
 
 def schema_types(node):
