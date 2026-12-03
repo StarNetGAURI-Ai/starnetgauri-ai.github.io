@@ -89,8 +89,8 @@ Designed by GAURI STUDIO · 🎧 Original Soundtrack
 
 ## Search and listening pages
 
-The public music website contains 62 canonical static pages, with English as the
-default homepage and full homepages in nine languages. The previous `/en/`
+The public music website contains 70 canonical static pages, with English as the
+default homepage and full homepages in ten languages. The previous `/en/`
 homepage redirects to `/` and is excluded from the sitemap. Each canonical page
 has its own title, description, canonical URL and artist identity data. Listening
 notes link directly to the original songs and verified channel playlists.
@@ -122,7 +122,7 @@ the eight existing song-story pages. Its item links and stable GUIDs point to th
 host. Submit it with `sitemap.xml` after verifying this host in Search Advisor.
 The existing music/video RSS and JSON Feed keep their original URLs and entries.
 
-All nine homepages retain the established MusicGroup identity and add its explicit
+All ten homepages retain the established MusicGroup identity and add its explicit
 Organization type for Naver's channel markup, plus discovery of the article RSS.
 They also link to the [official Naver blog](https://blog.naver.com/starnetgauri)
 in their visible footers and include it in the artist's `sameAs` channel list.
@@ -132,10 +132,10 @@ ranking or a channel display in Naver search.
 
 ## Listening guides in more languages
 
-Hindi, Indonesian, Vietnamese, Thai, Malay, Spanish and Brazilian Portuguese listening indexes introduce the
+Hindi, Indonesian, Vietnamese, Thai, Malay, Spanish, Brazilian Portuguese and Arabic listening indexes introduce the
 same original music through translated editorial text, six listening choices
 and three official song links. Hindi, Indonesian, Vietnamese, Thai and Malay
-overviews link to English detailed guides. Spanish and Brazilian Portuguese
+overviews link to English detailed guides. Spanish, Brazilian Portuguese and Arabic
 overviews link to six fully localized detailed guides each. Songs keep their
 original languages. English also serves listeners in
 Singapore, India, the Philippines and other English-reading audiences.
@@ -149,9 +149,9 @@ Singapore, India, the Philippines and other English-reading audiences.
 - [Português (Brasil)](https://starnetgauri-ai.github.io/pt-br/listen/)
 
 `listening-translations.json` stores the translated copy. `localize_listening.py`
-generates the seven pages, a reciprocal nine-language hreflang group, visible
+generates the eight pages, a reciprocal ten-language hreflang group, visible
 language selectors and the sitemap entries after the verified snapshot is
-extracted. The builder then validates all 62 canonical pages. Existing artist
+extracted. The builder then validates all 70 canonical pages. Existing artist
 identifiers, verification files, RSS entries and public API contracts are kept.
 
 ## English default and translated homepages
@@ -174,20 +174,21 @@ translation service, API account or browser translation extension.
 | Bahasa Melayu | [/ms/](https://starnetgauri-ai.github.io/ms/) | [/ms/listen/](https://starnetgauri-ai.github.io/ms/listen/) |
 | Español | [/es/](https://starnetgauri-ai.github.io/es/) | [/es/listen/](https://starnetgauri-ai.github.io/es/listen/) |
 | Português (Brasil) | [/pt-br/](https://starnetgauri-ai.github.io/pt-br/) | [/pt-br/listen/](https://starnetgauri-ai.github.io/pt-br/listen/) |
+| العربية | [/ar/](https://starnetgauri-ai.github.io/ar/) | [/ar/listen/](https://starnetgauri-ai.github.io/ar/listen/) |
 
 `home_localization.py` generates these homepages from the existing English
 homepage and the 153 copy units in `homepage-translations.json`. It checks the
 source text before rendering, so later source changes require corresponding
-translation updates. The nine homepages and the nine listening overviews have
+translation updates. The ten homepages and the ten listening overviews have
 separate reciprocal hreflang groups. The default home alternate is `/`; the
 default listening overview is `/en/listen/`.
 
-Full homepages and listening overviews are available in nine languages. Six
-detailed listening guides are also available in Spanish and Brazilian Portuguese,
+Full homepages and listening overviews are available in ten languages. Six
+detailed listening guides are also available in Spanish, Brazilian Portuguese and Arabic,
 alongside the original English and Korean versions. Song stories, catalog and
 artist information remain Korean or English; localized notices explain that
-coverage. Korean links open existing Korean counterparts. Spanish and Brazilian
-Portuguese home/overview links open their native detailed guides. All eight featured videos, six playlists, three sharing controls, artist
+coverage. Korean links open existing Korean counterparts. Spanish, Brazilian
+Portuguese and Arabic home/overview links open their native detailed guides. All eight featured videos, six playlists, three sharing controls, artist
 identifiers, ownership-verification files, RSS entries and public API contracts
 are preserved.
 
@@ -216,3 +217,31 @@ to other listening topics. The Spanish copy uses Latin American terminology;
 Portuguese copy is for Brazil. These are language-specific music resources,
 not separate duplicate pages for each country. Publication and URL notification
 do not establish actual indexing, rankings or audience growth.
+
+
+## Arabic listening searches
+
+Arabic is available as the tenth homepage and listening-overview language.
+The shared detailed-guide generator also creates six Arabic guides, each with
+Arabic titles, descriptions, editorial notes, navigation, player labels and
+self canonical. Their hreflang groups contain Korean, English, Spanish,
+Brazilian Portuguese and Arabic, with English as the default alternative.
+Arabic pages use `lang="ar"` and `dir="rtl"`, logical text alignment and isolated
+original song titles. The Arabic copy uses Modern Standard Arabic for readers
+across the Arab world; it is not a separate set of country-duplicate pages.
+
+| Listening topic | Arabic guide |
+| --- | --- |
+| Night drive music | [موسيقى للقيادة ليلاً](https://starnetgauri-ai.github.io/ar/drive/) |
+| Songs for a hard day | [أغانٍ ليوم صعب](https://starnetgauri-ai.github.io/ar/listen/hard-day/) |
+| A fresh start | [أغانٍ لبداية جديدة](https://starnetgauri-ai.github.io/ar/listen/fresh-start/) |
+| Feel-good K-pop | [كيبوب لتغيير المزاج](https://starnetgauri-ai.github.io/ar/listen/feel-good/) |
+| Emotional K-pop and Korean hip-hop | [كيبوب عاطفي وهيب هوب كوري](https://starnetgauri-ai.github.io/ar/listen/emotional-kpop/) |
+| AI original soundtracks | [الموسيقى الأصلية بالذكاء الاصطناعي](https://starnetgauri-ai.github.io/ar/listen/ai-original-soundtracks/) |
+
+The homepage and overview link to these Arabic guides. Song stories, the
+release catalog and other untranslated destinations remain Korean or English,
+with localized notices explaining coverage. Recordings keep their original
+languages. Existing ownership files, API contracts and artist identity remain
+preserved. Publishing and IndexNow receipt do not establish actual indexing,
+rankings or country-specific traffic.

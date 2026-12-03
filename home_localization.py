@@ -1,4 +1,4 @@
-"""Build the same complete music homepage from an English base in nine languages."""
+"""Build complete music homepages from a shared English base."""
 from html import escape, unescape
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -11,6 +11,7 @@ HOME_LANGUAGES = [
     ('vi', 'Tiếng Việt', '/vi/', 'vi_VN'), ('th', 'ไทย', '/th/', 'th_TH'),
     ('ms', 'Bahasa Melayu', '/ms/', 'ms_MY'), ('es', 'Español', '/es/', 'es_MX'),
     ('pt-BR', 'Português (Brasil)', '/pt-br/', 'pt_BR'),
+    ('ar', 'العربية', '/ar/', 'ar_SA'),
 ]
 
 ENGLISH_NORMALIZATION = {
@@ -42,6 +43,41 @@ ENGLISH_NORMALIZATION = {
 ATTRIBUTE_NAMES = {'title', 'aria-label', 'alt', 'data-text'}
 TOKENS = re.compile(r'(?P<skip><script\b.*?</script>|<style\b.*?</style>|<!--.*?-->)|(?P<tag><[^>]+>)|(?P<text>[^<]+)', re.S | re.I)
 ATTRIBUTES = re.compile(r'(?P<prefix>\b(?P<name>[\w:-]+)=)(?P<quote>["\x27])(?P<value>.*?)(?P=quote)', re.S)
+
+
+def apply_arabic_direction(destination):
+    """Use RTL layout while isolating original song titles and language names."""
+    style = '''
+html[dir="rtl"]{text-align:start}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,
+html[dir="rtl"] .eyebrow,html[dir="rtl"] .brand-tagline{letter-spacing:normal;line-height:1.6}
+html[dir="rtl"] .brand-tagline{font-size:clamp(2rem,6vw,4.8rem)}
+html[dir="rtl"] .brand,html[dir="rtl"] .eyebrow{unicode-bidi:isolate}
+html[dir="rtl"] .brand{direction:ltr}
+html[dir="rtl"] .language-guide-nav [lang]{unicode-bidi:isolate;direction:ltr}
+html[dir="rtl"] .language-guide-nav [lang="ar"]{direction:rtl}
+html[dir="rtl"] .language-note{border-left:0;padding-left:0;border-right:3px solid var(--accent);padding-right:18px}
+html[dir="rtl"] th,html[dir="rtl"] td{text-align:start}
+html[dir="rtl"] .breadcrumbs ol{padding-inline-start:0}
+html[dir="rtl"] header{flex-wrap:wrap}
+html[dir="rtl"] header>.brand{white-space:nowrap;flex:0 0 auto}
+html[dir="rtl"] header nav{display:flex;flex-wrap:wrap;gap:10px 20px;min-width:0}
+html[dir="rtl"] main,html[dir="rtl"] article,html[dir="rtl"] footer{min-width:0;overflow-wrap:break-word}
+'''
+    for target in (destination / 'ar').rglob('index.html'):
+        text = target.read_text(encoding='utf-8')
+        assert text.count('<html lang="ar">') == 1
+        text = text.replace('<html lang="ar">', '<html lang="ar" dir="rtl">', 1)
+        text = text.replace('</head>', '<style data-arabic-direction>' + style + '</style></head>', 1)
+        # A whole Latin/Korean title is isolated from the surrounding Arabic.
+        def isolate(token):
+            value = token.group('text')
+            if value and value.strip() and not re.search(r'[\u0600-\u06ff]', value) and any(c.isalpha() for c in value):
+                return '<bdi dir="auto">' + value + '</bdi>'
+            return token.group(0)
+        head, body = text.split('<body', 1)
+        text = head + '<body' + TOKENS.sub(isolate, body)
+        target.write_text(text, encoding='utf-8')
 
 
 def english_base(text):

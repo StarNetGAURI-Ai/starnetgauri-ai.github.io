@@ -1,4 +1,4 @@
-"""Publish complete Spanish and Brazilian Portuguese music listening guides."""
+"""Publish complete Spanish, Brazilian Portuguese and Arabic listening guides."""
 from hashlib import sha256
 from html import escape, unescape
 from pathlib import Path
@@ -13,7 +13,7 @@ ROUTES = ['/en/drive/', '/en/listen/hard-day/', '/en/listen/fresh-start/',
           '/en/listen/feel-good/', '/en/listen/emotional-kpop/',
           '/en/listen/ai-original-soundtracks/']
 LANGUAGES = [('ko', '한국어'), ('en', 'English'), ('es', 'Español'),
-             ('pt-BR', 'Português (Brasil)')]
+             ('pt-BR', 'Português (Brasil)'), ('ar', 'العربية')]
 
 
 def source_units(destination):
@@ -95,7 +95,7 @@ def add_latin_guides(destination, origin, data_path=Path('latin-guide-translatio
     units = source_units(destination)
     assert units == data['source_units'], 'Update Latin American guide translations for changed copy'
     expected_ids = {unit['id'] for unit in units}
-    assert set(data['translations']) == {'es', 'pt-BR'}
+    assert set(data['translations']) == {'es', 'pt-BR', 'ar'}
     created = []
     changed = set()
 
@@ -119,7 +119,7 @@ def add_latin_guides(destination, origin, data_path=Path('latin-guide-translatio
                 text = text.replace('<body>', '<body class="latin-listening-guide">', 1)
                 text = re.sub(r'(<link rel="canonical" href=")[^"]+', lambda match: match.group(1) + url, text, count=1)
                 text = re.sub(r'(<meta property="og:url" content=")[^"]+', lambda match: match.group(1) + url, text, count=1)
-                text = re.sub(r'(<meta property="og:locale" content=")[^"]+', lambda match: match.group(1) + ('es_MX' if code == 'es' else 'pt_BR'), text, count=1)
+                text = re.sub(r'(<meta property="og:locale" content=")[^"]+', lambda match: match.group(1) + {'es': 'es_MX', 'pt-BR': 'pt_BR', 'ar': 'ar_SA'}[code], text, count=1)
 
                 def translate_schema(node):
                     if isinstance(node, dict):

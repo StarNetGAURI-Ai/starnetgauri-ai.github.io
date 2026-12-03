@@ -37,8 +37,8 @@ STYLE = '''
 def add_localized_indexes(destination, origin, data_path=Path('listening-translations.json')):
     data = json.loads(data_path.read_text(encoding='utf-8'))
     translations = data['languages']
-    assert {item['code'] for item in translations} == {'hi', 'id', 'vi', 'th', 'ms', 'es', 'pt-BR'}
-    assert len(translations) == 7
+    assert {item['code'] for item in translations} == {'hi', 'id', 'vi', 'th', 'ms', 'es', 'pt-BR', 'ar'}
+    assert len(translations) == 8
     variants = [('ko', '한국어', '/listen/'), ('en', 'English', '/en/listen/')]
     variants += [(item['code'], item['label'], '/' + item['code'].lower() + '/listen/') for item in translations]
     alternates = ''.join(
@@ -129,7 +129,7 @@ def add_localized_indexes(destination, origin, data_path=Path('listening-transla
         target.write_text(text, encoding='utf-8')
         created.append(target)
 
-    # Every version points to the same nine-page language group, including itself.
+    # Every version points to the same language group, including itself.
     for code, label, route in variants[:2]:
         target = destination / route.lstrip('/') / 'index.html'
         text = prepare_head(target.read_text(encoding='utf-8'))
