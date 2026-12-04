@@ -1,5 +1,24 @@
 # StarNet가우리 · StarNet Gauri
 
+## Homepage descriptions and artist-to-song connections
+
+The generated Korean homepage uses the artist's concise description of original
+soul, pop, hip-hop, chanson, 4K music videos and emotional drive playlists. The
+English default has the equivalent English description. Their HTML description,
+Open Graph, Twitter and WebPage descriptions stay aligned with the visible intro.
+
+All ten homepages retain one established MusicGroup/Organization identity and
+connect it to the eight visible songs through `track` references. Recording nodes
+are reused from the canonical song-story pages, preserving artist IDs and official
+YouTube links. The collection is not represented as an invented album.
+
+Navigation, language selectors and button labels stay visible and usable, with
+inner `div`/`span` `data-nosnippet` wrappers excluding utility text from Google's
+text snippets. These wrappers do not prevent crawling or remove links. The static
+builder reapplies the changes after every snapshot export and dates only changed
+page entries in the sitemap. Google chooses its snippets and search displays;
+valid metadata does not guarantee a particular snippet, rich result or ranking.
+
 StarNet가우리(StarNet Gauri)는 팝·소울·한국어 힙합·K-pop을 선보이는
 오리지널 음악 채널입니다. 드라이브 뮤직, 감성 음악과 오리지널 사운드트랙을
 곡 이야기와 공식 원곡으로 만나보세요.
@@ -252,3 +271,4 @@ with localized notices explaining coverage. Recordings keep their original
 languages. Existing ownership files, API contracts and artist identity remain
 preserved. Publishing and IndexNow receipt do not establish actual indexing,
 rankings or country-specific traffic.
+

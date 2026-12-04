@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit
@@ -223,6 +224,112 @@ latin_guides = add_latin_guides(DESTINATION, ORIGIN)
 apply_arabic_direction(DESTINATION)
 
 
+def refine_search_presentation(destination):
+    """Keep snippets descriptive and connect the visible songs to their artist."""
+    descriptions = {
+        'en': 'StarNet Gauri (StarNet가우리) official website. Discover original soul, pop, hip-hop and chanson, 4K music videos and emotional night-drive playlists.',
+        'ko': 'StarNet가우리 공식 웹사이트. 소울, 팝, 힙합, 샹송을 아우르는 오리지널 음악과 4K 뮤직비디오, 감성 드라이브 플레이리스트를 만나보세요.',
+    }
+    intros = {
+        'en': 'StarNet Gauri (StarNet가우리) official website. Discover original soul, pop, hip-hop and chanson, 4K music videos and <a href="/en/drive/">emotional night-drive playlists</a>. Find <a href="/en/listen/hard-day/">songs for a hard day</a> and <a href="/en/listen/feel-good/">feel-good K-pop</a>.',
+        'ko': 'StarNet가우리 공식 웹사이트. 소울, 팝, 힙합, 샹송을 아우르는 오리지널 음악과 4K 뮤직비디오, <a href="/drive/">감성 드라이브 플레이리스트</a>를 만나보세요. <a href="/listen/hard-day/">퇴근길 위로 노래</a>와 <a href="/listen/feel-good/">기분 전환 K-pop</a>도 함께 들어보세요.',
+    }
+    home_routes = {'/', '/ko/', '/hi/', '/id/', '/vi/', '/th/', '/ms/', '/es/', '/pt-br/', '/ar/'}
+    recordings = {}
+    for story in sorted((destination / 'songs').glob('*/index.html')):
+        for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', story.read_text(), re.S):
+            schema = json.loads(raw)
+            for node in schema.get('@graph', [schema]):
+                if node.get('@type') == 'MusicRecording':
+                    assert node['@id'] not in recordings, story
+                    recordings[node['@id']] = node
+    assert len(recordings) == 8
+    recording_by_url = {node['url']: node for node in recordings.values()}
+    updated = set()
+
+    for page in sorted(destination.rglob('index.html')):
+        route = '/' + page.relative_to(destination).as_posix().removesuffix('index.html')
+        if route == '/en/':  # Keep the established English redirect alias.
+            continue
+        text = page.read_text()
+        before = text
+        language = re.search(r'<html lang="([^"]+)"', text).group(1)
+        if route in home_routes:
+            if language in descriptions:
+                description = escape(descriptions[language], quote=True)
+                for attribute in ['name="description"', 'property="og:description"', 'name="twitter:description"']:
+                    text, count = re.subn(
+                        r'(<meta ' + re.escape(attribute) + r' content=")[^"]*(")',
+                        lambda match: match.group(1) + description + match.group(2), text,
+                    )
+                    assert count == 1, (route, attribute)
+                text, count = re.subn(
+                    r'(<p class="intro" data-search-intro="[^"]+">).*?(</p>)',
+                    lambda match: match.group(1) + intros[language] + match.group(2), text, flags=re.S,
+                )
+                assert count == 1, route
+
+            def connect_artist(match):
+                schema = json.loads(match.group(1))
+                nodes = schema.get('@graph', [schema])
+                artists = [node for node in nodes if 'MusicGroup' in schema_types(node)]
+                assert len(artists) == 1, route
+                artist = artists[0]
+                assert all(node['byArtist']['@id'] == artist['@id'] for node in recordings.values()), route
+                # Reuse the canonical recording nodes already published on the
+                # eight visible song-story pages; do not invent an album.
+                present = {node.get('@id') for node in nodes}
+                for identifier, recording in recordings.items():
+                    if identifier not in present:
+                        nodes.append(json.loads(json.dumps(recording)))
+                artist['track'] = [{'@id': identifier} for identifier in recordings]
+                for node in nodes:
+                    if node.get('@type') == 'WebPage' and language in descriptions:
+                        node['description'] = descriptions[language]
+                    if node.get('@type') == 'ItemList':
+                        for item in node.get('itemListElement', []):
+                            if item.get('url') in recording_by_url:
+                                item['item'] = {'@id': recording_by_url[item['url']]['@id']}
+                return '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + '</script>'
+
+            text, count = re.subn(r'<script type="application/ld\+json">(.*?)</script>', connect_artist, text, flags=re.S)
+            assert count == 1, route
+
+        # Google supports data-nosnippet on div/span/section, not on nav or
+        # button. Inner wrappers preserve the existing elements and selectors.
+        text = re.sub(
+            r'(<nav\b[^>]*>)(.*?)(</nav>)',
+            lambda match: match.group(1) + '<div data-nosnippet data-snippet-navigation style="display:contents">' + match.group(2) + '</div>' + match.group(3),
+            text, flags=re.S,
+        )
+        text = re.sub(
+            r'(<button\b[^>]*>)(.*?)(</button>)',
+            lambda match: match.group(1) + '<span data-nosnippet data-snippet-control>' + match.group(2) + '</span>' + match.group(3),
+            text, flags=re.S,
+        )
+        text = re.sub(
+            r'(<p\b[^>]*\bdata-home-language-coverage[^>]*>.*?</p>)',
+            lambda match: '<div data-nosnippet data-snippet-coverage style="display:contents">' + match.group(1) + '</div>',
+            text, flags=re.S,
+        )
+        if text != before:
+            page.write_text(text)
+            updated.add(ORIGIN + route)
+
+    sitemap = ET.parse(destination / 'sitemap.xml')
+    namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    for entry in sitemap.getroot():
+        if entry.findtext(namespace + 'loc') in updated:
+            lastmod = entry.find(namespace + 'lastmod')
+            if lastmod is None:
+                lastmod = ET.SubElement(entry, namespace + 'lastmod')
+            lastmod.text = '2026-12-05'
+    sitemap.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+
+
+refine_search_presentation(DESTINATION)
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -279,4 +386,5 @@ assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) 
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
 assert 'noindex' in (DESTINATION/'404.html').read_text()
 print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data, sitemap and {len(feed_items)} full-text Korean RSS entries.')
+
 
