@@ -96,6 +96,14 @@ The official website API remains the authoritative source. No API key is require
 - [Suno](https://suno.com/@starnetgauri)
 - [GitHub](https://github.com/StarNetGAURI-Ai)
 
+## Official channel symbol
+
+The site header, browser favicon, Apple touch icon and artist logo metadata use
+the official YouTube channel avatar from `UCDhAVti_Z11BN7d4jR64iUA`. The original
+900×900 image remains in `music-site.zip` at `assets/identity/artist-avatar.jpg`.
+The snapshot also contains resized PNG/ICO copies for browser and Apple icons;
+`build_hub.py` applies the symbol to every generated language and listening page.
+
 ## Rights
 
 Public metadata and listening links do not grant rights to redistribute audio.

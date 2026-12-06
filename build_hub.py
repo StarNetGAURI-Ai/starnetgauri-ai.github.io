@@ -330,6 +330,63 @@ def refine_search_presentation(destination):
 refine_search_presentation(DESTINATION)
 
 
+def apply_channel_symbol(destination):
+    """Use the official YouTube avatar for site branding and browser icons."""
+    avatar = '/assets/identity/artist-avatar.jpg'
+    icon_links = (
+        '<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">'
+        '<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">'
+        '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
+    )
+    brand_style = (
+        '<style data-channel-symbol>'
+        'header .brand{display:inline-flex;align-items:center;gap:12px;line-height:1.2;text-decoration:none}'
+        'header .brand-symbol{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:50%}'
+        'header .brand-wordmark{display:block}'
+        '</style>'
+    )
+
+    def artist_logo(match):
+        schema = json.loads(match.group(1))
+        for node in schema.get('@graph', [schema]):
+            if 'MusicGroup' in schema_types(node):
+                node['logo'] = {
+                    '@type': 'ImageObject',
+                    'url': ORIGIN + avatar,
+                    'contentUrl': ORIGIN + avatar,
+                    'width': 900,
+                    'height': 900,
+                    'caption': 'StarNet가우리 · StarNet Gauri',
+                }
+        return '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + '</script>'
+
+    for page in sorted(destination.rglob('*.html')):
+        text = page.read_text()
+        if '</head>' not in text:  # Leave crawler ownership files intact.
+            continue
+        text = re.sub(
+            r'<link\b(?=[^>]*\brel="(?:icon|shortcut icon|apple-touch-icon)")[^>]*>',
+            '', text,
+        )
+        text = text.replace('</head>', icon_links + brand_style + '</head>', 1)
+        # The media kit uses the same home link without a brand class.
+        text = text.replace('<header><a href="/">', '<header><a class="brand" href="/">', 1)
+        text = re.sub(
+            r'(<a\b[^>]*\bclass="brand"[^>]*>)(.*?)(</a>)',
+            lambda match: (
+                match.group(1) + '<img class="brand-symbol" src="' + avatar + '" '
+                'width="48" height="48" alt="" decoding="async">'
+                '<span class="brand-wordmark">' + match.group(2) + '</span>' + match.group(3)
+            ),
+            text, flags=re.S,
+        )
+        text = re.sub(r'<script type="application/ld\+json">(.*?)</script>', artist_logo, text, flags=re.S)
+        page.write_text(text)
+
+
+apply_channel_symbol(DESTINATION)
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
