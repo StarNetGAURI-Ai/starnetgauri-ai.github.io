@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import shutil
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit
@@ -336,6 +336,44 @@ def refine_search_presentation(destination):
             page.write_text(text)
             updated.add(ORIGIN + route)
 
+    # Keep guide previews and direct listening links aligned across locales.
+    guides = {
+        '/drive/': ('밤 드라이브 음악 추천 | 집에 가는 길에 듣는 3곡 · StarNet가우리',
+            '차를 세우고도 한 곡 더 듣고 싶은 밤. StarNet가우리의 WHAT REMAINS와 THE LAST CONFESSION을 거쳐 한국어 힙합 증명은 끝났어까지 이어 들어보세요.'),
+        '/en/drive/': ('Night Drive Playlist | 3 Songs for the Long Way Home – StarNet Gauri',
+            'Taking the long way home? Play WHAT REMAINS, THE LAST CONFESSION and No Need To Prove by StarNet Gauri, a night drive mix of pop, soul and Korean hip-hop.'),
+        '/es/drive/': ('Música para manejar de noche | 3 canciones de StarNet Gauri',
+            '¿Una vuelta más antes de llegar a casa? Escucha WHAT REMAINS, THE LAST CONFESSION y No Need To Prove de StarNet Gauri, del soul al hip-hop coreano.'),
+        '/pt-br/drive/': ('Playlist para dirigir à noite | 3 músicas de StarNet Gauri',
+            'Mais uma volta antes de chegar em casa? Ouça WHAT REMAINS, THE LAST CONFESSION e No Need To Prove de StarNet Gauri, do soul ao hip-hop coreano.'),
+        '/listen/emotional-kpop/': ('감성 힙합부터 신나는 K-pop까지 | 기분 전환 노래 2곡 · StarNet가우리',
+            '남의 시선이 신경 쓰이는 날엔 StarNet가우리의 한국어 힙합 증명은 끝났어를, 몸을 움직이고 싶을 땐 K-pop 댄스곡 JUST WATCH를 들어보세요.'),
+        '/en/listen/emotional-kpop/': ('Emotional K-pop & Korean Hip-Hop | 2 Songs by StarNet Gauri',
+            'Need a quiet reset or a dance break? Try No Need To Prove for reflective Korean hip-hop or JUST WATCH for a burst of K-pop energy from StarNet Gauri.'),
+        '/es/listen/emotional-kpop/': ('K-pop para bailar e hip-hop coreano | StarNet Gauri',
+            '¿Necesitas un respiro o quieres bailar? Escucha el hip-hop coreano de No Need To Prove o el ritmo K-pop de JUST WATCH, dos canciones de StarNet Gauri.'),
+        '/pt-br/listen/emotional-kpop/': ('K-pop para dançar e hip-hop coreano | StarNet Gauri',
+            'Quer respirar fundo ou dançar? Ouça o hip-hop coreano de No Need To Prove ou sinta a energia do K-pop em JUST WATCH, duas músicas de StarNet Gauri.'),
+    }
+    songs = {'WHAT REMAINS': 'syP9ubX0uI4', 'THE LAST CONFESSION': 'dg9y0VNYVaM',
+             'No Need To Prove': 'm8q9w9liMfg', '증명은 끝났어': 'm8q9w9liMfg', 'JUST WATCH': '7HHBTNx-eQA'}
+    for route, (title, summary) in guides.items():
+        page = destination / route.strip('/') / 'index.html'
+        text = page.read_text()
+        for pattern, value in [(r'<title>(.*?)</title>', title), (r'<meta name="description" content="([^"]+)"', summary)]:
+            old = re.search(pattern, text).group(1)
+            text = text.replace(old, escape(value)).replace(json.dumps(unescape(old), ensure_ascii=False), json.dumps(value, ensure_ascii=False))
+        intro = escape(summary)
+        for name, video in songs.items():
+            if name in intro:
+                url = 'https://www.youtube.com/watch?v=' + video
+                assert f'href="{url}"' in text
+                intro = intro.replace(name, f'<a href="{url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">{name}</a>')
+        text, count = re.subn(r'(<p class="intro" data-search-intro="[^"]*">).*?(</p>)',
+                              lambda m: m[1] + intro + m[2], text, flags=re.S)
+        assert count == 1
+        page.write_text(text)
+        updated.add(ORIGIN + route)
     sitemap = ET.parse(destination / 'sitemap.xml')
     namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     for entry in sitemap.getroot():
@@ -344,7 +382,7 @@ def refine_search_presentation(destination):
             lastmod = entry.find(namespace + 'lastmod')
             if lastmod is None:
                 lastmod = ET.SubElement(entry, namespace + 'lastmod')
-            lastmod.text = '2026-12-20' if location in note_routes or location == ORIGIN + '/ko/' else '2026-12-05'
+            lastmod.text = '2026-12-20' if urlsplit(location).path in guides or location in note_routes or location == ORIGIN + '/ko/' else '2026-12-05'
     sitemap.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
@@ -459,10 +497,11 @@ for file in pages:
 sitemap = ET.parse(DESTINATION/'sitemap.xml')
 locations = sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
 assert len(locations) == len(pages) == 70 and all(x.text.startswith(ORIGIN+'/') for x in locations)
+canonical_urls = {ORIGIN + '/' + p.relative_to(DESTINATION).as_posix().removesuffix('index.html') for p in pages}
+assert {loc.text for loc in locations} == canonical_urls
+(DESTINATION / 'sitemap.txt').write_text(''.join(url + '\n' for url in sorted(canonical_urls)), encoding='utf-8')
 assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos']) == 8
 assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) == 6
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
 assert 'noindex' in (DESTINATION/'404.html').read_text()
 print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data, sitemap and {len(feed_items)} full-text Korean RSS entries.')
-
-
