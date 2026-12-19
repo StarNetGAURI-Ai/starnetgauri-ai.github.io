@@ -118,6 +118,24 @@ ET.SubElement(channel, 'description').text = '드라이브 음악, 퇴근길 위
 ET.SubElement(channel, 'language').text = 'ko-kr'
 article_files = sorted((DESTINATION / 'songs').glob('*/index.html'))
 assert len(article_files) == 8
+# Put listening notes in the article before generating the full-text feed.
+listening_notes = {
+    'what-remains': '이별 후 듣는 팝이 더 필요하다면 <a href="/drive/">밤에 듣는 드라이브 음악 세 곡</a>을 순서대로 들어보세요. WHAT REMAINS가 던진 질문을 THE LAST CONFESSION이 이어받아요.',
+    'the-last-confession': '혼자 운전하는 밤, 미처 꺼내지 못한 말이 떠오른다면 <a href="/drive/">야간 드라이브 플레이리스트</a>의 두 번째 곡 THE LAST CONFESSION을 들어보세요. 마지막 곡은 한국어 힙합 <a href="/songs/no-need-to-prove/">증명은 끝났어</a>예요.',
+    'no-need-to-prove': '퇴근길에도 오늘 들은 말이 자꾸 생각나나요? <a href="/listen/hard-day/">힘든 하루 끝에 듣는 위로 노래</a> 네 곡 중 마지막에 증명은 끝났어를 골랐어요. <a href="/drive/">밤 드라이브 선곡</a>에서는 WHAT REMAINS와 THE LAST CONFESSION에 이어 들어볼 수 있어요.',
+    'still-here': 'Still Here를 듣고 조금 더 걷고 싶다면 <a href="/songs/born-to-feel/">Born to Feel</a>을 이어 들어보세요. 오늘을 어떻게 버텼는지에서 오늘 어떤 마음이었는지로 질문이 바뀌어요.',
+    'just-watch': '리듬을 타며 자신감을 끌어올리고 싶은 날엔 JUST WATCH, 남의 시선에서 잠시 벗어나고 싶은 날엔 <a href="/songs/no-need-to-prove/">증명은 끝났어</a>. 같은 자신감을 K-pop 댄스와 한국어 힙합으로 다르게 풀었어요.',
+}
+note_routes = set()
+for slug, note in listening_notes.items():
+    route = '/songs/' + slug + '/'
+    path = DESTINATION / route.lstrip('/') / 'index.html'
+    html = path.read_text()
+    marker = '<h2>이 노래와 함께 듣기 · Listening guides</h2>'
+    assert html.count(marker) == 1, route
+    path.write_text(html.replace(marker, marker + '<p>' + note + '</p>'))
+    note_routes.add(ORIGIN + route)
+
 for article in article_files:
     html = article.read_text()
     parser = MainText()
@@ -232,7 +250,7 @@ def refine_search_presentation(destination):
     }
     intros = {
         'en': 'StarNet Gauri (StarNet가우리) official website. Discover original soul, pop, hip-hop and chanson, 4K music videos and <a href="/en/drive/">emotional night-drive playlists</a>. Find <a href="/en/listen/hard-day/">songs for a hard day</a> and <a href="/en/listen/feel-good/">feel-good K-pop</a>.',
-        'ko': 'StarNet가우리 공식 웹사이트. 소울, 팝, 힙합, 샹송을 아우르는 오리지널 음악과 4K 뮤직비디오, <a href="/drive/">감성 드라이브 플레이리스트</a>를 만나보세요. <a href="/listen/hard-day/">퇴근길 위로 노래</a>와 <a href="/listen/feel-good/">기분 전환 K-pop</a>도 함께 들어보세요.',
+        'ko': 'StarNet가우리(스타넷가우리 · StarNet Gauri)의 오리지널 소울, 팝, 힙합, 샹송과 4K 뮤직비디오, <a href="/drive/">감성 드라이브 플레이리스트</a>를 만나보세요. <a href="/listen/hard-day/">퇴근길 위로 노래</a>와 <a href="/listen/feel-good/">기분 전환 K-pop</a>도 함께 들어보세요.',
     }
     home_routes = {'/', '/ko/', '/hi/', '/id/', '/vi/', '/th/', '/ms/', '/es/', '/pt-br/', '/ar/'}
     recordings = {}
@@ -275,6 +293,8 @@ def refine_search_presentation(destination):
                 artists = [node for node in nodes if 'MusicGroup' in schema_types(node)]
                 assert len(artists) == 1, route
                 artist = artists[0]
+                if '스타넷가우리' not in artist['alternateName']:
+                    artist['alternateName'].append('스타넷가우리')
                 assert all(node['byArtist']['@id'] == artist['@id'] for node in recordings.values()), route
                 # Reuse the canonical recording nodes already published on the
                 # eight visible song-story pages; do not invent an album.
@@ -319,11 +339,12 @@ def refine_search_presentation(destination):
     sitemap = ET.parse(destination / 'sitemap.xml')
     namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     for entry in sitemap.getroot():
-        if entry.findtext(namespace + 'loc') in updated:
+        location = entry.findtext(namespace + 'loc')
+        if location in updated or location in note_routes:
             lastmod = entry.find(namespace + 'lastmod')
             if lastmod is None:
                 lastmod = ET.SubElement(entry, namespace + 'lastmod')
-            lastmod.text = '2026-12-05'
+            lastmod.text = '2026-12-20' if location in note_routes or location == ORIGIN + '/ko/' else '2026-12-05'
     sitemap.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
 
