@@ -301,3 +301,23 @@ self canonical, VideoObject and MusicRecording metadata, and a non-autoplay
 YouTube embed. Sitemap video entries use the public video player and thumbnail
 URLs. The official deployed endpoints, not the source snapshot, are authoritative.
 Indexing and rankings are not guaranteed by publication or metadata.
+
+### 2026-12-22 — Japanese, Latin American Spanish and Brazilian Portuguese discovery
+
+The same verified public chanson video now has **six** localized watch pages,
+with self-canonicals, reciprocal alternate links and a visible language selector:
+
+- [日本語](https://starnetgauri-ai.github.io/ja/songs/chanson-de-l-ancien-palais/)
+- [Español](https://starnetgauri-ai.github.io/es/songs/chanson-de-l-ancien-palais/)
+- [Português (Brasil)](https://starnetgauri-ai.github.io/pt-br/songs/chanson-de-l-ancien-palais/)
+
+The Spanish and Brazilian homepages link to their matching watch pages, and all
+existing chanson spotlight sections and watch pages provide the six-language
+selector. The watch pages link to the existing night-drive editorial guides, in
+the visitor's language where available. Japanese and French links explicitly
+identify the English homepage/guide fallback. The canonical video, recording
+identity, published dates, rights credits, existing feed entries, and API fields
+are preserved. The validated build has 76 sitemap URLs and 76 canonical pages;
+the six video-sitemap entries point to the same original public video.
+No traffic, ranking, actual watch time, or translation-personalization outcome
+is inferred from publication alone.
