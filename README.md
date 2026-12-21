@@ -280,3 +280,24 @@ languages. Existing ownership files, API contracts and artist identity remain
 preserved. Publishing and IndexNow receipt do not establish actual indexing,
 rankings or country-specific traffic.
 
+
+
+## 2026-12-22 — Chanson de l’ancien palais: official watch pages
+
+The validated site build adds the publicly released 3:59 French chanson visualizer
+without changing the original digital-store release counts or the eight earlier
+song stories. The official site now publishes nine featured video records and
+73 canonical pages, including three translated pages for a single video:
+
+- [Français](https://starnetgauri-ai.github.io/fr/songs/chanson-de-l-ancien-palais/)
+- [English](https://starnetgauri-ai.github.io/en/songs/chanson-de-l-ancien-palais/)
+- [한국어](https://starnetgauri-ai.github.io/songs/chanson-de-l-ancien-palais/)
+- [Official full video on YouTube](https://youtu.be/hyNI1BYcfac)
+
+The public catalog, JSON feed, RSS feed, Korean full-text RSS and existing sitemap
+are regenerated with the new video and translated watch URLs. Existing API paths
+and artist identity stay stable. The three watch pages use reciprocal hreflang,
+self canonical, VideoObject and MusicRecording metadata, and a non-autoplay
+YouTube embed. Sitemap video entries use the public video player and thumbnail
+URLs. The official deployed endpoints, not the source snapshot, are authoritative.
+Indexing and rankings are not guaranteed by publication or metadata.

@@ -443,6 +443,116 @@ def apply_channel_symbol(destination):
         page.write_text(text)
 
 
+def publish_chanson(destination):
+    """Add only the owner-confirmed public full video, with localized watch pages."""
+    title = "Chanson de l’ancien palais"
+    video_id = 'hyNI1BYcfac'
+    watch = 'https://www.youtube.com/watch?v=' + video_id
+    embed = 'https://www.youtube.com/embed/' + video_id
+    thumbnail = 'https://i.ytimg.com/vi/' + video_id + '/hqdefault.jpg'
+    published = '2026-12-22'
+    artist_id = json.loads((destination/'artist.json').read_text())['id']
+    lang_data = {
+        'fr': ('/fr/songs/chanson-de-l-ancien-palais/',
+               "Chanson de l’ancien palais – chanson française nostalgique | StarNet Gauri",
+               "Une chanson française originale de StarNet Gauri, pour une promenade imaginaire dans les rues de Paris, entre cafés tranquilles et lumière dorée.",
+               "Une parenthèse parisienne", "La lumière d'un après-midi, les pierres anciennes et le calme d'un café : cette chanson réunit ces images dans un moment de nostalgie. Les reflets champagne et les mouvements discrets du visualiseur suivent la musique. Installez-vous, laissez passer le temps et écoutez la chanson dans son intégralité.",
+               "Écouter sur YouTube", "À découvrir ensuite", "Site officiel", "Chanson française originale · 3 min 59"),
+        'en': ('/en/songs/chanson-de-l-ancien-palais/',
+               "Chanson de l’ancien palais – Nostalgic French Chanson | StarNet Gauri",
+               "Discover an original French chanson by StarNet Gauri, inspired by quiet Parisian cafés, old streets and golden afternoon light. Watch the full 3:59 visualizer.",
+               "A quiet afternoon in Paris", "Imagine a walk along an old Parisian street, ending at a café as the afternoon light turns golden. This French-language original creates a gentle, nostalgic moment, echoed by a champagne-gold visualizer. Listen when you want to slow down, read or simply enjoy a quiet moment.",
+               "Listen on YouTube", "Keep listening", "Official website", "Original French chanson · 3:59"),
+        'ko': ('/songs/chanson-de-l-ancien-palais/',
+               "Chanson de l’ancien palais | 파리 감성 프랑스 샹송 · StarNet가우리",
+               "StarNet가우리의 오리지널 프랑스어 샹송. 파리의 오래된 거리와 카페, 샴페인 골드 빛의 여운을 담은 3분 59초 풀영상.",
+               "파리의 느린 오후", "고풍스러운 파리의 거리와 조용한 카페, 오후의 황금빛을 떠올리며 듣는 샹송입니다. 샴페인 골드 컬러의 비주얼라이저가 음악의 흐름에 맞춰 움직입니다. 책을 읽거나 혼자 커피를 마시며 잠시 여유를 찾고 싶을 때 한 곡을 온전히 감상해 보세요.",
+               "유튜브에서 전체곡 듣기", "이어서 음악 듣기", "공식 홈페이지", "오리지널 프랑스 샹송 · 3분 59초"),
+    }
+    alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN+v[0]}"/>' for lang,v in lang_data.items()) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN+lang_data["en"][0]}"/>'
+    nav = ' · '.join(f'<a href="{v[0]}" lang="{lang}" hreflang="{lang}">{label}</a>' for lang,label in [('fr','Français'),('en','English'),('ko','한국어')] for v in [lang_data[lang]])
+    ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    vn = 'http://www.google.com/schemas/sitemap-video/1.1'
+    ET.register_namespace('', ns)
+    ET.register_namespace('video', vn)
+    sitemap = ET.parse(destination/'sitemap.xml')
+    for lang,(route,page_title,description,heading,paragraph,cta,next_label,home_label,kicker) in lang_data.items():
+        canonical = ORIGIN + route
+        schema = {'@context':'https://schema.org','@graph':[
+            {'@type':'VideoObject','@id':canonical+'#video','name':title,'description':description,
+             'thumbnailUrl':thumbnail,'uploadDate':published,'duration':'PT3M59S','embedUrl':embed,
+             'url':watch,'inLanguage':'fr','publisher':{'@id':artist_id}},
+            {'@type':'MusicRecording','@id':ORIGIN+lang_data['fr'][0]+'#recording','name':title,
+             'byArtist':{'@id':artist_id},'inLanguage':'fr','duration':'PT3M59S','genre':'Chanson','url':watch,
+             'video':{'@id':canonical+'#video'}},
+            {'@type':'WebPage','@id':canonical,'url':canonical,'name':page_title,'description':description,
+             'inLanguage':lang,'mainEntity':{'@id':canonical+'#video'}},
+        ]}
+        e=escape
+        page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)}</title><meta name="description" content="{e(description,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1"><link rel="canonical" href="{canonical}">{alternates}<meta property="og:type" content="website"><meta property="og:title" content="{e(page_title,quote=True)}"><meta property="og:description" content="{e(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{thumbnail}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(page_title,quote=True)}"><meta name="twitter:description" content="{e(description,quote=True)}"><meta name="twitter:image" content="{thumbnail}"><link rel="alternate" type="application/rss+xml" title="StarNet Gauri" href="{ORIGIN}/api/v1/feed.xml"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><style>
+        :root{{color-scheme:dark;background:#11151d;color:#f5eee1;font-family:system-ui,sans-serif;line-height:1.7}}body{{margin:0}}header,main,footer{{max-width:900px;margin:auto;padding:20px 24px}}header{{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #534b42}}a{{color:#f3cc9a}}.brand{{font-size:1.1rem;font-weight:700}}.kicker{{color:#e1b680;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}}h1{{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.08;margin:10px 0 20px;letter-spacing:-.04em}}iframe{{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#222}}.cta{{display:inline-block;background:#f2cf9a;color:#21190e;font-weight:750;text-decoration:none;padding:12px 19px;border-radius:6px;margin:12px 0 8px}}article{{max-width:715px}}h2{{line-height:1.3;margin-top:30px}}footer{{color:#cbbfac;border-top:1px solid #534b42;font-size:.85rem}}nav a{{white-space:nowrap}}</style></head><body><header><a class="brand" href="/">StarNet Gauri · StarNet가우리</a><nav aria-label="Language">{nav}</nav></header><main><p class="kicker">{e(kicker)}</p><h1>{e(title)}</h1><iframe src="{embed}" title="{e(title,quote=True)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="cta" href="{watch}">{e(cta)}</a><article><h2>{e(heading)}</h2><p>{e(paragraph)}</p><p>{e(description)}</p><h2>{e(next_label)}</h2><p><a href="https://www.youtube.com/watch?v=OU0z_ycRUME">La chanson sur le vent</a> · <a href="/{'ko/' if lang=='ko' else ''}">{e(home_label)}</a> · <a href="https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA">StarNet Gauri YouTube</a></p></article></main><footer>🎧 Original Soundtrack by StarNet가우리™ (StarNet Gauri) · Designed by GAURI STUDIO · © 2026 StarNet가우리. All Rights Reserved.</footer></body></html>'''
+        f=destination/route.strip('/')/'index.html'; assert not f.exists()
+        f.parent.mkdir(parents=True,exist_ok=True); f.write_text(page,encoding='utf-8')
+        entry=ET.SubElement(sitemap.getroot(),'{'+ns+'}url')
+        ET.SubElement(entry,'{'+ns+'}loc').text=canonical
+        ET.SubElement(entry,'{'+ns+'}lastmod').text=published
+        v=ET.SubElement(entry,'{'+vn+'}video')
+        for k,value in [('thumbnail_loc',thumbnail),('title',title),('description',description),('player_loc',embed),('duration','239'),('publication_date',published)]:
+            ET.SubElement(v,'{'+vn+'}'+k).text=value
+    for path,lang,label in [('index.html','en','New French chanson'),('ko/index.html','ko','새 프랑스어 샹송'),('press/index.html','en','New French chanson · press listening reference'),('catalog/index.html','ko','오리지널 프랑스어 샹송')]:
+        file=destination/path; page=file.read_text()
+        route=lang_data[lang][0]
+        snippet=f'<section data-chanson-spotlight><h2>{escape(label)}</h2><p><a href="{route}">{escape(title)}</a> · <a href="{lang_data["fr"][0]}" lang="fr">Français</a> · <a href="{watch}">YouTube · 3:59</a></p></section>'
+        assert page.count('</main>')==1 and 'data-chanson-spotlight' not in page
+        file.write_text(page.replace('</main>',snippet+'</main>',1))
+        loc=ORIGIN+'/'+path.removesuffix('index.html')
+        for entry in sitemap.getroot():
+            if entry.findtext('{'+ns+'}loc')==loc:
+                last=entry.find('{'+ns+'}lastmod')
+                if last is None: last=ET.SubElement(entry,'{'+ns+'}lastmod')
+                last.text=published
+    sitemap.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    # Keep the original release count and schema; this is a verified public video, not a claimed DSP release.
+    for path in ['catalog.json','api/v1/catalog.json']:
+        f=destination/path; d=json.loads(f.read_text())
+        assert len(d['featuredVideos'])==8
+        d['metadataUpdatedOn']=published
+        d['featuredVideos'].insert(0,{'id':'chanson-de-l-ancien-palais','title':title,
+            'publicTitle':title+' | French Chanson · Paris Golden Hour | StarNet가우리',
+            'listenUrl':watch,'language':'fr','durationSeconds':239,'genres':['Chanson'],
+            'story':{'en':lang_data['en'][2],'ko':lang_data['ko'][2]},
+            'listeningSuggestion':{'en':'For a quiet afternoon or a Parisian café mood.','ko':'카페에서 커피를 마시며 조용히 듣기 좋은 곡.'},
+            'storyUrl':ORIGIN+lang_data['ko'][0]})
+        f.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+    for path in ['index.json','api/v1/index.json']:
+        f=destination/path;d=json.loads(f.read_text());d['metadataUpdatedOn']=published
+        f.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+    for path in ['apis.json','.well-known/apis.json']:
+        f=destination/path;d=json.loads(f.read_text());d['modified']=published
+        d['apis'][0]['description']=d['apis'][0]['description'].replace('eight featured video','nine featured video')
+        f.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+    for path in ['feed.json','api/v1/feed.json']:
+        f=destination/path;d=json.loads(f.read_text())
+        d['items'].insert(0,{'id':watch,'url':watch,'external_url':ORIGIN+lang_data['fr'][0],
+            'title':title,'content_text':lang_data['fr'][2]+'\n\n'+lang_data['en'][2]+'\n\n'+lang_data['ko'][2],
+            'authors':[{'name':'StarNet가우리','url':ORIGIN+'/'}]})
+        f.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+    for path in ['feed.xml','api/v1/feed.xml','naver-rss.xml']:
+        f=destination/path;t=ET.parse(f);chan=t.getroot().find('channel');assert chan is not None
+        item=ET.Element('item'); link=ORIGIN+lang_data['ko'][0] if path=='naver-rss.xml' else watch
+        for k,val in [('title',title),('link',link),('guid',link),('description',lang_data['ko'][2]+'\n'+lang_data['ko'][4] if path=='naver-rss.xml' else lang_data['fr'][2]+'\n'+lang_data['en'][2]+'\n'+lang_data['ko'][2])]:
+            ET.SubElement(item,k,{'isPermaLink':'true'} if k=='guid' else {}).text=val
+        chan.insert(next((i for i,child in enumerate(chan) if child.tag=='item'),len(chan)),item)
+        if path!='naver-rss.xml':
+            # Build date is the publication date, not an invented track creation timestamp.
+            old=chan.find('lastBuildDate')
+            if old is not None: old.text='Mon, 21 Dec 2026 21:33:39 +0000'
+        ET.register_namespace('atom','http://www.w3.org/2005/Atom')
+        t.write(f,encoding='utf-8',xml_declaration=True)
+    assert len(ET.parse(destination/'naver-rss.xml').findall('./channel/item'))==15
+    return len(lang_data)
+
+chanson_pages = publish_chanson(DESTINATION)
 apply_channel_symbol(DESTINATION)
 
 
@@ -466,7 +576,7 @@ class Page(HTMLParser):
 
 pages = sorted(path for path in DESTINATION.rglob('index.html') if path != DESTINATION / 'en/index.html')
 assert manifest['pageCount'] == 36
-assert len(pages) == manifest['pageCount'] - 1 + len(localized_pages) + len(localized_homepages) - 1 + len(latin_guides) == 70
+assert len(pages) == manifest['pageCount'] - 1 + len(localized_pages) + len(localized_homepages) - 1 + len(latin_guides) + chanson_pages == 73
 titles = set()
 links = 0
 for file in pages:
@@ -496,12 +606,12 @@ for file in pages:
 
 sitemap = ET.parse(DESTINATION/'sitemap.xml')
 locations = sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-assert len(locations) == len(pages) == 70 and all(x.text.startswith(ORIGIN+'/') for x in locations)
+assert len(locations) == len(pages) == 73 and all(x.text.startswith(ORIGIN+'/') for x in locations)
 canonical_urls = {ORIGIN + '/' + p.relative_to(DESTINATION).as_posix().removesuffix('index.html') for p in pages}
 assert {loc.text for loc in locations} == canonical_urls
 (DESTINATION / 'sitemap.txt').write_text(''.join(url + '\n' for url in sorted(canonical_urls)), encoding='utf-8')
-assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos']) == 8
+assert len(json.loads((DESTINATION/'catalog.json').read_text())['featuredVideos']) == 9
 assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) == 6
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
 assert 'noindex' in (DESTINATION/'404.html').read_text()
-print(f'PASS: {len(pages)} canonical music pages, {links} internal links, eight featured videos, six playlists, structured data, sitemap and {len(feed_items)} full-text Korean RSS entries.')
+print(f'PASS: {len(pages)} canonical music pages, {links} internal links, nine featured videos, six playlists, structured data, sitemap and {len(ET.parse(DESTINATION / "naver-rss.xml").findall("./channel/item"))} full-text Korean RSS entries.')
