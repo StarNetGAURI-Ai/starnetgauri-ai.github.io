@@ -955,3 +955,67 @@ sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=Tru
 assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
 assert len(listener_locales) == 10 and listener_count == 50
 print(f'PASS: {listener_count} human-facing listening links on {len(listener_locales)} localized homepages; canonical URLs unchanged.')
+
+
+# StarNet Music Discovery: progressive enhancement of existing listening hubs.
+# Editorial choices, no profiling or external scripts. All songs remain accessible without JS.
+discovery_extra = {
+    'en': ([], 'Choose a listening mood', 'All moods', 'Song story'),
+    'ko': ([], '지금의 마음을 선택해', '모든 감상 주제', '곡 이야기'),
+    'es': (['Después de una ruptura','Aceptarte tal como eres','Pop y hip-hop coreanos','Un café tranquilo','Gratitud'], 'Elige tu estado de ánimo', 'Todas las opciones', 'Historia de la canción'),
+    'pt-br': (['Depois de um término','Aceitar quem você é','Pop e hip-hop coreanos','Um café tranquilo','Gratidão'], 'Escolha seu momento', 'Todas as opções', 'História da música'),
+    'hi': (['ब्रेकअप के बाद','खुद को अपनाना','कोरियाई पॉप और हिप-हॉप','शांत कैफ़े','आभार'], 'अपना मूड चुनें', 'सभी विकल्प', 'गीत की कहानी'),
+    'id': (['Setelah putus cinta','Menerima diri sendiri','Pop dan hip-hop Korea','Kafe yang tenang','Rasa syukur'], 'Pilih suasana hati', 'Semua pilihan', 'Kisah lagu'),
+    'vi': (['Sau khi chia tay','Chấp nhận bản thân','Pop và hip-hop Hàn Quốc','Quán cà phê yên tĩnh','Lòng biết ơn'], 'Chọn tâm trạng', 'Tất cả lựa chọn', 'Câu chuyện bài hát'),
+    'th': (['หลังความรักจบลง','ยอมรับตัวเอง','ป๊อปและฮิปฮอปเกาหลี','คาเฟ่เงียบสงบ','ความขอบคุณ'], 'เลือกอารมณ์ของคุณ', 'ทุกตัวเลือก', 'เรื่องราวของเพลง'),
+    'ms': (['Selepas putus cinta','Menerima diri sendiri','Pop dan hip-hop Korea','Kafe yang tenang','Kesyukuran'], 'Pilih suasana hati', 'Semua pilihan', 'Kisah lagu'),
+    'ar': (['بعد الفراق','تقبّل الذات','البوب والهيب هوب الكوري','مقهى هادئ','الامتنان'], 'اختر حالتك المزاجية', 'جميع الخيارات', 'قصة الأغنية'),
+}
+discovery_css = '<style>#music-discovery{margin-block:2rem;padding:clamp(1rem,3vw,2rem);border:1px solid currentColor;border-radius:1rem}#music-discovery select{display:block;max-width:100%;width:100%;font:inherit;padding:.65rem;margin:.5rem 0 1rem}#music-discovery [hidden]{display:none!important}#music-discovery [data-discovery-results]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}#music-discovery [data-mood]{border:1px solid currentColor;border-radius:.75rem;padding:1rem;min-width:0}#music-discovery [data-mood] h3{margin-top:0}#music-discovery [data-mood] li{margin-bottom:.8rem}#music-discovery [data-mood] p{margin:.25rem 0}#music-discovery a{overflow-wrap:anywhere}</style>'
+discovery_js = '<script>(function(){const root=document.getElementById("music-discovery");if(!root)return;const controls=root.querySelector("[data-discovery-controls]"),select=controls.querySelector("select"),cards=Array.from(root.querySelectorAll("[data-mood]")),status=root.querySelector("[data-discovery-status]");function filter(){let visible=0;cards.forEach(card=>{card.hidden=select.value!=="all"&&card.dataset.mood!==select.value;if(!card.hidden)visible++;});status.textContent=select.options[select.selectedIndex].text+" · "+visible+"/"+cards.length;}select.addEventListener("change",filter);controls.hidden=false;filter();})();</script>'
+discovery_pages = 0
+for home_route,(lang,heading,intro,listen_label,labels) in listener_locales.items():
+    extra,prompt,all_label,story_label = discovery_extra[lang]
+    labels = labels + extra
+    assert len(labels) == len(recommendations) == 9
+    guide_route = '/listen/' if lang == 'ko' else '/' + lang + '/listen/'
+    guide_path = DESTINATION / guide_route.lstrip('/') / 'index.html'
+    content = guide_path.read_text(encoding='utf-8')
+    assert 'id="music-discovery"' not in content and content.count('</main>') == 1 and content.count('</head>') == 1
+    part = '<section id="music-discovery" lang="'+lang+'"><h2>StarNet Music Discovery</h2><p>'+escape(intro)+'</p>'
+    part += '<div data-discovery-controls hidden><label for="discovery-choice">'+escape(prompt)+'</label><select id="discovery-choice"><option value="all">'+escape(all_label)+'</option>'
+    for label,rec in zip(labels,recommendations):
+        part += '<option value="'+escape(rec['id'],quote=True)+'">'+escape(label)+'</option>'
+    part += '</select><p data-discovery-status role="status" aria-live="polite"></p></div><div data-discovery-results>'
+    for label,rec in zip(labels,recommendations):
+        part += '<article data-mood="'+escape(rec['id'],quote=True)+'"><h3>'+escape(label)+'</h3><ul>'
+        for track in rec['tracks']:
+            part += '<li><strong>'+escape(track['title'])+'</strong><p><a href="'+escape(track['listenUrl'],quote=True)+'" aria-label="'+escape(listen_label+': '+track['title'],quote=True)+'">'+escape(listen_label)+'</a> · <a href="'+escape(track['storyUrl'],quote=True)+'" aria-label="'+escape(story_label+': '+track['title'],quote=True)+'">'+escape(story_label)+'</a></p>'
+            if lang in ('en','ko') and track['whyThisTrack'].get(lang):
+                part += '<p>'+escape(track['whyThisTrack'][lang])+'</p>'
+            part += '</li>'
+        part += '</ul></article>'
+    part += '</div></section>'+discovery_js
+    content = content.replace('</head>',discovery_css+'</head>',1).replace('</main>',part+'</main>',1)
+    check = Page(); check.feed(content)
+    assert check.canonical == [ORIGIN+guide_route] and check.h1 == 1 and len(check.ids) == len(set(check.ids))
+    assert content.count('data-mood="') == 9 and all(track['listenUrl'] in check.links and track['storyUrl'] in check.links for rec in recommendations for track in rec['tracks'])
+    guide_path.write_text(content,encoding='utf-8')
+    home_path = DESTINATION / home_route.lstrip('/') / 'index.html'
+    home_content = home_path.read_text(encoding='utf-8')
+    if lang == 'en':
+        home_content = home_content.replace('<section data-listener-path lang="en"><h2>Find music for your moment</h2>','<section data-listener-path lang="en"><h2>Play a song for your mood</h2>',1)
+    link = guide_route+'#music-discovery'
+    home_content,count = re.subn(r'(<section data-listener-path[^>]*><h2>.*?</h2>)',lambda m:m.group(1)+'<p><a href="'+link+'">StarNet Music Discovery · '+escape(prompt)+'</a></p>',home_content,count=1)
+    assert count == 1,home_route
+    home_check=Page(); home_check.feed(home_content); assert link in home_check.links and home_check.canonical == [ORIGIN+home_route]
+    home_path.write_text(home_content,encoding='utf-8')
+    discovery_pages += 1
+    for entry in sitemap.getroot():
+        if entry.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') in (ORIGIN+guide_route,ORIGIN+home_route):
+            last=entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            if last is None: last=ET.SubElement(entry,'{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            last.text='2026-12-24'
+sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+assert discovery_pages == 10 and len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
+print(f'PASS: Music Discovery on {discovery_pages} existing localized guide pages, nine choices, {sum(len(rec["tracks"]) for rec in recommendations)} editorial suggestions per page, no new canonical URLs.')
