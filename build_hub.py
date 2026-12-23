@@ -904,3 +904,54 @@ for route, korean in [('/',False),('/ko/',True),('/music-data/',False)]:
 sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
 print(f'PASS: {len(all_nodes)} unique graph nodes; {len(recommendations)} listening intents; {len(recording_refs)} existing recordings; API directory and OpenAPI paths')
+
+
+# Human-facing listening paths, drawn from the same validated GEO recommendations.
+# No new landing pages, rankings, or changed recording identifiers.
+listener_locales = {
+    '/': ('en', 'Find music for your moment', 'Choose an original song for your mood.', 'Listen on YouTube', ['After a hard day', 'Night drive', 'A fresh start', 'Dance and lift your mood', 'After a breakup', 'Accept yourself', 'Korean pop and hip-hop', 'Quiet café', 'Gratitude']),
+    '/ko/': ('ko', '지금 내 마음에 맞는 음악', '오늘의 기분과 상황에 맞는 오리지널 곡을 골라 들어보세요.', '유튜브에서 듣기', ['힘든 하루 끝', '야간 드라이브', '새로운 시작', '기분 전환', '이별 뒤', '나를 있는 그대로', '한국 감성 팝과 힙합', '조용한 카페', '고마운 마음']),
+    '/es/': ('es', 'Música para cada momento', 'Elige una canción original según tu estado de ánimo.', 'Escuchar en YouTube', ['Después de un día difícil', 'Para conducir de noche', 'Un nuevo comienzo', 'Para bailar y animarte']),
+    '/pt-br/': ('pt-br', 'Música para cada momento', 'Escolha uma música original para o seu momento.', 'Ouvir no YouTube', ['Depois de um dia difícil', 'Para dirigir à noite', 'Um novo começo', 'Para dançar e mudar o ânimo']),
+    '/hi/': ('hi', 'हर पल के लिए संगीत', 'अपने मूड के अनुसार कोई मौलिक गीत चुनें।', 'YouTube पर सुनें', ['मुश्किल दिन के बाद', 'रात की ड्राइव', 'एक नई शुरुआत', 'नाचने और मन बदलने के लिए']),
+    '/id/': ('id', 'Musik untuk setiap suasana', 'Pilih lagu orisinal sesuai suasana hati Anda.', 'Dengarkan di YouTube', ['Setelah hari yang berat', 'Perjalanan malam', 'Awal yang baru', 'Menari dan mengubah suasana hati']),
+    '/vi/': ('vi', 'Âm nhạc cho từng khoảnh khắc', 'Chọn một ca khúc nguyên bản phù hợp với tâm trạng của bạn.', 'Nghe trên YouTube', ['Sau một ngày mệt mỏi', 'Lái xe ban đêm', 'Một khởi đầu mới', 'Nhảy và đổi tâm trạng']),
+    '/th/': ('th', 'เพลงสำหรับทุกช่วงเวลา', 'เลือกฟังเพลงต้นฉบับที่เข้ากับอารมณ์ของคุณ', 'ฟังบน YouTube', ['หลังวันที่เหนื่อยล้า', 'ขับรถยามค่ำคืน', 'การเริ่มต้นใหม่', 'เต้นและเปลี่ยนอารมณ์']),
+    '/ms/': ('ms', 'Muzik untuk setiap saat', 'Pilih lagu asli yang sesuai dengan suasana hati anda.', 'Dengar di YouTube', ['Selepas hari yang sukar', 'Memandu pada waktu malam', 'Permulaan baharu', 'Menari dan menceriakan hati']),
+    '/ar/': ('ar', 'موسيقى لكل لحظة', 'اختر أغنية أصلية تناسب حالتك المزاجية.', 'استمع على يوتيوب', ['بعد يوم صعب', 'القيادة ليلاً', 'بداية جديدة', 'الرقص وتغيير المزاج']),
+}
+listener_count = 0
+for route, (lang, heading, intro, listen_label, labels) in listener_locales.items():
+    path = DESTINATION / route.lstrip('/') / 'index.html'
+    content = path.read_text(encoding='utf-8')
+    assert content.count('</main>') == 1 and 'data-listener-path' not in content, route
+    section = f'<section data-listener-path lang="{lang}"><h2>{escape(heading)}</h2><p>{escape(intro)}</p><ul>'
+    for index, label in enumerate(labels):
+        rec = recommendations[index]
+        track = rec['tracks'][0]
+        assert urlsplit(track['listenUrl']).netloc in ('www.youtube.com','youtube.com','youtu.be')
+        assert (DESTINATION / urlsplit(track['storyUrl']).path.lstrip('/') / 'index.html').is_file()
+        section += '<li><strong>' + escape(label) + '</strong> — <a href="' + escape(track['listenUrl'], quote=True) + '" aria-label="' + escape(listen_label + ': ' + track['title'], quote=True) + '">' + escape(track['title']) + '</a>'
+        if lang in ('en','ko'):
+            reason = track['whyThisTrack'].get(lang)
+            if reason:
+                section += '<p>' + escape(reason) + '</p>'
+        section += '</li>'
+        listener_count += 1
+    section += '</ul></section>'
+    anchor = '<section data-geo-discovery>' if '<section data-geo-discovery>' in content else '</main>'
+    content = content.replace(anchor, section + anchor, 1)
+    check = Page(); check.feed(content)
+    assert check.canonical == [ORIGIN + route] and check.h1 == 1 and len(check.ids) == len(set(check.ids))
+    assert all(recommendations[index]['tracks'][0]['listenUrl'] in check.links for index in range(len(labels)))
+    path.write_text(content, encoding='utf-8')
+    for entry in sitemap.getroot():
+        if entry.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') == ORIGIN + route:
+            last = entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            if last is None:
+                last = ET.SubElement(entry, '{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            last.text = '2026-12-24'
+sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
+assert len(listener_locales) == 10 and listener_count == 50
+print(f'PASS: {listener_count} human-facing listening links on {len(listener_locales)} localized homepages; canonical URLs unchanged.')
