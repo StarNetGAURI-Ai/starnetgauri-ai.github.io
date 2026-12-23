@@ -649,3 +649,43 @@ assert len(json.loads((DESTINATION/'playlists.json').read_text())['playlists']) 
 assert ORIGIN+'/sitemap.xml' in (DESTINATION/'robots.txt').read_text()
 assert 'noindex' in (DESTINATION/'404.html').read_text()
 print(f'PASS: {len(pages)} canonical music pages, {links} internal links, nine featured videos, six playlists, structured data, sitemap and {len(ET.parse(DESTINATION / "naver-rss.xml").findall("./channel/item"))} full-text Korean RSS entries.')
+
+
+# Optional public discovery guide for readers and machine-assisted search.
+# Keep established artist IDs, API contracts, and crawler rules unchanged.
+discovery_links = [
+    ('Official music hub', '/'),
+    ('Artist identity and official profiles', '/api/v1/artist.json'),
+    ('Curated catalog and featured videos', '/api/v1/catalog.json'),
+    ('Official playlists', '/api/v1/playlists.json'),
+    ('Listening guide metadata', '/api/v1/guides.json'),
+    ('Public media information', '/api/v1/media.json'),
+    ('API endpoint directory', '/api/v1/index.json'),
+    ('Night drive music | 야간 드라이브 음악', '/drive/'),
+    ('Songs for a hard day | 위로 음악', '/listen/hard-day/'),
+    ('Songs for a fresh start | 새 출발 음악', '/listen/fresh-start/'),
+    ('Feel-good K-pop | 기분 전환 음악', '/listen/feel-good/'),
+    ('Emotional K-pop and Korean hip-hop | 감성 음악', '/listen/emotional-kpop/'),
+    ('Sitemap', '/sitemap.xml'),
+]
+for label, route in discovery_links:
+    target = DESTINATION / route.lstrip('/')
+    if target.is_dir():
+        target = target / 'index.html'
+    assert target.is_file(), (label, route)
+discovery = [
+    '# StarNet가우리™ (StarNet Gauri)',
+    '',
+    '> Independent original music project from South Korea, spanning pop, soul, hip-hop, K-pop and chanson.',
+    '',
+    'StarNet가우리 and StarNet Gauri refer to the same artist project. The official hub and public API provide curated metadata, song stories and listening links; the catalog is not a complete discography.',
+    '',
+    'Official YouTube channel: https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA',
+    '',
+    '## Official sources and listening guides',
+    '',
+]
+discovery.extend(f'- [{label}]({ORIGIN}{route})' for label, route in discovery_links)
+discovery.extend(['', 'Listening suggestions are editorial. Public metadata does not grant audio redistribution rights.'])
+(DESTINATION / 'llms.txt').write_text('\n'.join(discovery) + '\n', encoding='utf-8')
+print('PASS: public discovery guide and linked local targets')
