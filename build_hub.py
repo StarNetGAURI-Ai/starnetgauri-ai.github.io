@@ -689,3 +689,77 @@ discovery.extend(f'- [{label}]({ORIGIN}{route})' for label, route in discovery_l
 discovery.extend(['', 'Listening suggestions are editorial. Public metadata does not grant audio redistribution rights.'])
 (DESTINATION / 'llms.txt').write_text('\n'.join(discovery) + '\n', encoding='utf-8')
 print('PASS: public discovery guide and linked local targets')
+
+
+# Public third-party coverage: dated observations, not endorsements or listener counts.
+coverage = [
+    {'type': 'editorialReview', 'publisher': 'RenderJury', 'author': 'Adrian Bennett',
+     'title': 'WHAT REMAINS', 'publishedOn': '2026-12-04', 'score': 88, 'scoreMaximum': 100,
+     'sourceUrl': 'https://renderjury.com/song-reviews/starnet-gauri-what-remains/',
+     'officialUrl': ORIGIN + '/songs/what-remains/'},
+    {'type': 'editorialReview', 'publisher': 'RenderJury', 'author': 'Adrian Bennett',
+     'title': 'No Need To Prove (증명은 끝났어)', 'publishedOn': '2026-12-04', 'score': 86, 'scoreMaximum': 100,
+     'sourceUrl': 'https://renderjury.com/song-reviews/starnet-gauri-no-need-to-prove/',
+     'officialUrl': ORIGIN + '/songs/no-need-to-prove/'},
+    {'type': 'artistDirectory', 'publisher': 'Lunar Boom Music', 'title': 'StarNet가우리 | StarNet Gauri',
+     'sourceUrl': 'https://www.lunarboommusic.com/music/artists/starnet-starnet-gauri',
+     'officialUrl': ORIGIN + '/'},
+]
+coverage_path = '/api/v1/coverage.json'
+for entry in coverage:
+    assert entry['sourceUrl'].startswith('https://')
+    assert (DESTINATION / urlsplit(entry['officialUrl']).path.lstrip('/') / 'index.html').is_file()
+coverage_data = {'artist': {'name': 'StarNet가우리', 'alternateName': 'StarNet Gauri',
+                            'officialUrl': ORIGIN + '/',
+                            'artistMetadataUrl': ORIGIN + '/api/v1/artist.json'},
+                 'observedOn': '2026-12-24', 'entries': coverage,
+                 'note': 'Third-party editorial scores and directory listings are attributed to their publishers. No listener counts, rankings, endorsements or pending placements are inferred.'}
+(DESTINATION / coverage_path.lstrip('/')).write_text(json.dumps(coverage_data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+with (DESTINATION / 'llms.txt').open('a', encoding='utf-8') as guide:
+    guide.write('\n## Public third-party coverage (observed 2026-12-24)\n\n')
+    for entry in coverage:
+        label = entry['publisher'] + ' — ' + entry['title']
+        if entry['type'] == 'editorialReview':
+            label += ' (' + str(entry['score']) + '/100 editorial score; 2026-12-04)'
+        guide.write(f"- [{label}]({entry['sourceUrl']})\n")
+    guide.write(f'\n[Public coverage data]({ORIGIN}{coverage_path})\n')
+
+def add_public_coverage(route, entries, korean=False):
+    path = DESTINATION / route.lstrip('/') / 'index.html'
+    content = path.read_text(encoding='utf-8')
+    assert content.count('</main>') == 1 and 'data-public-coverage' not in content, route
+    title = '외부 음악 리뷰 및 아티스트 소개' if korean else 'Published music reviews and artist profiles'
+    intro = '외부 매체의 공개 리뷰와 아티스트 소개입니다. 점수는 해당 매체의 평가입니다.' if korean else 'Public third-party sources; scores reflect the individual publisher’s assessment.'
+    html = '<section data-public-coverage><h2>' + title + '</h2><p>' + intro + '</p><ul>'
+    for entry in entries:
+        label = entry['publisher'] + ' — ' + entry['title']
+        if entry['type'] == 'editorialReview':
+            label += f" · {entry['score']}/100 · {entry['publishedOn']}"
+        html += '<li><a href="' + escape(entry['sourceUrl'], quote=True) + '">' + escape(label) + '</a>'
+        if entry['officialUrl'] != ORIGIN + route:
+            html += ' · <a href="' + escape(entry['officialUrl'], quote=True) + '">' + ('공식 음악' if korean else 'Official music') + '</a>'
+        html += '</li>'
+    html += '</ul><p><a href="' + coverage_path + '">' + ('공개 근거 데이터' if korean else 'Public coverage data') + '</a></p></section>'
+    content = content.replace('</main>', html + '</main>', 1)
+    check = Page()
+    check.feed(content)
+    assert check.canonical == [ORIGIN + route] and check.h1 == 1 and coverage_path in check.links
+    assert all(entry['sourceUrl'] in check.links for entry in entries)
+    path.write_text(content, encoding='utf-8')
+    for node in sitemap.getroot():
+        if node.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') == ORIGIN + route:
+            last = node.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            if last is None:
+                last = ET.SubElement(node, '{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            last.text = '2026-12-24'
+
+add_public_coverage('/', coverage)
+add_public_coverage('/ko/', coverage, True)
+add_public_coverage('/songs/what-remains/', coverage[:1], True)
+add_public_coverage('/songs/no-need-to-prove/', coverage[1:2], True)
+if (DESTINATION / 'press/index.html').is_file():
+    add_public_coverage('/press/', coverage)
+sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
+assert len(json.loads((DESTINATION / coverage_path.lstrip('/')).read_text())['entries']) == 3
+print('PASS: three public coverage sources, discovery guide and visible music-page links')
