@@ -763,3 +763,144 @@ sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=Tru
 assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
 assert len(json.loads((DESTINATION / coverage_path.lstrip('/')).read_text())['entries']) == 3
 print('PASS: three public coverage sources, discovery guide and visible music-page links')
+
+
+# Build GEO discovery from the deployed catalogue, preserving existing recording and artist IDs.
+def public_json(name):
+    return json.loads((DESTINATION / 'api/v1' / name).read_text(encoding='utf-8'))
+
+def write_public_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+def page_schema(path):
+    result = []
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', path.read_text(encoding='utf-8'), re.S):
+        data = json.loads(raw)
+        result.extend(data.get('@graph', [data]))
+    return result
+
+artist_data = public_json('artist.json')
+featured = {item['id']: item for item in public_json('catalog.json')['featuredVideos']}
+playlist_data = {item['id']: item for item in public_json('playlists.json')['playlists']}
+guide_data = {item['id']: item for item in public_json('guides.json')['guides']}
+artist_node = next(node for node in page_schema(DESTINATION / 'index.html') if 'MusicGroup' in schema_types(node))
+assert artist_node['@id'] == artist_data['id']
+artist_id = artist_node['@id']
+recording_refs = {}
+recording_nodes = []
+for slug, item in featured.items():
+    story = DESTINATION / urlsplit(item['storyUrl']).path.lstrip('/') / 'index.html'
+    matches = [node for node in page_schema(story) if 'MusicRecording' in schema_types(node)]
+    assert len(matches) == 1, slug
+    original = matches[0]
+    assert original['byArtist']['@id'] == artist_id and original.get('@id'), slug
+    recording_refs[slug] = original['@id']
+    node = {key: original[key] for key in ('@id', '@type', 'name', 'alternateName', 'genre', 'duration', 'inLanguage', 'description', 'url') if key in original}
+    node['byArtist'] = {'@id': artist_id}
+    node['mainEntityOfPage'] = item['storyUrl']
+    reviews = [entry['sourceUrl'] for entry in coverage if entry['type'] == 'editorialReview' and entry['officialUrl'] == item['storyUrl']]
+    if reviews:
+        node['subjectOf'] = [{'@type':'Review', 'url': url} for url in reviews]
+    recording_nodes.append(node)
+assert len(featured) == len(set(recording_refs.values())) == 9
+artist_graph_node = {key: artist_node[key] for key in ('@id', '@type', 'name', 'alternateName', 'description', 'image', 'sameAs', 'url') if key in artist_node}
+artist_graph_node['url'] = ORIGIN + '/'
+artist_graph_node['track'] = [{'@id': ident} for ident in recording_refs.values()]
+
+# Each listening intent is an artist-curated suggestion, not measured popularity or a medical claim.
+intent_specs = [
+    ('comfort', '힘든 하루의 위로', 'Comfort after a hard day', ['still-here','born-to-feel','no-need-to-prove'], 'hard-day', 'comfort', '지친 하루 끝에 듣기 좋은 노래는?', 'What original songs can I listen to after a hard day?', '疲れた一日の終わりに聴きたい音楽は？'),
+    ('night-drive', '감성 야간 드라이브', 'Reflective night drive', ['what-remains','the-last-confession','no-need-to-prove'], 'drive', 'drive', '혼자 밤에 운전할 때 듣기 좋은 음악은?', 'What reflective songs suit a quiet night drive?', '夜のドライブに合う音楽は？'),
+    ('fresh-start', '다시 시작할 용기', 'Courage to start again', ['love-your-fate','still-here'], 'fresh-start', None, '다시 시작하고 싶을 때 듣는 노래는?', 'What songs are good for a fresh start?', '新しい一歩を踏み出すときに聴く曲は？'),
+    ('mood-lift', '기분 전환과 춤', 'Dance and a change of mood', ['just-watch'], 'feel-good', 'kpop', '신나는 K-pop 댄스 음악 추천은?', 'What original K-pop dance music suits a mood change?', '気分転換に聴きたいK-popは？'),
+    ('heartbreak', '이별 뒤 남은 마음', 'Reflection after a breakup', ['what-remains'], None, None, '이별 뒤 조용히 듣기 좋은 팝은?', 'What reflective pop song is about feelings after a breakup?', '別れの後に静かに聴きたい曲は？'),
+    ('self-acceptance', '자기 인정과 감정의 진실함', 'Self-acceptance and emotional honesty', ['no-need-to-prove','born-to-feel','love-your-fate','the-last-confession'], None, None, '나를 있는 그대로 받아들이는 노래는?', 'What songs explore self-acceptance and being honest with yourself?', '自分をそのまま受け入れる歌は？'),
+    ('korean-groove', '감성 한국어 힙합과 K-pop', 'Emotional Korean hip-hop and K-pop', ['no-need-to-prove','just-watch'], 'emotional-kpop', None, '감성 한국어 힙합과 K-pop 추천은?', 'What emotional Korean hip-hop and K-pop originals can I explore?', '感情豊かな韓国ヒップホップやK-popは？'),
+    ('quiet-cafe', '조용한 카페와 프랑스 샹송', 'Quiet café and French chanson', ['chanson-de-l-ancien-palais'], None, None, '조용한 카페에서 듣기 좋은 프랑스 샹송은?', 'What French chanson fits a quiet café atmosphere?', '静かなカフェに合うフランスのシャンソンは？'),
+    ('gratitude', '소방관과 헌신에 대한 감사', 'Gratitude for firefighters', ['fireborn'], None, None, '소방관에게 감사하는 헌정곡은?', 'What original song pays tribute to firefighters?', '消防士に感謝を伝える曲は？'),
+]
+recommendation_path = '/api/v1/recommendations.json'
+graph_path = '/api/v1/graph.json'
+recommendations = []
+intent_nodes = []
+for ident, ko, en, slugs, guide_id, playlist_id, qko, qen, qja in intent_specs:
+    assert all(slug in featured for slug in slugs)
+    tracks = []
+    for slug in slugs:
+        item = featured[slug]
+        tracks.append({'catalogId': slug, 'recordingId': recording_refs[slug], 'title': item['title'],
+                       'listenUrl': item['listenUrl'], 'storyUrl': item['storyUrl'],
+                       'whyThisTrack': item['listeningSuggestion']})
+    rec = {'id': ident, 'label': {'ko':ko, 'en':en}, 'sampleQuestions': {'ko':qko,'en':qen,'ja':qja}, 'tracks':tracks}
+    if guide_id:
+        rec['relatedGuide'] = guide_data[guide_id]['url']
+    if playlist_id:
+        item = playlist_data[playlist_id]
+        rec['relatedPlaylist'] = {'id':playlist_id, 'title':item['title'], 'listenUrl':item['listenUrl'],
+                                  'scope':'Related existing playlist, not an assertion of exact track membership.'}
+    recommendations.append(rec)
+    intent_nodes.append({'@type':'ItemList', '@id':ORIGIN + graph_path + '#intent-' + ident,
+                         'name':en, 'alternateName':ko, 'numberOfItems':len(slugs),
+                         'itemListElement':[{'@type':'ListItem', 'position':i+1, 'item':{'@id':recording_refs[slug]}} for i, slug in enumerate(slugs)]})
+assert len({rec['id'] for rec in recommendations}) == len(recommendations) == 9
+assert {track['catalogId'] for rec in recommendations for track in rec['tracks']} == set(featured)
+write_public_json(DESTINATION / recommendation_path.lstrip('/'), {
+    'apiVersion':'1.0', 'artistId':artist_id, 'artistName':artist_data['name'], 'artistUrl':ORIGIN+'/',
+    'metadataUpdatedOn':'2026-12-24', 'scope':'Static, artist-curated listening suggestions based on the public featured catalogue. No personal profiling, ranking, treatment claim or recommendation guarantee.',
+    'intents':recommendations})
+playlist_nodes = [{'@type':'ItemList', '@id':item['listenUrl'], 'name':item['title']['en'],
+                   'alternateName':item['title']['ko'], 'description':item['description']['en'],
+                   'url':item['listenUrl']} for item in playlist_data.values()]
+all_nodes = [artist_graph_node] + recording_nodes + playlist_nodes + intent_nodes
+assert len({node['@id'] for node in all_nodes}) == len(all_nodes)
+write_public_json(DESTINATION / graph_path.lstrip('/'), {'@context':'https://schema.org', '@graph':all_nodes})
+
+# Discoverable, backward-compatible static endpoints; retain existing API paths.
+new_endpoints = {'coverage':coverage_path, 'recommendations':recommendation_path, 'graph':graph_path}
+for name in ('index.json','api/v1/index.json'):
+    p = DESTINATION / name
+    data = json.loads(p.read_text(encoding='utf-8'))
+    for key, route in new_endpoints.items():
+        assert (DESTINATION / route.lstrip('/')).is_file()
+        data['endpoints'][key] = ORIGIN + route
+    data['metadataUpdatedOn'] = '2026-12-24'
+    write_public_json(p, data)
+for name in ('openapi.json','api/v1/openapi.json'):
+    p = DESTINATION / name
+    if not p.is_file():
+        continue
+    data = json.loads(p.read_text(encoding='utf-8'))
+    for key, route in new_endpoints.items():
+        api_route = '/' + route.rsplit('/',1)[-1]
+        data['paths'][api_route] = {'get':{'operationId':'getStarNet'+key.title(),
+            'summary':{'coverage':'Attributed public third-party coverage','recommendations':'Static editorial music recommendations by listening intent','graph':'Artist and recording identity graph (JSON-LD)'}[key],
+            'responses':{'200':{'description':'Public read-only metadata','content':{'application/json':{'schema':{'type':'object'}}}}}}}
+    write_public_json(p, data)
+with (DESTINATION / 'llms.txt').open('a', encoding='utf-8') as guide:
+    guide.write(f'\n## Artist identity and editorial listening recommendations\n\n- [Artist knowledge graph (JSON-LD)]({ORIGIN}{graph_path})\n- [Listening intents and song recommendations (Korean, English, Japanese questions)]({ORIGIN}{recommendation_path})\n\n')
+    guide.write('The recommendation data is artist-curated and static. Match the listener’s interests to existing songs; cite the official song story and listening link, not a claim of popularity or therapeutic benefit.\n')
+
+# Visible links for readers, not hidden markup or new duplicate landing pages.
+for route, korean in [('/',False),('/ko/',True),('/music-data/',False)]:
+    p = DESTINATION / route.lstrip('/') / 'index.html'
+    if not p.is_file():
+        continue
+    content = p.read_text(encoding='utf-8')
+    assert content.count('</main>') == 1 and 'data-geo-discovery' not in content
+    heading = '음악 탐색 데이터' if korean else 'Music discovery data'
+    label1 = '아티스트 지식 그래프' if korean else 'Artist knowledge graph'
+    label2 = '상황별 음악 추천' if korean else 'Listening recommendations'
+    section = f'<section data-geo-discovery><h2>{heading}</h2><ul><li><a href="{graph_path}">{label1}</a></li><li><a href="{recommendation_path}">{label2}</a></li></ul></section>'
+    content = content.replace('</main>', section+'</main>', 1)
+    check = Page(); check.feed(content)
+    assert check.canonical == [ORIGIN+route] and check.h1 == 1 and graph_path in check.links and recommendation_path in check.links
+    p.write_text(content, encoding='utf-8')
+    for entry in sitemap.getroot():
+        if entry.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') == ORIGIN+route:
+            last = entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            if last is None:
+                last = ET.SubElement(entry, '{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            last.text = '2026-12-24'
+sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
+print(f'PASS: {len(all_nodes)} unique graph nodes; {len(recommendations)} listening intents; {len(recording_refs)} existing recordings; API directory and OpenAPI paths')
