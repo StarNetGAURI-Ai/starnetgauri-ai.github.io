@@ -1019,3 +1019,89 @@ for home_route,(lang,heading,intro,listen_label,labels) in listener_locales.item
 sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 assert discovery_pages == 10 and len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
 print(f'PASS: Music Discovery on {discovery_pages} existing localized guide pages, nine choices, {sum(len(rec["tracks"]) for rec in recommendations)} editorial suggestions per page, no new canonical URLs.')
+
+
+# Music ecosystem: extend existing canonical pages, with no new rights grants.
+# Public, curated recording data is distinct from the released-track catalogue.
+network_routes = set()
+network_css = '<style>[data-network]{margin-block:2rem;padding:clamp(1rem,3vw,2rem);border:1px solid currentColor;border-radius:1rem}[data-network] input,[data-network] select,[data-network] textarea{display:block;width:100%;max-width:100%;padding:.6rem;font:inherit;margin:.5rem 0;box-sizing:border-box}[data-network] textarea{min-height:8rem}[data-network] [hidden]{display:none!important}[data-network-grid]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}[data-network-grid] article{border:1px solid currentColor;border-radius:.7rem;padding:1rem;min-width:0}[data-network] a{overflow-wrap:anywhere}</style>'
+def network_link(url,label):
+    return '<a href="'+escape(url,quote=True)+'">'+escape(label)+'</a>'
+def extend_network(route,section,script=''):
+    path=DESTINATION/route.lstrip('/')/'index.html'
+    content=path.read_text(encoding='utf-8')
+    assert content.count('</main>') == 1 and content.count('</head>') == 1 and 'data-network' not in content,route
+    check_new=Page(); check_new.feed(section)
+    for link in check_new.links:
+        parsed=urlsplit(urljoin(ORIGIN+route,link))
+        if parsed.netloc == 'starnetgauri-ai.github.io':
+            target=DESTINATION/(unquote(parsed.path).lstrip('/') or 'index.html')
+            if target.is_dir(): target=target/'index.html'
+            assert target.is_file(),(route,link)
+    content=content.replace('</head>',network_css+'</head>',1).replace('</main>',section+script+'</main>',1)
+    check=Page(); check.feed(content)
+    assert check.canonical==[ORIGIN+route] and check.h1==1 and len(check.ids)==len(set(check.ids))
+    path.write_text(content,encoding='utf-8'); network_routes.add(route)
+
+# A searchable video collection supplements, rather than merges with, the existing 20 releases.
+for lang,prefix in [('ko',''),('en','/en')]:
+    ko=lang=='ko'
+    heading='대표 영상 음악 라이브러리' if ko else 'Featured music video library'
+    intro='공개 대표 영상 9곡 · 발매 음원 목록과 일부 버전이 겹칠 수 있어.' if ko else 'Nine featured music videos. Some versions may overlap the released-track catalog.'
+    label='곡명·장르·감상 주제 검색' if ko else 'Search title, genre or listening mood'
+    section='<section id="video-library" data-network><h2>'+heading+'</h2><p>'+intro+'</p><div data-library-controls hidden><label for="video-query">'+label+'</label><input id="video-query" type="search"><p role="status" data-library-status></p></div><div data-network-grid>'
+    for slug,track in featured.items():
+        moods=[rec['label'][lang] for rec in recommendations if any(t['catalogId']==slug for t in rec['tracks'])]
+        genres=track.get('genres',[])
+        searchable=' '.join([track['title'],track.get('publicTitle','')]+genres+moods).casefold()
+        section += '<article data-video-search="'+escape(searchable,quote=True)+'"><h3>'+escape(track['title'])+'</h3><p>'+escape(' · '.join(genres+moods))+'</p><p>'+network_link(track['listenUrl'],'유튜브에서 듣기' if ko else 'Listen on YouTube')+' · '+network_link(track['storyUrl'],'곡 이야기' if ko else 'Song story')+'</p></article>'
+    section += '</div></section>'
+    script='<script>(function(){const root=document.getElementById("video-library"),controls=root.querySelector("[data-library-controls]"),q=root.querySelector("input"),status=root.querySelector("[data-library-status]"),cards=[...root.querySelectorAll("[data-video-search]")];function search(){const value=q.value.toLocaleLowerCase().trim();let count=0;cards.forEach(card=>{card.hidden=!card.dataset.videoSearch.includes(value);if(!card.hidden)count++;});status.textContent=count+" / "+cards.length;}q.addEventListener("input",search);controls.hidden=false;search();})();</script>'
+    extend_network(prefix+'/catalog/',section,script)
+
+# Creator tools: attribution for already-authorized use, not a licence or permission to redistribute.
+for lang,prefix in [('ko',''),('en','/en')]:
+    ko=lang=='ko'
+    intro='이미 이용허락을 받은 곡 또는 플랫폼에서 이용조건이 확인된 곡에만 아래 크레딧을 사용해. 출처 표기만으로 이용허락이 생기지는 않아.' if ko else 'Use this credit only when you already have permission or the platform expressly permits the intended use. Attribution alone does not grant a licence.'
+    section='<section id="creator-credit" data-network><h2>StarNet Creator Network</h2><p>'+intro+'</p><div data-credit-controls hidden><label for="credit-song">'+('곡 선택' if ko else 'Choose a song')+'</label><select id="credit-song">'
+    for slug,track in featured.items():
+        credit='🎧 Original Soundtrack: '+track['title']+' — StarNet가우리™ (StarNet Gauri)\n'+track['listenUrl']+'\n'+ORIGIN+'/'
+        section += '<option value="'+escape(credit,quote=True)+'" data-listen="'+escape(track['listenUrl'],quote=True)+'">'+escape(track['title'])+'</option>'
+    section += '</select></div><label for="credit-text">'+('영상 설명에 넣을 출처 문구' if ko else 'Attribution for your video description')+'</label><textarea id="credit-text" readonly rows="4">🎧 Original Soundtrack by StarNet가우리™ (StarNet Gauri)\n'+ORIGIN+'/</textarea><p data-credit-controls hidden><button type="button" data-credit-copy>'+('문구 복사' if ko else 'Copy credit')+'</button> · <a data-credit-listen href="'+escape(next(iter(featured.values()))['listenUrl'],quote=True)+'">'+('원곡 듣기' if ko else 'Listen to the original')+'</a></p><p role="status" data-credit-status></p><p>'+network_link(prefix+'/catalog/#video-library','대표 영상 찾아보기' if ko else 'Browse music videos')+' · '+network_link('/press/','아티스트 소개 자료' if ko else 'Artist media kit')+'</p></section>'
+    copied='복사했어요.' if ko else 'Copied.'; fallback='문구를 선택했어요. 직접 복사해 주세요.' if ko else 'Text selected. Please copy it manually.'
+    script='<script>(function(){const root=document.getElementById("creator-credit"),select=root.querySelector("select"),text=root.querySelector("textarea"),listen=root.querySelector("[data-credit-listen]"),status=root.querySelector("[data-credit-status]");function update(){text.value=select.value;listen.href=select.selectedOptions[0].dataset.listen;status.textContent="";}select.addEventListener("change",update);root.querySelector("[data-credit-copy]").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text.value);status.textContent='+json.dumps(copied,ensure_ascii=False)+';}catch(e){text.focus();text.select();status.textContent='+json.dumps(fallback,ensure_ascii=False)+';}});root.querySelectorAll("[data-credit-controls]").forEach(e=>e.hidden=false);update();})();</script>'
+    extend_network(prefix+'/create/',section,script)
+
+# Smart Radio is a playlist chooser. Playback stays on official YouTube, never rehosts audio.
+for lang,prefix in [('ko',''),('en','/en')]:
+    ko=lang=='ko'
+    section='<section id="smart-radio" data-network><h2>StarNet Smart Radio</h2><p>'+('지금의 기분에 맞는 공식 유튜브 재생목록을 이어 들어봐. 실제 방송국이나 별도 스트리밍 서비스는 아니야.' if ko else 'Choose an official YouTube playlist for continuous listening. This is not a broadcast station or a separate streaming service.')+'</p><div data-network-grid>'
+    for key in ('start','comfort','drive','jazz','kpop','vibes'):
+        item=playlist_data[key]
+        section+='<article><h3>'+escape(item['title'][lang])+'</h3><p>'+escape(item['description'][lang])+'</p><p>'+network_link(item['listenUrl'],'유튜브에서 연속 감상' if ko else 'Play the playlist on YouTube')+'</p></article>'
+    section+='</div></section>'
+    extend_network(prefix+'/listen/',section)
+
+# Press references: links to existing attributed sources, ready for journalists to verify.
+press_section='<section id="global-press" data-network><h2>StarNet Global Press</h2><p>Public artist information, attributed coverage and verified catalogue metadata for editorial reference.</p><ul>'
+for path,label in [('/api/v1/artist.json','Artist identity and official profiles'),('/api/v1/coverage.json','Attributed public reviews and artist directory sources'),('/api/v1/catalog.json','Catalogue metadata and featured videos'),('/api/v1/media.json','Media kit data'),('/en/catalog/#video-library','Featured music video library'),('/en/create/#creator-credit','Creator attribution tools')]:
+    press_section+='<li>'+network_link(path,label)+'</li>'
+press_section+='</ul><p>Public information only. Contact the rights holder separately for broadcast or synchronization permission; this section does not grant it.</p></section>'
+extend_network('/press/',press_section)
+
+# Connect the primary homepages to the new tools; keep existing canonical paths.
+for lang,route,prefix in [('ko','/ko/',''),('en','/','/en')]:
+    ko=lang=='ko'
+    section='<section id="music-ecosystem" data-network><h2>'+('더 많은 음악 경험' if ko else 'Explore more music')+'</h2><ul>'
+    for path,label in [(prefix+'/catalog/#video-library','음악 라이브러리' if ko else 'Music library'),(prefix+'/create/#creator-credit','크리에이터 도구' if ko else 'Creator tools'),(prefix+'/listen/#smart-radio','연속 감상' if ko else 'Smart Radio'),('/press/#global-press','미디어 자료' if ko else 'Global Press')]:
+        section+='<li>'+network_link(path,label)+'</li>'
+    section+='</ul></section>'
+    extend_network(route,section)
+for entry in sitemap.getroot():
+    if entry.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') in {ORIGIN+route for route in network_routes}:
+        last=entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+        if last is None: last=ET.SubElement(entry,'{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+        last.text='2026-12-24'
+sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+assert len(network_routes)==9 and len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))==76
+print('PASS: video library, creator attribution, playlist chooser and press reference on nine canonical pages; existing 76 URLs preserved.')
