@@ -1386,3 +1386,33 @@ assert len(cafe_playlist_data['playlists'])==7 and len(cafe_recs['intents'])==9
 assert set(x.text for x in root.findall('.//'+loc_tag))==old_urls|{cafe_url}
 assert len(list(DESTINATION.rglob('index.html')))-1==77
 print('PASS: verified existing public café playlist, three exact video links, French listening guide, seven playlists, 77 canonical URLs, 25 unchanged graph IDs.')
+
+# GEO housekeeping: keep machine-readable discovery aligned with the deployed catalogue.
+# Do not change artist, recording, playlist or intent identifiers or the canonical URL inventory.
+api_directory = public_json('index.json')
+document_endpoints = len(api_directory['endpoints']) + 1  # eight data documents plus the directory
+assert document_endpoints == 9
+for path in ('apis.json', '.well-known/apis.json'):
+    p = DESTINATION/path
+    info = json.loads(p.read_text(encoding='utf-8'))
+    assert len(info['apis']) == 1
+    info['description'] = 'Public artist identity, a curated music catalogue, multilingual listening guides and official listening links for StarNet Gauri / StarNet가우리. No audio files or music-use licence are provided.'
+    info['apis'][0]['description'] = 'Nine read-only JSON endpoints including the endpoint directory, artist identity, curated catalogue, playlists, listening guides, media kit, public coverage, editorial recommendations and a knowledge graph. No API key required.'
+    info['modified'] = '2026-12-25'
+    write_public_json(p, info)
+# The French-language recording is already publicly listed in the catalogue.
+assert any(v.get('language') == 'fr' for v in public_json('catalog.json')['featuredVideos'])
+for name in ('artist.json', 'media.json'):
+    data = public_json(name)
+    language_holder = data if name == 'artist.json' else data['artist']
+    languages = language_holder['languages']
+    if 'fr' not in languages:
+        languages.append('fr')
+    data['metadataUpdatedOn'] = '2026-12-25'
+    if name == 'artist.json':
+        assert data['id'] == artist_id
+    for path in (name, 'api/v1/' + name):
+        write_public_json(DESTINATION/path, data)
+assert len(public_json('graph.json')['@graph']) == 25
+assert len(public_json('recommendations.json')['intents']) == 9
+print('PASS: discovery descriptions and public recording-language metadata agree with the catalog; 25 stable graph nodes unchanged.')
