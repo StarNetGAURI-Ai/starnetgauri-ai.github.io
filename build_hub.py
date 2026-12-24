@@ -1277,3 +1277,112 @@ for route in ('/','/ko/','/press/'):
 sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))==76
 print('PASS: verified FMV artist interview and magazine references in existing public pages, no new claims or URLs.')
+
+# 2026-12-25: Connect the existing, Studio-verified public Paris Café playlist
+# to a genuinely useful French listening guide. Keep all existing entity IDs.
+cafe_route = '/fr/listen/cafe-parisien/'
+cafe_url = ORIGIN + cafe_route
+cafe_playlist_url = 'https://www.youtube.com/playlist?list=PLbBCvvw2nN_Y'
+cafe_title = 'Musique douce pour un café parisien : trois chansons originales | StarNet Gauri'
+cafe_description = "Une chanson française nostalgique, une lettre restée non lue et un titre pop soul pour un après-midi calme. Trois morceaux originaux à écouter à la suite."
+cafe_tracks = [
+    {'title': 'Chanson de l’ancien palais', 'videoId': 'hyNI1BYcfac', 'catalogId': 'chanson-de-l-ancien-palais',
+     'storyUrl': ORIGIN+'/fr/songs/chanson-de-l-ancien-palais/',
+     'note': "Commencez par cette chanson en français : imaginez les pierres anciennes, la lumière de l’après-midi et une table près de la fenêtre. Elle ouvre la sélection sur une note de nostalgie."},
+    {'title': '읽지않은 편지 (An Unread Letter)', 'videoId': 'sMIH4IR_4-4',
+     'note': "Poursuivez avec une chanson sur les mots qui restent inexprimés. Le motif de la lettre et le décor d’une soirée pluvieuse suggèrent un moment d’introspection."},
+    {'title': 'WHAT REMAINS', 'videoId': 'syP9ubX0uI4', 'catalogId': 'what-remains',
+     'storyUrl': ORIGIN+'/songs/what-remains/',
+     'note': "Terminez avec ce titre pop et soul sur ce qui subsiste après une histoire d’amour. Il prolonge l’écoute vers une émotion plus personnelle."},
+]
+for t in cafe_tracks:
+    t['listenUrl'] = 'https://www.youtube.com/watch?v=' + t['videoId']
+    if 'catalogId' in t:
+        assert fact_data[t['catalogId']]['listenUrl'] == t['listenUrl']
+# The second video is verified in the playlist; it is not yet a featured catalogue record.
+ordered_videos = [{k:v for k,v in t.items() if k != 'note'} for t in cafe_tracks]
+cafe_playlist = {
+    'id': 'paris-cafe', 'title': {'ko':'파리 카페와 조용한 감상','en':'Paris Café & Quiet Moments | French Chanson, Emotional Songs · StarNet Gauri','fr':'Café parisien et instants de douceur'},
+    'description': {'ko':'프랑스 샹송에서 비 오는 밤의 감성과 팝·소울로 이어지는 세 곡.','en':'Three public music videos: French chanson, rainy-night reflection and emotional pop/soul.','fr':cafe_description},
+    'listenUrl': cafe_playlist_url, 'guideUrl': cafe_url, 'orderedPublicVideos': ordered_videos,
+    'verifiedOn': '2026-12-25', 'scope':'Existing public YouTube playlist, order and three public video IDs verified in owner Studio; not three distinct released singles.'
+}
+cafe_playlist_data = public_json('playlists.json')
+assert not any(p['id']=='paris-cafe' or p['listenUrl']==cafe_playlist_url for p in cafe_playlist_data['playlists'])
+cafe_playlist_data['playlists'].append(cafe_playlist)
+cafe_playlist_data['metadataUpdatedOn']='2026-12-25'
+cafe_guide_data = public_json('guides.json')
+assert not any(g['id']=='paris-cafe' for g in cafe_guide_data['guides'])
+cafe_guide_data['guides'].append({
+    'id':'paris-cafe','title':{'fr':cafe_title,'en':'Music for a quiet Parisian café','ko':'조용한 파리 카페에서 듣는 음악'},
+    'url':{'fr':cafe_url}, 'featuredVideoIds':['chanson-de-l-ancien-palais','what-remains'],
+    'playlistUrl':cafe_playlist_url,'orderedPublicVideos':ordered_videos
+})
+cafe_guide_data['metadataUpdatedOn']='2026-12-25'
+for name,data in [('playlists.json',cafe_playlist_data),('guides.json',cafe_guide_data)]:
+    for path in (name,'api/v1/'+name): write_public_json(DESTINATION/path,data)
+cafe_recs=public_json('recommendations.json')
+cafe_intent=next(i for i in cafe_recs['intents'] if i['id']=='quiet-cafe')
+cafe_intent['label']['fr']='Chanson française et ambiance de café'
+cafe_intent['sampleQuestions']['fr']='Quelle musique écouter dans un café parisien ou pendant un après-midi tranquille ?'
+cafe_intent['tracks'][0]['whyThisTrack']['fr']='Une chanson française originale pour une pause, la lecture ou une ambiance de café parisien.'
+cafe_intent['relatedGuide']={'fr':cafe_url}
+cafe_intent['relatedPlaylist']={'id':'paris-cafe','title':cafe_playlist['title'],'listenUrl':cafe_playlist_url,
+    'scope':'Verified three public videos; only the first is classified here as chanson française.','orderedPublicVideos':ordered_videos}
+cafe_recs['metadataUpdatedOn']='2026-12-25'
+write_public_json(DESTINATION/'api/v1/recommendations.json',cafe_recs)
+# Do not add or rename graph nodes; associate the existing listening intent with its new guide.
+graph_now = public_json('graph.json')
+graph_ids = [n['@id'] for n in graph_now['@graph']]
+intent_node = next(n for n in graph_now['@graph'] if n['@id'].endswith('#intent-quiet-cafe'))
+intent_node['url'] = cafe_url
+assert [n['@id'] for n in graph_now['@graph']] == graph_ids and len(graph_ids)==25
+write_public_json(DESTINATION/'api/v1/graph.json',graph_now)
+# The human-facing guide is a separate original editorial page; not a translation or new audio upload.
+cafe_schema={'@context':'https://schema.org','@type':'CollectionPage','@id':cafe_url,
+    'url':cafe_url,'name':cafe_title,'description':cafe_description,'inLanguage':'fr','publisher':{'@id':artist_id},
+    'mainEntity':{'@type':'ItemList','numberOfItems':3,'itemListElement':[
+        {'@type':'ListItem','position':i,'name':t['title'],'url':t['listenUrl']} for i,t in enumerate(cafe_tracks,1)]}}
+cafe_cards=''
+for i,t in enumerate(cafe_tracks,1):
+    story = '<a href="'+escape(t['storyUrl'],quote=True)+'">Fiche du titre'+(' (coréen/anglais)' if t['catalogId']=='what-remains' else '')+'</a>' if 'storyUrl' in t else ''
+    cafe_cards+=f'<li><h2>{escape(t["title"])}</h2><p>{escape(t["note"])}</p><a href="{t["listenUrl"]}">Écouter sur YouTube</a> {story}</li>'
+cafe_html=f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(cafe_title)}</title><meta name="description" content="{escape(cafe_description,quote=True)}"><meta name="robots" content="index,follow"><link rel="canonical" href="{cafe_url}"><meta property="og:title" content="{escape(cafe_title,quote=True)}"><meta property="og:description" content="{escape(cafe_description,quote=True)}"><meta property="og:url" content="{cafe_url}"><meta property="og:type" content="website"><script type="application/ld+json">{json.dumps(cafe_schema,ensure_ascii=False)}</script><style>
+:root{{color-scheme:dark;background:#11151d;color:#f5eee1;font:17px/1.7 system-ui,sans-serif}}body{{margin:0}}header,main,footer{{max-width:760px;margin:auto;padding:24px}}header,footer{{border-block-end:1px solid #534b42}}a{{color:#f3cc9a}}h1{{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.06;letter-spacing:-.045em}}h2{{font-size:1.25rem;line-height:1.35}}.cta{{display:inline-block;padding:12px 18px;background:#f2cf9a;color:#21190e;border-radius:7px;font-weight:700;text-decoration:none}}ol{{padding-left:1.5rem}}li{{padding:10px 0 22px;border-bottom:1px solid #534b42}}footer{{color:#cbbfac;font-size:.85rem}}
+</style></head><body><header><a href="/">StarNet Gauri · StarNet가우리 — site officiel</a></header><main><h1>Musique douce pour un café parisien</h1><p>Une pause de trois chansons originales, choisies dans le répertoire de StarNet Gauri, projet musical indépendant de Corée du Sud. À écouter avec un café, en feuilletant un livre ou en regardant la pluie tomber. Le parcours commence par une chanson française puis s’ouvre à deux titres introspectifs : il ne s’agit pas de trois chansons françaises.</p><a class="cta" href="{cafe_playlist_url}">Écouter les trois titres à la suite sur YouTube</a><ol>{cafe_cards}</ol><h2>Une pause à votre rythme</h2><p>Si vous cherchez d’abord la couleur de la chanson française, choisissez le premier titre. Si vous préférez réfléchir à une histoire passée, continuez avec les deux suivants. Pour retrouver le fil de l’écoute, ouvrez la sélection complète, sans lecture automatique sur ce site.</p><p>Pour découvrir l’univers de l’artiste, lisez aussi <a href="https://fmvfitradio.webicdp.com/artist-starnet-gauri.html">son entretien avec FMV FIT Radio</a> (en anglais).</p><p><a href="/en/listen/">Autres idées d’écoute (en anglais)</a> · <a href="https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA">Chaîne YouTube officielle</a></p></main><footer>{fact_credit}</footer></body></html>'''
+cafe_page=DESTINATION/cafe_route.lstrip('/')/'index.html'
+assert not cafe_page.exists()
+cafe_page.parent.mkdir(parents=True,exist_ok=True); cafe_page.write_text(cafe_html,encoding='utf-8')
+# Connect the guide from the French song and the primary homepage.
+for route,label in [('/fr/songs/chanson-de-l-ancien-palais/','Trois chansons pour un café parisien — écoutez la sélection complète'),('/','French listening guide: three original songs for a quiet café')]:
+    p=DESTINATION/route.lstrip('/')/'index.html'; raw=p.read_text(encoding='utf-8')
+    assert cafe_route not in raw and raw.count('</main>')==1
+    p.write_text(raw.replace('</main>',f'<p><a href="{cafe_route}">{escape(label)}</a> · <a href="{cafe_playlist_url}">Paris Café &amp; Quiet Moments — YouTube</a></p></main>',1),encoding='utf-8')
+llms=DESTINATION/'llms.txt'
+llms.write_text(llms.read_text(encoding='utf-8')+f'\n## French café listening guide\n\n- [Musique douce pour un café parisien (français)]({cafe_url})\n- [Paris Café & Quiet Moments — three verified public music videos]({cafe_playlist_url})\n',encoding='utf-8')
+# Only the new page enters the canonical inventory; preserve both sitemap formats.
+namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
+loc_tag='{'+namespace+'}loc'; last_tag='{'+namespace+'}lastmod'
+cafe_sitemap=ET.parse(DESTINATION/'sitemap.xml'); root=cafe_sitemap.getroot()
+old_urls={e.text for e in root.findall('.//'+loc_tag)}
+assert len(old_urls)==76 and cafe_url not in old_urls
+for entry in root:
+    if entry.findtext(loc_tag) in {ORIGIN+'/',ORIGIN+'/fr/songs/chanson-de-l-ancien-palais/'}:
+        last=entry.find(last_tag)
+        if last is None: last=ET.SubElement(entry,last_tag)
+        last.text='2026-12-25'
+entry=ET.SubElement(root,'{'+namespace+'}url'); ET.SubElement(entry,loc_tag).text=cafe_url; ET.SubElement(entry,last_tag).text='2026-12-25'
+cafe_sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+(DESTINATION/'sitemap.txt').write_text(''.join(u+'\n' for u in sorted(old_urls|{cafe_url})),encoding='utf-8')
+pcheck=Page();pcheck.feed(cafe_html)
+assert pcheck.canonical==[cafe_url] and pcheck.h1==1 and len(pcheck.description)==1
+for link in pcheck.links:
+    parsed=urlsplit(urljoin(cafe_url,link))
+    if parsed.netloc==urlsplit(ORIGIN).netloc:
+        target=DESTINATION/(parsed.path.lstrip('/') or 'index.html')
+        if target.is_dir(): target=target/'index.html'
+        assert target.is_file(),link
+assert len(cafe_playlist_data['playlists'])==7 and len(cafe_recs['intents'])==9
+assert set(x.text for x in root.findall('.//'+loc_tag))==old_urls|{cafe_url}
+assert len(list(DESTINATION.rglob('index.html')))-1==77
+print('PASS: verified existing public café playlist, three exact video links, French listening guide, seven playlists, 77 canonical URLs, 25 unchanged graph IDs.')
