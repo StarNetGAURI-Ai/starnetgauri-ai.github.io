@@ -1416,3 +1416,174 @@ for name in ('artist.json', 'media.json'):
 assert len(public_json('graph.json')['@graph']) == 25
 assert len(public_json('recommendations.json')['intents']) == 9
 print('PASS: discovery descriptions and public recording-language metadata agree with the catalog; 25 stable graph nodes unchanged.')
+
+# Japanese listening journey: verified release and public editorial selections, not duplicate releases.
+jp_channel = 'https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA'
+jp_root = ORIGIN+'/ja/'
+jp_song = ORIGIN+'/ja/songs/song-on-the-wind/'
+jp_drive = ORIGIN+'/ja/drive/'
+jp_comfort = ORIGIN+'/ja/listen/hard-day/'
+jp_dizy = 'https://dizy.ai/artists/starnet-starnet-gauri'
+jp_dizy_track = 'https://dizy.ai/tracks/the-last-confession'
+jp_catalog = public_json('catalog.json')
+jp_release = next(x for x in jp_catalog['releases'] if x['id']=='song-on-the-wind')
+assert jp_release['title']=='風に乗る歌' and jp_release['year']==2025 and jp_release['type']=='Single'
+jp_album = jp_release['albumUrl']
+jp_amazon = 'https://music.amazon.co.jp/albums/B0FYRSY7RW'
+jp_media = public_json('media.json')
+jp_ref = jp_media['japaneseListeningReference']
+assert jp_ref['title']=='風に乗る歌' and jp_ref['language']=='ja'
+jp_youtube = jp_ref['listenUrl']
+assert jp_youtube == 'https://www.youtube.com/playlist?list=OLAK5uy_kwIqnZKXNnureRRDMW16lOMWjloiydFoQ'
+jp_recs = public_json('recommendations.json')
+jp_intents = {x['id']:x for x in jp_recs['intents']}
+jp_playlists = {x['id']:x for x in public_json('playlists.json')['playlists']}
+jp_guides = public_json('guides.json')
+jp_graph = public_json('graph.json')
+jp_graph_ids = [x['@id'] for x in jp_graph['@graph']]
+assert len(jp_graph_ids)==len(set(jp_graph_ids))==25
+jp_featured = {x['id']:x for x in jp_catalog['featuredVideos']}
+jp_words = {
+    'what-remains':'恋が遠ざかったあとにも残る気持ちを、静かな夜に振り返りたいときに。',
+    'the-last-confession':'普段は言葉にできない思いに耳を傾けたい夜に。',
+    'no-need-to-prove':'誰かに自分を証明し続けなくてもいい、と立ち止まりたいときに。韓国語のヒップホップ。',
+    'still-here':'今日一日をどうにか過ごした自分に、少しだけ時間をあげたいときに。英語のバージョン。',
+    'born-to-feel':'うまく説明できない感情も、そのまま受け止めたい日に。'
+}
+def jp_a(url,label):
+    return '<a href="'+escape(url,quote=True)+'">'+escape(label)+'</a>'
+def jp_cta(url,label):
+    return '<p><a class="cta" href="'+escape(url,quote=True)+'">'+escape(label)+'</a></p>'
+def jp_page(route,title,description,h1,body,schema):
+    url=ORIGIN+route
+    p=DESTINATION/route.lstrip('/')/'index.html'
+    assert not p.exists(),route
+    p.parent.mkdir(parents=True,exist_ok=True)
+    nav=jp_a('/ja/','日本語')+' · '+jp_a('/','English')+' · '+jp_a('/ko/','한국어')+' · '+jp_a(jp_channel,'公式YouTube')
+    html=f"""<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="{ORIGIN}/assets/identity/artist-avatar.jpg"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><style>
+:root{{color-scheme:dark;background:#11151d;color:#f5eee1;font:16px/1.85 system-ui,sans-serif}}body{{margin:0}}header,main,footer{{max-width:820px;margin:auto;padding:24px}}header{{border-bottom:1px solid #393a45}}a{{color:#f3cc9a;text-underline-offset:4px}}h1{{font-size:clamp(2rem,5vw,3.4rem);line-height:1.3;letter-spacing:-.055em}}h2{{font-size:1.25rem;line-height:1.5}}.cta{{display:inline-block;padding:11px 18px;background:#f2cf9a;color:#21190e;border-radius:7px;font-weight:700;text-decoration:none}}li{{margin:0 0 1rem}}section{{margin:2rem 0;padding-bottom:1rem;border-bottom:1px solid #393a45}}footer{{color:#cbbfac;font-size:.85rem}}
+</style></head><body><header><strong>StarNet Gauri · StarNet가우리</strong><nav aria-label="言語と音楽">{nav}</nav></header><main><h1>{escape(h1)}</h1>{body}</main><footer>{escape(fact_credit)} · {jp_a('/','公式サイト')}</footer></body></html>"""
+    p.write_text(html,encoding='utf-8')
+    check=Page();check.feed(html)
+    assert check.canonical==[url] and check.h1==1 and len(check.description)==1
+    return p
+def jp_collection(route,title,description,items):
+    return {'@context':'https://schema.org','@type':'CollectionPage','@id':ORIGIN+route,'url':ORIGIN+route,'name':title,'description':description,'inLanguage':'ja','publisher':{'@id':artist_id},'mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i+1,'name':label,'url':u} for i,(label,u) in enumerate(items)]}}
+jp_new = {}
+jp_new['/ja/']=jp_page('/ja/','StarNet Gauri 公式日本語サイト｜帰り道に聴くオリジナル音楽','韓国発の独立音楽プロジェクト、StarNet Gauri（StarNet가우리）。日本語曲「風に乗る歌」、夜のドライブや一日の終わりに聴きたい音楽を、公式YouTubeで。','心に寄り添う音楽を、今日の気分で。',
+    '<p>StarNet Gauri（StarNet가우리）は、韓国からオリジナル音楽を届ける独立音楽プロジェクトです。ポップ、ソウル、ヒップホップ、K-pop、ジャズ、シャンソンを通して、日々の感情や新しい一歩を描きます。</p>'+
+    jp_cta(jp_channel,'公式YouTubeで音楽を聴く')+
+    '<section><h2>日本語で聴く一曲</h2><p>「風に乗る歌」は2025年に発表されたシングル。曲名や言語、公式配信先を確認してから聴きたい方は作品ページへ。</p>'+jp_cta(jp_song,'「風に乗る歌」の作品情報と聴き方')+'</section>'+
+    '<section><h2>今の気分から選ぶ</h2><ul><li>'+jp_a(jp_drive,'夜のドライブに合う音楽：帰り道の3曲')+'</li><li>'+jp_a(jp_comfort,'疲れた一日の終わりに聴きたい3曲')+'</li><li>'+jp_a('/ja/songs/chanson-de-l-ancien-palais/','静かなカフェで聴くフレンチシャンソン')+'</li></ul></section>'+
+    '<p>'+jp_a('/en/catalog/','発表作品・音楽ビデオ一覧（英語）')+' · '+jp_a('/music-data/','公開音楽データ')+'</p>',
+    jp_collection('/ja/','StarNet Gauri 日本語リスニングガイド','日々の気分に合うオリジナル音楽と作品情報',[('風に乗る歌',jp_song),('夜のドライブ',jp_drive),('一日の終わり',jp_comfort),('フレンチシャンソン',ORIGIN+'/ja/songs/chanson-de-l-ancien-palais/')]))
+jp_song_schema={'@context':'https://schema.org','@type':'MusicRecording','@id':jp_song+'#recording','name':'風に乗る歌','url':jp_song,'inLanguage':'ja','genre':'J-Pop','duration':'PT3M19S','datePublished':'2025-11-01','byArtist':{'@id':artist_id},'sameAs':[jp_album,jp_amazon,jp_youtube],'mainEntityOfPage':jp_song}
+jp_new['/ja/songs/song-on-the-wind/']=jp_page('/ja/songs/song-on-the-wind/','風に乗る歌｜StarNet Gauri（StarNet가우리）公式曲紹介','StarNet Gauriの日本語シングル「風に乗る歌」。2025年11月1日公開の発表作品。公式YouTube・Apple Music・Amazon Musicで聴く。','風に乗る歌',
+    '<p>日本語の曲名「風に乗る歌」。StarNet Gauriの日本語作品を探している方や、移動中に新しい一曲を見つけたい方へ。まずは気軽に一曲、耳を傾けてみてください。</p>'+jp_cta(jp_youtube,'YouTubeで「風に乗る歌」を聴く')+
+    '<section><h2>作品情報</h2><dl><dt>アーティスト</dt><dd>StarNet가우리（StarNet Gauri）</dd><dt>配信日・形態</dt><dd>2025年11月1日 · シングル</dd><dt>ジャンル</dt><dd>J-Pop（Apple Musicの分類）</dd><dt>言語</dt><dd>日本語</dd><dt>配信音源の長さ</dt><dd>3分19秒（Amazon Music掲載情報）</dd><dt>公式配信先</dt><dd>'+jp_a(jp_album,'Apple Music（米国ストア）')+' · '+jp_a(jp_amazon,'Amazon Music（日本）')+'</dd></dl></section>'+
+    '<section><h2>続けて聴くなら</h2><p>次は、ポップ・ソウルや韓国語ヒップホップから、夜の帰り道に合う一曲を。曲の言語はそれぞれ異なります。</p>'+jp_cta(jp_drive,'夜のドライブ音楽を選ぶ')+'</section>',
+    jp_song_schema)
+for intent_id,guide_id,route,title,desc,h1,opening,ids,playlist_id in [
+    ('night-drive','drive','/ja/drive/','夜のドライブに合う音楽3曲｜感性ポップ・ソウル・韓国語ヒップホップ','夜のドライブや帰り道に聴きたいStarNet Gauriのオリジナル曲3曲。WHAT REMAINSからNo Need To Proveまで公式YouTubeで。','夜のドライブに合う、3曲の音楽','街の明かりが遠ざかる帰り道。急いで気分を変えるのではなく、今日感じたことを音楽に重ねてみたい夜に。',['what-remains','the-last-confession','no-need-to-prove'],'drive'),
+    ('comfort','hard-day','/ja/listen/hard-day/','疲れた一日の終わりに聴きたい音楽3曲｜StarNet Gauri','仕事や勉強の帰り道、静かに気持ちを整理したい夜に。Still Hereなど3曲のオリジナル音楽と公式YouTubeの感性プレイリスト。','疲れた一日の終わりに聴きたい3曲','帰宅して、ようやく自分の時間になったとき。言葉にできない気持ちを無理に説明せず、ゆっくり音楽を聴いてみませんか。',['still-here','born-to-feel','no-need-to-prove'],'comfort')
+]:
+    selected=[(jp_featured[k]['title'],jp_featured[k]['listenUrl']) for k in ids]
+    playlist=jp_playlists[playlist_id]['listenUrl']
+    guide_url=ORIGIN+route
+    intent=jp_intents[intent_id]
+    assert [t['catalogId'] for t in intent['tracks']]==ids and intent['relatedPlaylist']['listenUrl']==playlist
+    intent['label']['ja']=h1
+    intent['relatedGuide']['ja']=guide_url
+    for t in intent['tracks']:
+        t['whyThisTrack']['ja']=jp_words[t['catalogId']]
+    old_guide=next(g for g in jp_guides['guides'] if g['id']==guide_id)
+    old_guide['url']['ja']=guide_url
+    old_guide['title']['ja']=h1
+    body='<p>'+escape(opening)+'</p>'+jp_cta(playlist,'公式プレイリストで続けて聴く')+'<ol>'
+    for k in ids:
+        t=jp_featured[k]
+        body+='<li><h2>'+escape(t['title'])+'</h2><p>'+escape(jp_words[k])+'</p>'+jp_a(t['listenUrl'],'YouTubeで聴く')+' · '+jp_a(t['storyUrl'],'曲の紹介（韓国語・英語）')+'</li>'
+    body+='</ol><p>プレイリストにはこの3曲以外の公開曲も含まれる場合があります。運転中は操作せず、安全な場所で選曲してください。</p><p>'+jp_a(jp_song,'日本語曲「風に乗る歌」')+' · '+jp_a(jp_root,'日本語の音楽案内')+'</p>'
+    jp_new[route]=jp_page(route,title,desc,h1,body,jp_collection(route,title,desc,selected))
+    node=next(n for n in jp_graph['@graph'] if n['@id'].endswith('#intent-'+intent_id))
+    node['subjectOf']=[{'@id':guide_url}]
+# Add verified release facts without merging the single with video versions of other works.
+jp_release['storyUrl']=jp_song
+jp_release['releaseDate']='2025-11-01'
+jp_release['tracks'][0]['language']='ja'
+jp_release['tracks'][0]['durationSeconds']=199
+jp_release['tracks'][0]['youtubeReleaseUrl']=jp_youtube
+jp_release['tracks'][0]['amazonMusicJapanAlbumUrl']=jp_amazon
+jp_ref.update({'releaseYear':2025,'releaseDate':'2025-11-01','releaseType':'Single','durationSeconds':199,'storyUrl':jp_song,'appleMusicAlbumUrl':jp_album,'amazonMusicJapanAlbumUrl':jp_amazon})
+# Dizy is a verified directory, not an editorial endorsement or popularity claim.
+jp_cov=public_json('coverage.json')
+assert all(e['sourceUrl']!=jp_dizy for e in jp_cov['entries'])
+jp_cov['entries'].append({'type':'artistDirectory','publisher':'Dizy','title':'StarNet가우리 | StarNet Gauri','sourceUrl':jp_dizy,'officialUrl':ORIGIN+'/','observedOn':'2026-12-25','scope':'Artist directory with matching official YouTube channel and a publicly linked track; not an editorial review or AI recommendation. The website link was an older URL forwarding to the official hub.','trackListingUrl':jp_dizy_track,'officialTrackUrl':ORIGIN+'/songs/the-last-confession/'})
+jp_artist=public_json('artist.json')
+jp_artist['japaneseListeningHubUrl']=jp_root
+if jp_dizy not in jp_artist['sameAs']: jp_artist['sameAs'].append(jp_dizy)
+jp_artist_graph=next(n for n in jp_graph['@graph'] if n['@id']==artist_id)
+if jp_dizy not in jp_artist_graph['sameAs']: jp_artist_graph['sameAs'].append(jp_dizy)
+# Preserve pre-existing identity definitions and all IDs.
+assert [n['@id'] for n in jp_graph['@graph']]==jp_graph_ids
+for name,data in [('catalog.json',jp_catalog),('guides.json',jp_guides),('artist.json',jp_artist),('media.json',jp_media)]:
+    data['metadataUpdatedOn']='2026-12-25'
+    for path in (name,'api/v1/'+name): write_public_json(DESTINATION/path,data)
+jp_recs['metadataUpdatedOn']='2026-12-25'
+write_public_json(DESTINATION/'api/v1/recommendations.json',jp_recs)
+write_public_json(DESTINATION/'api/v1/graph.json',jp_graph)
+write_public_json(DESTINATION/'api/v1/coverage.json',jp_cov)
+for path in ('index.json','api/v1/index.json'):
+    data=json.loads((DESTINATION/path).read_text(encoding='utf-8'))
+    data['metadataUpdatedOn']='2026-12-25'
+    write_public_json(DESTINATION/path,data)
+# Visible discovery links on the existing hubs and relevant song/guide pages.
+jp_changes={
+    '/':jp_a('/ja/','日本語で音楽を探す · Japanese listening guide'),
+    '/ko/':jp_a('/ja/','일본어 음악 감상 안내 · 日本語'),
+    '/drive/':jp_a('/ja/drive/','日本語：夜のドライブ音楽'),
+    '/en/drive/':jp_a('/ja/drive/','Japanese listening guide: night drive'),
+    '/listen/hard-day/':jp_a('/ja/listen/hard-day/','日本語：一日の終わりに聴きたい音楽'),
+    '/en/listen/hard-day/':jp_a('/ja/listen/hard-day/','Japanese listening guide: after a hard day'),
+    '/ja/songs/chanson-de-l-ancien-palais/':jp_a('/ja/','日本語の音楽案内へ'),
+    '/press/':jp_a(jp_dizy,'Dizy — StarNet Gauri artist directory')+' · '+jp_a(jp_dizy_track,'THE LAST CONFESSION track listing')
+}
+for route,snippet in jp_changes.items():
+    p=DESTINATION/route.lstrip('/')/'index.html'
+    raw=p.read_text(encoding='utf-8')
+    assert raw.count('</main>')==1
+    p.write_text(raw.replace('</main>','<p data-japanese-discovery>'+snippet+'</p></main>',1),encoding='utf-8')
+with (DESTINATION/'llms.txt').open('a',encoding='utf-8') as out:
+    out.write('\n## Japanese listening guides and verified single\n\n')
+    for u,label in [(jp_root,'日本語の音楽案内'),(jp_song,'風に乗る歌 — 2025 Japanese single'),(jp_drive,'夜のドライブに合う音楽'),(jp_comfort,'疲れた一日の終わりに聴きたい音楽'),(jp_dizy,'Dizy artist directory (not an editorial review)')]:
+        out.write(f'- [{label}]({u})\n')
+jp_xml=ET.parse(DESTINATION/'sitemap.xml'); jp_xml_root=jp_xml.getroot()
+jp_ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+jp_loc='{'+jp_ns+'}loc'; jp_last='{'+jp_ns+'}lastmod'
+jp_old={n.text for n in jp_xml_root.findall('.//'+jp_loc)}
+assert len(jp_old)==77 and not any(ORIGIN+r in jp_old for r in jp_new)
+for entry in jp_xml_root:
+    if entry.findtext(jp_loc) in {ORIGIN+r for r in jp_changes}:
+        last=entry.find(jp_last)
+        if last is None: last=ET.SubElement(entry,jp_last)
+        last.text='2026-12-25'
+for route in jp_new:
+    entry=ET.SubElement(jp_xml_root,'{'+jp_ns+'}url')
+    ET.SubElement(entry,jp_loc).text=ORIGIN+route
+    ET.SubElement(entry,jp_last).text='2026-12-25'
+jp_xml.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+jp_urls=jp_old|{ORIGIN+r for r in jp_new}
+(DESTINATION/'sitemap.txt').write_text(''.join(u+'\n' for u in sorted(jp_urls)),encoding='utf-8')
+for route,p in jp_new.items():
+    q=Page();q.feed(p.read_text(encoding='utf-8'))
+    assert q.canonical==[ORIGIN+route] and q.h1==1 and len(q.description)==1
+    for link in q.links:
+        u=urlsplit(urljoin(ORIGIN+route,link))
+        if u.netloc==urlsplit(ORIGIN).netloc:
+            target=DESTINATION/(u.path.lstrip('/') or 'index.html')
+            if target.is_dir(): target=target/'index.html'
+            assert target.is_file(),(route,link)
+assert len(jp_urls)==81 and len(list(DESTINATION.rglob('index.html')))-1==81
+assert len(jp_catalog['featuredVideos'])==9 and jp_catalog['releasedTrackCount']==20
+assert len(jp_recs['intents'])==9 and len(jp_graph_ids)==25
+print('PASS: Japanese hub, verified 2025 single page, two Japanese listening guides, Dizy directory source, 81 canonical URLs; stable graph IDs preserved.')
