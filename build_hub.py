@@ -1105,3 +1105,143 @@ for entry in sitemap.getroot():
 sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 assert len(network_routes)==9 and len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))==76
 print('PASS: video library, creator attribution, playlist chooser and press reference on nine canonical pages; existing 76 URLs preserved.')
+
+# Standardized public song facts. Featured video versions must never be
+# inferred to be the same recording as a similarly named streaming release.
+# Release year/type remain explicitly unknown until version-matched evidence
+# is available. The catalogue is the single source for listening links.
+fact_catalog = public_json('catalog.json')
+assert fact_catalog == json.loads((DESTINATION/'catalog.json').read_text(encoding='utf-8'))
+fact_credit = '🎧 Original Soundtrack by StarNet가우리™ (StarNet Gauri) · Designed by GAURI STUDIO · © 2026 StarNet가우리. All Rights Reserved.'
+legacy_credit = 'Designed by GAURI STUDIO · 🎧 Original Soundtrack<br>© 2026 StarNet가우리. All Rights Reserved.'
+fact_data = {}
+for item in fact_catalog['featuredVideos']:
+    slug = item['id']
+    genres = item.get('genres', [])
+    # Explicitly stated in the existing official song story.
+    if slug == 'just-watch':
+        assert 'High-energy K-pop dance' in (DESTINATION/'songs/just-watch/index.html').read_text(encoding='utf-8')
+        genres = ['K-pop dance']
+    language = item.get('language')
+    if slug == 'still-here':
+        assert item['title'] == 'Still Here (English Ver.)'
+        language = 'en'
+    fact = {
+        'artist': 'StarNet가우리 (StarNet Gauri)',
+        'releaseYear': None,
+        'releaseType': None,
+        'releaseStatus': 'Release year and EP/single classification not verified for this exact video recording.',
+        'genres': genres,
+        'language': language,
+        'durationSeconds': item.get('durationSeconds'),
+        'listeningSuggestion': item['listeningSuggestion'],
+        'listenUrl': item['listenUrl'],
+        'officialWebsite': ORIGIN+'/',
+        'credit': fact_credit,
+    }
+    assert urlsplit(fact['listenUrl']).netloc == 'www.youtube.com'
+    item['trackFacts'] = fact
+    fact_data[slug] = fact
+# Existing public endpoints remain backward compatible (additive fields only).
+fact_catalog['metadataUpdatedOn'] = '2026-12-25'
+for path in ('catalog.json','api/v1/catalog.json'):
+    write_public_json(DESTINATION/path, fact_catalog)
+
+# Keep the existing knowledge graph consistent with known fields, without
+# changing stable identifiers or creating speculative MusicRelease entities.
+graph_file = DESTINATION / graph_path.lstrip('/')
+fact_graph = json.loads(graph_file.read_text(encoding='utf-8'))
+by_recording_id = {recording_refs[slug]: fact for slug,fact in fact_data.items()}
+for node in fact_graph['@graph']:
+    fact = by_recording_id.get(node['@id'])
+    if fact is None:
+        continue
+    if fact['genres'] and 'genre' not in node:
+        node['genre'] = fact['genres']
+    if fact['language'] and 'inLanguage' not in node:
+        node['inLanguage'] = fact['language']
+assert [n['@id'] for n in fact_graph['@graph']] == [n['@id'] for n in all_nodes]
+write_public_json(graph_file, fact_graph)
+
+# Human-visible same-order fact blocks in all existing song-story locales.
+# Localized labels and the French song's listening suggestion preserve the
+# original title/recording ID, never overwrite production disclosures.
+fact_labels = {
+    'ko': ('곡 정보 · Track facts','아티스트 · Artist','발매 연도·형식 · Release year/type','장르 · Genre','언어 · Language','재생 시간 · Duration','추천 감상 상황 · Listening moment','공식 청취 · Listen','공식 홈페이지 · Official website','이 영상 버전의 음원 발매 정보 미확인 · Not verified for this video version','미확인 · Not verified','YouTube에서 듣기 · Listen on YouTube'),
+    'en': ('Track facts','Artist','Release year/type','Genre','Language','Duration','Listening moment','Official listening link','Official website','Not verified for this video version','Not verified','Listen on YouTube'),
+    'fr': ('Informations sur le titre','Artiste','Année et format de sortie','Genre','Langue','Durée','Moment d’écoute','Écoute officielle','Site officiel','Non vérifiés pour cette version vidéo','Non vérifié','Écouter sur YouTube'),
+    'ja': ('曲の基本情報','アーティスト','発売年・発売形態','ジャンル','言語','再生時間','おすすめの聴き方','公式視聴','公式サイト','この動画版の音源発売情報は未確認','未確認','YouTubeで聴く'),
+    'es': ('Datos de la canción','Artista','Año y formato de lanzamiento','Género','Idioma','Duración','Momento de escucha','Escucha oficial','Sitio oficial','No verificados para esta versión en vídeo','Sin verificar','Escuchar en YouTube'),
+    'pt-br': ('Informações da faixa','Artista','Ano e formato de lançamento','Gênero','Idioma','Duração','Momento de escuta','Escuta oficial','Site oficial','Não verificados para esta versão em vídeo','Não verificado','Ouvir no YouTube'),
+}
+chanson_moods = {
+    'fr':'Pour un après-midi tranquille ou une ambiance de café parisien.',
+    'ja':'静かな午後やパリのカフェを思わせる時間に。',
+    'es':'Para una tarde tranquila o un ambiente de café parisino.',
+    'pt-br':'Para uma tarde tranquila ou um clima de café parisiense.',
+}
+localized_fr = {'ko':'프랑스어 · French','en':'French','fr':'Français','ja':'フランス語','es':'Francés','pt-br':'Francês'}
+fact_routes = set()
+for path in sorted(DESTINATION.glob('**/songs/*/index.html')):
+    slug = path.parent.name
+    assert slug in fact_data, path
+    fact = fact_data[slug]
+    raw = path.read_text(encoding='utf-8')
+    lang = re.search(r'<html[^>]*lang="([^"]+)"', raw).group(1).lower()
+    assert lang in fact_labels
+    heading,artist_label,release_label,genre_label,language_label,duration_label,mood_label,listen_label,site_label,release_unknown,unknown,listen_text = fact_labels[lang]
+    genre = ' / '.join(fact['genres']) or unknown
+    if fact['language'] == 'fr':
+        language = localized_fr[lang]
+    elif fact['language'] == 'en':
+        language = '영어 · English' if lang == 'ko' else 'English'
+    elif fact['language'] == 'ko':
+        language = '한국어 · Korean' if lang == 'ko' else 'Korean'
+    else:
+        language = unknown
+    secs = fact['durationSeconds']
+    duration = f'{secs//60}:{secs%60:02d}' if secs is not None else unknown
+    assert fact['listenUrl'] in raw and '</main>' in raw and 'data-track-facts' not in raw
+    rows = [(artist_label,escape(fact['artist'])),
+            (release_label,escape(release_unknown)),
+            (genre_label,escape(genre)),
+            (language_label,escape(language)),
+            (duration_label,escape(duration))]
+    mood = chanson_moods.get(lang, fact['listeningSuggestion'].get(lang, fact['listeningSuggestion']['en']))
+    mood_html = escape(mood)
+    if lang == 'ko':
+        mood_html += '<br><span lang="en">'+escape(fact['listeningSuggestion']['en'])+'</span>'
+    rows.extend([(mood_label,mood_html),
+                 (listen_label,network_link(fact['listenUrl'],listen_text)),
+                 (site_label,network_link(ORIGIN+'/','StarNet가우리 (StarNet Gauri)'))])
+    block = '<section data-track-facts><h2>'+escape(heading)+'</h2><dl>'+''.join('<dt>'+escape(label)+'</dt><dd>'+value+'</dd>' for label,value in rows)+'</dl></section>'
+    # Replace the older incomplete definition lists; otherwise place the
+    # block after the story without touching the existing search introduction.
+    old = re.findall(r'<dl><dt>아티스트 · Artist</dt>.*?</dl>',raw,re.S)
+    assert len(old) <= 1
+    if old:
+        # Keep the existing moment/artist section; insert the unified block
+        # as a sibling rather than a nested section.
+        raw = raw.replace(old[0], '', 1)
+    raw = raw.replace('</main>',block+'</main>',1)
+    if legacy_credit in raw:
+        raw = raw.replace(legacy_credit,fact_credit,1)
+    assert raw.count(fact_credit) == 1
+    check = Page(); check.feed(raw)
+    route = '/'+path.parent.relative_to(DESTINATION).as_posix()+'/'
+    assert check.canonical == [ORIGIN+route] and check.h1 == 1
+    assert fact['listenUrl'] in check.links and ORIGIN+'/' in check.links
+    assert len(check.ids) == len(set(check.ids))
+    path.write_text(raw,encoding='utf-8')
+    fact_routes.add(route)
+assert len(fact_routes)==14 and len(fact_data)==9
+# Keep the existing canonical set and identify only genuinely updated pages.
+for entry in sitemap.getroot():
+    if entry.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') in {ORIGIN+route for route in fact_routes}:
+        last=entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+        if last is None: last=ET.SubElement(entry,'{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+        last.text='2026-12-25'
+sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))==76
+assert public_json('catalog.json') == json.loads((DESTINATION/'catalog.json').read_text(encoding='utf-8'))
+print('PASS: unified facts and credits on 14 existing song pages, nine exact video records, unknown release data not fabricated; 76 canonical URLs preserved.')
