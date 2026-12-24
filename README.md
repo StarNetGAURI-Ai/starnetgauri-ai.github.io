@@ -321,3 +321,29 @@ are preserved. The validated build has 76 sitemap URLs and 76 canonical pages;
 the six video-sitemap entries point to the same original public video.
 No traffic, ranking, actual watch time, or translation-personalization outcome
 is inferred from publication alone.
+
+## 2026-12-24 — public discovery and listening tools
+
+The official GitHub Pages hub is the current public entry point for music discovery.
+Start with [the artist website](https://starnetgauri-ai.github.io/) or the
+[official YouTube channel](https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA).
+The latest validated deployment retains 76 canonical sitemap URLs, nine featured
+video records and 20 curated released-track entries. These are different catalog
+views and must not be added together as a unique-song count.
+
+| Public resource | Purpose |
+| --- | --- |
+| [AI-readable site guide](https://starnetgauri-ai.github.io/llms.txt) | Official identity, listening links and discovery resources |
+| [Artist knowledge graph](https://starnetgauri-ai.github.io/api/v1/graph.json) | Stable artist and recording identifiers |
+| [Listening recommendations](https://starnetgauri-ai.github.io/api/v1/recommendations.json) | Editorial listening-intent suggestions |
+| [Public media coverage](https://starnetgauri-ai.github.io/api/v1/coverage.json) | Attributed public sources |
+| [Music video library](https://starnetgauri-ai.github.io/en/catalog/#video-library) | Search the featured videos and open the official destinations |
+| [Music Discovery](https://starnetgauri-ai.github.io/en/listen/) | Choose music by listening mood |
+| [Smart Radio](https://starnetgauri-ai.github.io/en/listen/#smart-radio) | Continue listening through official YouTube playlists; not a live broadcast |
+| [Creator credits](https://starnetgauri-ai.github.io/en/create/#creator-credit) | Copy accurate attribution; not a grant of music rights |
+| [Global press](https://starnetgauri-ai.github.io/press/#global-press) | Public artist and press resources |
+
+The static resources complement the existing API directory, rather than changing
+established entity identifiers or dynamic service contracts. Public access and
+successful deployment do not demonstrate search indexing, AI citations, rankings
+or measured audience growth.
