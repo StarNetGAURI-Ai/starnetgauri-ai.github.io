@@ -704,6 +704,13 @@ coverage = [
     {'type': 'artistDirectory', 'publisher': 'Lunar Boom Music', 'title': 'StarNet가우리 | StarNet Gauri',
      'sourceUrl': 'https://www.lunarboommusic.com/music/artists/starnet-starnet-gauri',
      'officialUrl': ORIGIN + '/'},
+    {'type': 'artistInterview', 'publisher': 'FMV FIT Radio',
+     'title': 'StarNet Gauri — Chanson de l’ancien palais | Beyond the Sound',
+     'publishedMonth': '2026-12', 'observedOn': '2026-12-25',
+     'sourceUrl': 'https://fmvfitradio.webicdp.com/artist-starnet-gauri.html',
+     'magazineUrl': 'https://fmvfitradio.webicdp.com/magazine/2026',
+     'magazinePage': 78, 'officialUrl': ORIGIN + '/',
+     'scope': 'Public artist interview and music introduction; no inferred audience size, radio play count or new rights grant.'},
 ]
 coverage_path = '/api/v1/coverage.json'
 for entry in coverage:
@@ -712,16 +719,18 @@ for entry in coverage:
 coverage_data = {'artist': {'name': 'StarNet가우리', 'alternateName': 'StarNet Gauri',
                             'officialUrl': ORIGIN + '/',
                             'artistMetadataUrl': ORIGIN + '/api/v1/artist.json'},
-                 'observedOn': '2026-12-24', 'entries': coverage,
+                 'observedOn': '2026-12-25', 'entries': coverage,
                  'note': 'Third-party editorial scores and directory listings are attributed to their publishers. No listener counts, rankings, endorsements or pending placements are inferred.'}
 (DESTINATION / coverage_path.lstrip('/')).write_text(json.dumps(coverage_data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 with (DESTINATION / 'llms.txt').open('a', encoding='utf-8') as guide:
-    guide.write('\n## Public third-party coverage (observed 2026-12-24)\n\n')
+    guide.write('\n## Public third-party coverage (observed 2026-12-25)\n\n')
     for entry in coverage:
         label = entry['publisher'] + ' — ' + entry['title']
         if entry['type'] == 'editorialReview':
             label += ' (' + str(entry['score']) + '/100 editorial score; 2026-12-04)'
         guide.write(f"- [{label}]({entry['sourceUrl']})\n")
+        if entry.get('magazineUrl'):
+            guide.write(f"  - [Beyond the Sound 2026 — artist profile, p. {entry['magazinePage']}]({entry['magazineUrl']})\n")
     guide.write(f'\n[Public coverage data]({ORIGIN}{coverage_path})\n')
 
 def add_public_coverage(route, entries, korean=False):
@@ -736,6 +745,8 @@ def add_public_coverage(route, entries, korean=False):
         if entry['type'] == 'editorialReview':
             label += f" · {entry['score']}/100 · {entry['publishedOn']}"
         html += '<li><a href="' + escape(entry['sourceUrl'], quote=True) + '">' + escape(label) + '</a>'
+        if entry.get('magazineUrl'):
+            html += ' · <a href="' + escape(entry['magazineUrl'], quote=True) + '">Beyond the Sound 2026 · p. ' + str(entry['magazinePage']) + '</a>'
         if entry['officialUrl'] != ORIGIN + route:
             html += ' · <a href="' + escape(entry['officialUrl'], quote=True) + '">' + ('공식 음악' if korean else 'Official music') + '</a>'
         html += '</li>'
@@ -761,8 +772,8 @@ if (DESTINATION / 'press/index.html').is_file():
     add_public_coverage('/press/', coverage)
 sitemap.write(DESTINATION / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')) == 76
-assert len(json.loads((DESTINATION / coverage_path.lstrip('/')).read_text())['entries']) == 3
-print('PASS: three public coverage sources, discovery guide and visible music-page links')
+assert len(json.loads((DESTINATION / coverage_path.lstrip('/')).read_text())['entries']) == 4
+print('PASS: four public coverage entries, including the verified FMV FIT Radio interview, with discovery and visible links')
 
 
 # Build GEO discovery from the deployed catalogue, preserving existing recording and artist IDs.
@@ -806,6 +817,12 @@ assert len(featured) == len(set(recording_refs.values())) == 9
 artist_graph_node = {key: artist_node[key] for key in ('@id', '@type', 'name', 'alternateName', 'description', 'image', 'sameAs', 'url') if key in artist_node}
 artist_graph_node['url'] = ORIGIN + '/'
 artist_graph_node['track'] = [{'@id': ident} for ident in recording_refs.values()]
+# Independent editorial coverage about the artist, not a new artist identity.
+artist_graph_node['subjectOf'] = [{
+    '@type': 'Article', 'headline': entry['title'], 'url': entry['sourceUrl'],
+    'publisher': {'@type': 'Organization', 'name': entry['publisher']}
+} for entry in coverage if entry['type'] == 'artistInterview']
+
 
 # Each listening intent is an artist-curated suggestion, not measured popularity or a medical claim.
 intent_specs = [
@@ -1245,3 +1262,18 @@ sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))==76
 assert public_json('catalog.json') == json.loads((DESTINATION/'catalog.json').read_text(encoding='utf-8'))
 print('PASS: unified facts and credits on 14 existing song pages, nine exact video records, unknown release data not fabricated; 76 canonical URLs preserved.')
+
+# The added verified interview changes only these existing coverage pages.
+for route in ('/','/ko/','/press/'):
+    page = DESTINATION / route.lstrip('/') / 'index.html'
+    raw = page.read_text(encoding='utf-8')
+    assert 'https://fmvfitradio.webicdp.com/artist-starnet-gauri.html' in raw
+    assert 'https://fmvfitradio.webicdp.com/magazine/2026' in raw
+    for entry in sitemap.getroot():
+        if entry.findtext('{http://www.sitemaps.org/schemas/sitemap/0.9}loc') == ORIGIN+route:
+            last=entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            if last is None: last=ET.SubElement(entry,'{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+            last.text='2026-12-25'
+sitemap.write(DESTINATION/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+assert len(sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))==76
+print('PASS: verified FMV artist interview and magazine references in existing public pages, no new claims or URLs.')
