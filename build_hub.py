@@ -451,6 +451,9 @@ def publish_chanson(destination):
     embed = 'https://www.youtube.com/embed/' + video_id
     thumbnail = 'https://i.ytimg.com/vi/' + video_id + '/hqdefault.jpg'
     published = '2026-12-22'
+    # YouTube channel Atom feed, video hyNI1BYcfac, verified 2026-12-25.
+    # Keep the calendar date for site metadata; use the exact UTC publication instant for video metadata.
+    video_published_at = '2026-12-21T21:13:34+00:00'
     artist_id = json.loads((destination/'artist.json').read_text())['id']
     lang_data = {
         'fr': ('/fr/songs/chanson-de-l-ancien-palais/',
@@ -505,7 +508,7 @@ def publish_chanson(destination):
         canonical = ORIGIN + route
         schema = {'@context':'https://schema.org','@graph':[
             {'@type':'VideoObject','@id':canonical+'#video','name':title,'description':description,
-             'thumbnailUrl':thumbnail,'uploadDate':published,'duration':'PT3M59S','embedUrl':embed,
+             'thumbnailUrl':thumbnail,'uploadDate':video_published_at,'duration':'PT3M59S','embedUrl':embed,
              'url':watch,'inLanguage':'fr','publisher':{'@id':artist_id}},
             {'@type':'MusicRecording','@id':ORIGIN+lang_data['fr'][0]+'#recording','name':title,
              'byArtist':{'@id':artist_id},'inLanguage':'fr','duration':'PT3M59S','genre':'Chanson','url':watch,
@@ -523,7 +526,7 @@ def publish_chanson(destination):
         ET.SubElement(entry,'{'+ns+'}loc').text=canonical
         ET.SubElement(entry,'{'+ns+'}lastmod').text=published
         v=ET.SubElement(entry,'{'+vn+'}video')
-        for k,value in [('thumbnail_loc',thumbnail),('title',title),('description',description),('player_loc',embed),('duration','239'),('publication_date',published)]:
+        for k,value in [('thumbnail_loc',thumbnail),('title',title),('description',description),('player_loc',embed),('duration','239'),('publication_date',video_published_at)]:
             ET.SubElement(v,'{'+vn+'}'+k).text=value
     for path,lang,label in [('index.html','en','New French chanson'),('ko/index.html','ko','새 프랑스어 샹송'),('press/index.html','en','New French chanson · press listening reference'),('catalog/index.html','ko','오리지널 프랑스어 샹송'),('es/index.html','es','Nueva chanson francesa'),('pt-br/index.html','pt-br','Nova chanson francesa')]:
         file=destination/path; page=file.read_text()
