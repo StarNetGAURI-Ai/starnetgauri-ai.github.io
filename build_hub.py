@@ -1963,4 +1963,91 @@ def strengthen_listener_directory(destination):
 
 add_verified_video_pages(DESTINATION)
 strengthen_listener_directory(DESTINATION)
+
+
+# Verified announcement, not a released recording or a playback entitlement.
+def add_bad_boy_premiere(destination):
+    watch = 'https://www.youtube.com/watch?v=VSWAuTnyOpI'
+    scheduled_at = '2027-01-01T19:00:00+09:00'
+    checked = '2026-12-26'
+    texts = {
+        '': ('BAD BOY — WORLDWIDE RELEASE', 'Start 2027 with heavy bass and hip-hop dance energy. Official YouTube music video premiere: Friday, January 1, 7 PM KST / 10 AM UTC / 5 AM ET.', 'Open the official premiere'),
+        'ko': ('BAD BOY — 2027년 새해 첫 WORLDWIDE RELEASE', '묵직한 베이스와 힙합 댄스 그루브로 새해를 시작하세요. 유튜브 공식 뮤직비디오 최초 공개: 1월 1일 금요일 오후 7시(KST).', '유튜브 공식 최초 공개 페이지'),
+        'ja': ('BAD BOY — 2027年最初のWORLDWIDE RELEASE', '重低音とヒップホップのダンスグルーヴで新年を。公式ミュージックビデオのYouTubeプレミア公開：1月1日（金）19時（日本時間）。', '公式プレミア公開ページ'),
+        'es': ('BAD BOY — estreno mundial', 'Empieza 2027 con bajos potentes y ritmo hip-hop. Estreno del videoclip oficial en YouTube: viernes 1 de enero, 10:00 UTC (04:00, hora de Ciudad de México).', 'Abrir el estreno oficial'),
+        'pt-br': ('BAD BOY — estreia mundial', 'Comece 2027 com graves marcantes e o groove do hip-hop. Estreia do clipe oficial no YouTube: sexta-feira, 1º de janeiro, às 7h de Brasília (10h UTC).', 'Abrir a estreia oficial'),
+        'hi': ('BAD BOY — 2027 का पहला वर्ल्डवाइड रिलीज़', 'दमदार बास और हिप-हॉप डांस ग्रूव के साथ नए साल की शुरुआत। आधिकारिक म्यूज़िक वीडियो का YouTube प्रीमियर: शुक्रवार, 1 जनवरी, दोपहर 3:30 बजे (IST)।', 'आधिकारिक प्रीमियर खोलें'),
+        'id': ('BAD BOY — perilisan global', 'Mulai 2027 dengan bass yang kuat dan groove hip-hop. Premiere video musik resmi di YouTube: Jumat, 1 Januari, pukul 17.00 WIB.', 'Buka premiere resmi'),
+        'vi': ('BAD BOY — công chiếu toàn cầu', 'Bắt đầu năm 2027 với âm bass mạnh mẽ và nhịp hip-hop. Công chiếu video âm nhạc chính thức trên YouTube: thứ Sáu, ngày 1 tháng 1, lúc 17:00 giờ Việt Nam.', 'Mở trang công chiếu chính thức'),
+        'th': ('BAD BOY — เปิดตัวทั่วโลก', 'เริ่มต้นปี 2027 ด้วยเบสหนักแน่นและจังหวะฮิปฮอป มิวสิกวิดีโออย่างเป็นทางการเปิดตัวบน YouTube วันศุกร์ที่ 1 มกราคม เวลา 17.00 น. ตามเวลาไทย', 'เปิดหน้ารอบปฐมทัศน์อย่างเป็นทางการ'),
+        'ms': ('BAD BOY — pelancaran global', 'Mulakan 2027 dengan bes yang mantap dan rentak hip-hop. Tayangan perdana video muzik rasmi di YouTube: Jumaat, 1 Januari, jam 6 petang waktu Malaysia.', 'Buka tayangan perdana rasmi'),
+        'ar': ('BAD BOY — العرض العالمي الأول', 'ابدأ عام 2027 بإيقاعات الهيب هوب وصوت الباس القوي. العرض الأول للفيديو الموسيقي الرسمي على YouTube: الجمعة 1 يناير، الساعة 10:00 بالتوقيت العالمي (13:00 بتوقيت الرياض).', 'افتح صفحة العرض الرسمي'),
+    }
+    changed = set()
+    for route, (title, description, label) in texts.items():
+        path = destination / route / 'index.html'
+        raw = path.read_text(encoding='utf-8')
+        assert raw.count('</main>') == 1 and 'data-bad-boy-premiere' not in raw and watch not in raw, route
+        panel = (f'<section class="selection" id="bad-boy-premiere" data-bad-boy-premiere aria-labelledby="bad-boy-premiere-heading">'
+                 f'<h2 id="bad-boy-premiere-heading">{escape(title)}</h2>'
+                 f'<p>{escape(description)}</p>'
+                 f'<p><a class="button" href="{watch}" target="_blank" rel="noopener">{escape(label)}</a></p></section>')
+        hero = re.search(r'<section class="hero"[^>]*>.*?</section>', raw, re.S)
+        if hero:
+            raw = raw[:hero.end()] + panel + raw[hero.end():]
+        else:
+            raw = raw.replace('</main>', panel + '</main>', 1)
+        assert raw.count('data-bad-boy-premiere') == 1 and raw.count(watch) == 1
+        path.write_text(raw, encoding='utf-8')
+        changed.add(ORIGIN + ('/' + route + '/' if route else '/'))
+    # Public catalogue keeps scheduled announcements separate from released counts.
+    announcement = {
+        'title': 'BAD BOY',
+        'artist': 'StarNet가우리 (StarNet Gauri)',
+        'format': 'Official music video (YouTube Premiere)',
+        'announcedPremiereAt': scheduled_at,
+        'scheduleVerifiedOn': checked,
+        'watchUrl': watch,
+        'note': 'Announced schedule verified on December 26, 2026; see YouTube for current availability. Not counted as a released recording.',
+    }
+    for filename in ['api/v1/catalog.json', 'catalog.json']:
+        path = destination / filename
+        catalog = json.loads(path.read_text(encoding='utf-8'))
+        assert 'announcedPremieres' not in catalog
+        catalog['announcedPremieres'] = [announcement]
+        catalog['metadataUpdatedOn'] = checked
+        path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    path = destination / 'openapi.json'
+    spec = json.loads(path.read_text(encoding='utf-8'))
+    schema = spec['paths']['/catalog.json']['get']['responses']['200']['content']['application/json']['schema']
+    assert 'announcedPremieres' not in schema['properties']
+    schema['properties']['announcedPremieres'] = {
+        'type': 'array', 'description': 'Announced YouTube premieres, separate from released recordings; check watchUrl for current availability.',
+        'items': {'type': 'object', 'properties': {
+            **{key: {'type': 'string'} for key in announcement},
+            'announcedPremiereAt': {'type': 'string', 'format': 'date-time'},
+            'scheduleVerifiedOn': {'type': 'string', 'format': 'date'},
+            'watchUrl': {'type': 'string', 'format': 'uri'},
+        }, 'required': list(announcement)}
+    }
+    path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    path = destination / 'llms.txt'
+    raw = path.read_text(encoding='utf-8')
+    assert watch not in raw
+    path.write_text(raw + '\n## Announced YouTube premiere (schedule verified 2026-12-26)\n\n- [BAD BOY — official music video premiere](' + watch + '): January 1, 2027, 19:00 KST (10:00 UTC), StarNet Gauri. Check YouTube for current availability. Not counted as a released recording.\n', encoding='utf-8')
+    sm = ET.parse(destination / 'sitemap.xml')
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    updated = set()
+    for item in sm.getroot():
+        loc = item.findtext(ns+'loc')
+        if loc in changed:
+            last = item.find(ns+'lastmod')
+            if last is None: last = ET.SubElement(item, ns+'lastmod')
+            last.text = checked
+            updated.add(loc)
+    assert updated == changed
+    sm.write(destination/'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    print(f'PASS BAD BOY: {len(changed)} localized announcement sections; catalogue upcoming data and OpenAPI aligned; no released counts changed.')
+
+add_bad_boy_premiere(DESTINATION)
 final_seo_gate(DESTINATION)
