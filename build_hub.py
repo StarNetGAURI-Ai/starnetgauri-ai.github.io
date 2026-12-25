@@ -1852,5 +1852,115 @@ def final_seo_gate(destination):
     print(f'PASS FINAL SEO GATE: {len(urls)} canonical pages; {link_count} local links; {fragment_count} anchors; {alternate_count} hreflang links; {video_count} video markup entries; {len(json_files)} JSON; {len(xml_files)} XML; {len(endpoints)} API endpoints; {len(graph_ids)} unique graph IDs.')
 
 
+# Derive directory entries from the already-published page metadata so the
+# card and ItemList cannot drift from their separate canonical video pages.
+def strengthen_listener_directory(destination):
+    e = escape
+    path = destination/'en/songs/index.html'
+    html = path.read_text(encoding='utf-8')
+    entries = [
+        ('/en/songs/i-bought-flowers/', 'I BOUGHT FLOWERS',
+         'A quiet visualizer for making time for yourself.'),
+        ('/en/songs/through-today/', 'Through Today',
+         'Soulful a cappella for the end of a long day.'),
+        ('/en/songs/chanson-de-l-ancien-palais/', 'Chanson de l’ancien palais',
+         'A nostalgic French chanson for a quiet afternoon.'),
+    ]
+    cards = []
+    new_items = []
+    for route, title, note in entries:
+        source = (destination/route.strip('/')/'index.html').read_text(encoding='utf-8')
+        assert route not in html, ('Directory entry already exists',route)
+        schemas = [json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>',source,re.S)]
+        nodes = [n for schema in schemas for n in schema.get('@graph',[schema])]
+        videos = [n for n in nodes if 'VideoObject' in schema_types(n)]
+        assert len(videos)==1,route
+        video = videos[0]
+        watch, thumbnail = video['url'], video['thumbnailUrl']
+        assert watch.startswith('https://www.youtube.com/watch?v=') and watch in source
+        assert urlsplit(thumbnail).scheme=='https'
+        cards.append(f'<article data-directory-full-video><img src="{e(thumbnail,quote=True)}" alt="{e(title,quote=True)} — official video thumbnail" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer"><h2><a href="{route}">{e(title)}</a></h2><p>{e(note)}</p><a href="{e(watch,quote=True)}" target="_blank" rel="noopener">Watch on YouTube</a></article>')
+        new_items.append({'@type':'ListItem','name':title,'url':ORIGIN+route})
+    # Use the actual playlist destinations already linked by the current
+    # official guides; keep the editorial suggestions and playlists distinct.
+    routes = [
+        ('Night drive music','/en/drive/','https://www.youtube.com/playlist?list=PLVlekQFNBwPRcGJOVTy2UhiS3Zww5P26F','WHAT REMAINS · THE LAST CONFESSION'),
+        ('Songs for the way home','/en/listen/hard-day/','https://www.youtube.com/playlist?list=PLIRDMi7ByYfk','Still Here (English Ver.) · Born to Feel'),
+        ('Feel-good K-pop','/en/listen/feel-good/','https://www.youtube.com/playlist?list=PLVlekQFNBwPRneBqZB-4comPwUFl4Lg21','JUST WATCH'),
+    ]
+    blocks = []
+    for name,guide,playlist,example in routes:
+        guide_html = (destination/guide.strip('/')/'index.html').read_text(encoding='utf-8')
+        assert playlist in guide_html, ('Playlist not linked by guide',guide)
+        blocks.append(f'<article><h3>{e(name)}</h3><p>Suggested starting point: {e(example)}</p><p><a href="{guide}">Explore the selection</a> · <a href="{playlist}" target="_blank" rel="noopener">Play on YouTube</a></p></article>')
+    marker = '<section class="discovery-grid">'
+    assert html.count(marker)==1
+    # Keep the existing catalogue and its relative order; add three verified
+    # watch-page entries at the top and an intent-based route selector.
+    selector = '<section class="about" id="listening-routes"><h2>Choose a way to listen</h2><div class="discovery-grid">' + ''.join(blocks) + '</div></section>'
+    html = html.replace(marker,selector+marker+''.join(cards),1)
+    # Update only the collection ItemList, not artist/recording IDs or catalog counts.
+    def update_list(match):
+        schema = json.loads(match.group(1))
+        pages = [n for n in schema.get('@graph',[schema]) if n.get('@type')=='CollectionPage' and n.get('url')==ORIGIN+'/en/songs/']
+        if not pages:
+            return match.group(0)
+        assert len(pages)==1
+        item_list = pages[0]['mainEntity']
+        old_items = item_list['itemListElement']
+        assert len(old_items)==8
+        items = new_items+old_items
+        for i,item in enumerate(items,1):
+            item['position']=i
+        item_list['itemListElement']=items
+        item_list['numberOfItems']=len(items)
+        assert len({item['url'] for item in items})==11
+        return '<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>'
+    html = re.sub(r'<script type="application/ld\+json">(.*?)</script>',update_list,html,flags=re.S)
+    path.write_text(html,encoding='utf-8')
+    # Existing pages have individual YouTube buttons, but no one-click
+    # continuation to a next recording or a matching playlist. Keep hero
+    # headings, metadata, descriptions, credits and original watch links intact.
+    continuations = [
+        ('what-remains','syP9ubX0uI4','THE LAST CONFESSION','dg9y0VNYVaM',routes[0]),
+        ('the-last-confession','dg9y0VNYVaM','증명은 끝났어 / No Need To Prove','m8q9w9liMfg',routes[0]),
+        ('no-need-to-prove','m8q9w9liMfg','JUST WATCH','7HHBTNx-eQA',routes[1]),
+    ]
+    for slug,vid,next_title,next_id,route_info in continuations:
+        track = destination/'songs'/slug/'index.html'
+        markup = track.read_text(encoding='utf-8')
+        own_watch = 'https://www.youtube.com/watch?v='+vid
+        next_watch = 'https://www.youtube.com/watch?v='+next_id
+        assert own_watch in markup and next_watch in html,slug
+        name,guide,playlist,_ = route_info
+        assert playlist not in markup and 'data-listener-next' not in markup,slug
+        match = re.search(r'<section class="hero">.*?</section>',markup,re.S)
+        assert match and own_watch in match.group(0)
+        panel = (f'<section class="about" data-listener-next aria-labelledby="next-listen-heading"><h2 id="next-listen-heading">이어 듣기 · Keep listening</h2>'
+                 f'<p><a class="button" href="{next_watch}" target="_blank" rel="noopener">다음 곡 · Next: {e(next_title)}</a></p>'
+                 f'<p><a href="{playlist}" target="_blank" rel="noopener">공식 재생목록 · {e(name)}</a> · <a href="{guide}">English listening guide</a></p></section>')
+        track.write_text(markup[:match.end()]+panel+markup[match.end():],encoding='utf-8')
+    # Mark changed canonical pages with today's verified edit date only.
+    sm = ET.parse(destination/'sitemap.xml')
+    ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    changed={ORIGIN+'/en/songs/'}|{ORIGIN+'/songs/'+slug+'/' for slug,*_ in continuations}
+    for item in sm.getroot():
+        if item.findtext(ns+'loc') in changed:
+            last=item.find(ns+'lastmod')
+            if last is None: last=ET.SubElement(item,ns+'lastmod')
+            last.text='2026-12-25'
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    # Prove the visible song entries and structured data reflect the same list.
+    check = path.read_text(encoding='utf-8')
+    collection = [n for schema in re.findall(r'<script type="application/ld\+json">(.*?)</script>',check,re.S)
+                  for n in json.loads(schema).get('@graph',[]) if n.get('@type')=='CollectionPage']
+    assert len(collection)==1
+    items=collection[0]['mainEntity']['itemListElement']
+    assert len(items)==11 and all(f'href="{item["url"].removeprefix(ORIGIN)}"' in check for item in items)
+    assert check.count('data-directory-full-video')==3 and check.count('id="listening-routes"')==1
+    print('PASS listener routes: 11 directory entries including 3 verified full-video pages, 3 intent routes, 3 direct next-track/playlist sections.')
+
+
 add_verified_video_pages(DESTINATION)
+strengthen_listener_directory(DESTINATION)
 final_seo_gate(DESTINATION)
