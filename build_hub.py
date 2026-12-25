@@ -1590,3 +1590,267 @@ assert len(jp_urls)==81 and len(list(DESTINATION.rglob('index.html')))-1==81
 assert len(jp_catalog['featuredVideos'])==9 and jp_catalog['releasedTrackCount']==20
 assert len(jp_recs['intents'])==9 and len(jp_graph_ids)==25
 print('PASS: Japanese hub, verified 2025 single page, two Japanese listening guides, Dizy directory source, 81 canonical URLs; stable graph IDs preserved.')
+
+# Final listener-path additions and deployment guard. Run after every earlier
+# localization and discovery transform, so late changes cannot evade validation.
+from datetime import datetime
+
+
+def add_verified_video_pages(destination):
+    # Publisher, public visibility, exact duration confirmed in YouTube Studio;
+    # published timestamp and thumbnail confirmed in the official channel Atom feed:
+    # https://www.youtube.com/feeds/videos.xml?channel_id=UCDhAVti_Z11BN7d4jR64iUA
+    specs = [
+        {
+            'slug': 'through-today', 'title': 'Through Today', 'id': '-f671nLOqAo',
+            'published': '2026-12-22T15:12:19+00:00', 'seconds': 181,
+            'thumbnail': 'https://i2.ytimg.com/vi/-f671nLOqAo/hqdefault.jpg',
+            'heading': 'Soulful a cappella music for the end of a long day',
+            'description': 'Listen to Through Today, an original soulful a cappella song by StarNet Gauri. A quiet countryside visualizer for the journey home, a long day or a moment of rest.',
+            'body': 'There are days when getting home is enough. Through Today is a 3:01 original vocal piece accompanied by a quiet countryside visualizer. Its intimate a cappella atmosphere leaves room for a pause rather than demanding a big change of mood. Try it during your evening wind-down or when you want to listen without having to do anything else.',
+            'next_title': 'Still Here (English Ver.)', 'next_route': '/songs/still-here/',
+            'next_watch': 'https://www.youtube.com/watch?v=4cz-s9sQvoY',
+            'next_note': 'Continue with a song about perseverance and being present.',
+            'guide': '/en/listen/hard-day/', 'guide_title': 'Find songs for a hard day',
+            'playlist': 'https://www.youtube.com/playlist?list=PLIRDMi7ByYfk',
+            'playlist_title': 'Songs for the way home',
+        },
+        {
+            'slug': 'i-bought-flowers', 'title': 'I BOUGHT FLOWERS', 'id': 'BpIQXX-CGVo',
+            'published': '2026-12-25T03:57:10+00:00', 'seconds': 262,
+            'thumbnail': 'https://i3.ytimg.com/vi/BpIQXX-CGVo/hqdefault.jpg',
+            'heading': 'Original emotional music for the slow drive home',
+            'description': 'Listen to I BOUGHT FLOWERS by StarNet Gauri, an original song about making time for yourself. The full-length daisy visualizer suits a slow drive home or a quiet evening.',
+            'body': 'A small everyday gesture can hold a great deal of meaning. I BOUGHT FLOWERS asks us to consider the person we sometimes forget to make time for: ourselves. The 4:22 full-length visualizer follows a hand moving through daisies. Choose this song for a slow drive home or an evening when you want an unhurried moment to yourself.',
+            'next_title': 'WHAT REMAINS', 'next_route': '/songs/what-remains/',
+            'next_watch': 'https://www.youtube.com/watch?v=syP9ubX0uI4',
+            'next_note': 'For a quieter turn toward memory and reflection, try this pop and soul original next.',
+            'guide': '/en/drive/', 'guide_title': 'Explore the emotional night-drive guide',
+            'playlist': 'https://www.youtube.com/playlist?list=PLVlekQFNBwPRcGJOVTy2UhiS3Zww5P26F',
+            'playlist_title': 'Night drive music',
+        },
+    ]
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    vn = '{http://www.google.com/schemas/sitemap-video/1.1}'
+    sm = ET.parse(destination / 'sitemap.xml')
+    root = sm.getroot()
+    existing = {entry.findtext(ns+'loc'): entry for entry in root}
+    updates = set()
+    home_cards = []
+    for item in specs:
+        route = '/en/songs/' + item['slug'] + '/'
+        canonical = ORIGIN + route
+        title = item['title']
+        watch = 'https://www.youtube.com/watch?v=' + item['id']
+        embed = 'https://www.youtube.com/embed/' + item['id']
+        duration = f"{item['seconds']//60}:{item['seconds']%60:02}"
+        iso_duration = f"PT{item['seconds']//60}M{item['seconds']%60}S"
+        # Page language is English. Do not infer audio language, release type,
+        # distribution date, view counts, or popularity from a video upload.
+        node = {
+            '@context': 'https://schema.org', '@type': 'VideoObject',
+            '@id': canonical+'#video', 'name': title+' | StarNet Gauri',
+            'description': item['description'], 'thumbnailUrl': item['thumbnail'],
+            'uploadDate': item['published'], 'duration': iso_duration,
+            'embedUrl': embed, 'url': watch, 'mainEntityOfPage': canonical,
+            'publisher': {'@id': artist_id},
+        }
+        e = escape
+        markup = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} | {e(item['heading'])} · StarNet Gauri</title>
+<meta name="description" content="{e(item['description'],quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">
+<link rel="icon" href="/favicon.ico"><meta property="og:type" content="video.other"><meta property="og:title" content="{e(title,quote=True)} | StarNet Gauri"><meta property="og:description" content="{e(item['description'],quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{item['thumbnail']}">
+<script type="application/ld+json">{json.dumps(node,ensure_ascii=False)}</script>
+<style>:root{{color-scheme:dark;background:#10151c;color:#f0eee8;font:17px/1.65 system-ui,sans-serif}}body{{margin:0}}header,main,footer{{max-width:900px;margin:auto;padding:22px 24px}}header{{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #414851}}a{{color:#f0cc94}}a:focus-visible{{outline:2px solid #f0cc94;outline-offset:5px}}h1{{font-size:clamp(2rem,7vw,3.7rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0}}.subtitle{{color:#d2c9b9;margin:0 0 18px}}iframe{{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#222}}.actions{{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}}.button{{display:inline-block;background:#f1cf99;color:#121314;padding:12px 18px;border-radius:6px;font-weight:720;text-decoration:none}}.secondary{{background:none;color:#f0cc94;border:1px solid #907c63}}article{{max-width:740px}}h2{{margin:28px 0 8px;line-height:1.25}}p{{margin:8px 0 14px}}footer{{border-top:1px solid #414851;color:#bfc5ce;font-size:.85rem}}.small{{font-size:.86rem;color:#bfc5ce}}</style></head>
+<body><header><a href="/">StarNet Gauri · StarNet가우리</a><nav aria-label="Music"><a href="/en/catalog/">Catalogue</a> · <a href="{item['guide']}">Listening guide</a></nav></header>
+<main><h1>{e(title)}</h1><p class="subtitle">{e(item['heading'])} · {duration}</p>
+<iframe src="{embed}" title="{e(title,quote=True)} — official full-length video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="actions"><a class="button" href="{watch}">Watch on YouTube</a><a class="button secondary" href="{item['playlist']}">Keep listening · {e(item['playlist_title'])}</a></div>
+<article><h2>About the song</h2><p>{e(item['body'])}</p><h2>What to hear next</h2><p><a href="{item['next_watch']}">{e(item['next_title'])} on YouTube</a> — {e(item['next_note'])} <a href="{item['next_route']}">Read the song story.</a></p>
+<p><a href="{item['guide']}">{e(item['guide_title'])}</a>.</p><p class="small">Official music video by StarNet가우리 (StarNet Gauri) · Publication date: <time datetime="{item['published']}">{datetime.fromisoformat(item['published']).date().isoformat()} UTC</time> · Length: {duration}. Audio release date and release format are not asserted here.</p></article></main>
+<footer>🎧 Original Soundtrack by StarNet가우리™ (StarNet Gauri) · Designed by GAURI STUDIO · © 2026 StarNet가우리. All Rights Reserved. <a href="https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA">Official YouTube channel</a></footer></body></html>
+'''
+        target = destination / route.strip('/') / 'index.html'
+        assert not target.exists() and canonical not in existing, route
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(markup, encoding='utf-8')
+        entry = ET.SubElement(root, ns+'url')
+        ET.SubElement(entry, ns+'loc').text = canonical
+        ET.SubElement(entry, ns+'lastmod').text = '2026-12-25'
+        video = ET.SubElement(entry, vn+'video')
+        for key, value in [('thumbnail_loc', item['thumbnail']), ('title', node['name']),
+                           ('description', item['description']), ('player_loc', embed),
+                           ('duration', str(item['seconds'])), ('publication_date', item['published'])]:
+            ET.SubElement(video, vn+key).text = value
+        # Add one relevant guide link and a prominent home route, rather than
+        # proliferating near-duplicate pages across languages.
+        guide = destination / item['guide'].strip('/') / 'index.html'
+        original = guide.read_text(encoding='utf-8')
+        assert original.count('</main>') == 1 and route not in original
+        card = f'<section data-new-public-video><h2>Listen to a full original song</h2><p><a href="{route}">{e(title)} · official video ({duration})</a> — {e(item["heading"])}.</p></section>'
+        guide.write_text(original.replace('</main>', card+'</main>'), encoding='utf-8')
+        updates.add(ORIGIN+item['guide'])
+        home_cards.append(f'<article class="focus-card"><h3><a href="{route}">{e(title)}</a></h3><p>{e(item["heading"])} · {duration}</p><a href="{watch}">Watch on YouTube</a></article>')
+    home = destination / 'index.html'
+    html = home.read_text(encoding='utf-8')
+    assert html.count('<section class="hero">') == 1 and 'id="about"' not in html
+    # Restore inbound /#about links from the three existing track pages.
+    html = html.replace('<section class="hero">', '<section class="hero" id="about">', 1)
+    assert html.count('<!-- featured-originals:end -->') == 1
+    # The current playlist uses newest-first ordering (Studio verification,
+    # 2026-12-25). Preserve the suggested sequence as a recommendation instead.
+    old = 'A late-night listening sequence opening with WHAT REMAINS, THE LAST CONFESSION and No Need To Prove.'
+    new = 'A late-night playlist with original music, including WHAT REMAINS, THE LAST CONFESSION and No Need To Prove. Find a suggested three-song sequence in the night-drive guide.'
+    assert old in html
+    html = html.replace(old, new)
+    html = html.replace('<!-- featured-originals:end -->', '<!-- featured-originals:end --><section class="selection" id="recent-full-videos"><h2>Recent full-length music videos</h2><div class="focus-grid">'+''.join(home_cards)+'</div></section>')
+    home.write_text(html, encoding='utf-8')
+    listening = destination/'en/listen/index.html'
+    html = listening.read_text(encoding='utf-8')
+    assert old in html
+    listening.write_text(html.replace(old,new),encoding='utf-8')
+    updates.update([ORIGIN+'/',ORIGIN+'/en/listen/'])
+    for url in updates:
+        last = existing[url].find(ns+'lastmod')
+        if last is None:
+            last = ET.SubElement(existing[url],ns+'lastmod')
+        last.text = '2026-12-25'
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    urls = sorted(entry.findtext(ns+'loc') for entry in root)
+    (destination/'sitemap.txt').write_text(''.join(url+'\n' for url in urls),encoding='utf-8')
+    print('PASS: two verified public full-length videos, four existing navigation pages, preserved /#about and corrected playlist wording.')
+
+
+class FinalSEOPage(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.canonical, self.descriptions, self.robots, self.ids = [], [], [], []
+        self.links, self.alternates, self.iframes, self.schemas = [], [], [], []
+        self.h1 = 0
+        self._ld = None
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if attrs.get('id'): self.ids.append(attrs['id'])
+        if tag == 'a' and attrs.get('name') and attrs['name'] != attrs.get('id'): self.ids.append(attrs['name'])
+        if tag == 'h1': self.h1 += 1
+        if tag == 'link':
+            if 'canonical' in attrs.get('rel','').split(): self.canonical.append(attrs.get('href'))
+            if 'alternate' in attrs.get('rel','').split() and attrs.get('hreflang') and attrs.get('href'):
+                self.alternates.append((attrs['hreflang'],attrs['href']))
+        if tag == 'meta':
+            if attrs.get('name','').lower() == 'description': self.descriptions.append(attrs.get('content',''))
+            if attrs.get('name','').lower() == 'robots': self.robots.append(attrs.get('content',''))
+        if tag == 'iframe' and attrs.get('src'): self.iframes.append(attrs['src'])
+        for key in ['href','src']:
+            if attrs.get(key): self.links.append(attrs[key])
+        if tag == 'script' and attrs.get('type','').lower() == 'application/ld+json':
+            self._ld = []
+    def handle_data(self,data):
+        if self._ld is not None: self._ld.append(data)
+    def handle_endtag(self,tag):
+        if tag == 'script' and self._ld is not None:
+            self.schemas.append(json.loads(''.join(self._ld)))
+            self._ld = None
+
+
+def final_seo_gate(destination):
+    """Validate the final generated artifact, not remote sites or search ranking."""
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    vn = '{http://www.google.com/schemas/sitemap-video/1.1}'
+    sitemap_root = ET.parse(destination/'sitemap.xml').getroot()
+    urls = [x.findtext(ns+'loc') for x in sitemap_root]
+    txt = (destination/'sitemap.txt').read_text(encoding='utf-8').splitlines()
+    assert urls and all(url and url.startswith(ORIGIN+'/') for url in urls), 'Invalid sitemap URL'
+    assert len(urls)==len(set(urls)) and len(txt)==len(set(txt)) and set(urls)==set(txt), 'XML/TXT sitemap disagreement'
+    cache = {}
+    def resolve(url):
+        parsed = urlsplit(url)
+        path = PurePosixPath(unquote(parsed.path).lstrip('/'))
+        assert '..' not in path.parts, url
+        target = destination/path
+        return target/'index.html' if target.is_dir() else target
+    def get_html(path):
+        if path not in cache:
+            result = FinalSEOPage()
+            result.feed(path.read_text(encoding='utf-8'))
+            result.close()
+            cache[path] = result
+        return cache[path]
+    def nodes(document):
+        if isinstance(document, list):
+            return [node for item in document for node in nodes(item)]
+        if isinstance(document,dict):
+            return [document] + nodes(document.get('@graph', []))
+        return []
+    def video_time(value):
+        # Date-only values, a naive local time, and unknown timezones fail.
+        assert isinstance(value,str) and 'T' in value and re.search(r'(?:Z|[+-]\d\d:\d\d)$',value), ('Timezone missing',value)
+        assert datetime.fromisoformat(value.replace('Z','+00:00')).utcoffset() is not None, value
+    # A canonical inventory must include every final index page with self-canonical.
+    self_canonicals = set()
+    for page in destination.rglob('index.html'):
+        path = '/' + page.relative_to(destination).as_posix().removesuffix('index.html')
+        result = get_html(page)
+        if result.canonical == [ORIGIN+path]:
+            self_canonicals.add(ORIGIN+path)
+    assert self_canonicals == set(urls), 'Canonical page missing from sitemap or unexpected sitemap entry'
+    link_count = fragment_count = alternate_count = video_count = 0
+    for entry, url in zip(sitemap_root,urls):
+        path = resolve(url)
+        assert path.is_file(), url
+        page = get_html(path)
+        assert page.canonical == [url] and page.h1 == 1 and len(page.descriptions)==1 and page.descriptions[0], ('Page metadata',url)
+        assert not any('noindex' in value.lower() for value in page.robots), url
+        assert len(page.ids)==len(set(page.ids)), ('Duplicate HTML ID',url)
+        for link in page.links:
+            absolute = urljoin(url,link)
+            u = urlsplit(absolute)
+            if u.scheme not in ('http','https') or u.netloc != urlsplit(ORIGIN).netloc: continue
+            target = resolve(absolute)
+            assert target.is_file(), ('Broken local link',url,link)
+            link_count += 1
+            if u.fragment and target.suffix.lower()=='.html':
+                assert unquote(u.fragment) in get_html(target).ids, ('Broken local fragment',url,link)
+                fragment_count += 1
+        for lang, href in page.alternates:
+            target = resolve(href)
+            assert href in urls and target.is_file(), ('Noncanonical hreflang',url,lang,href)
+            assert url in [other for _,other in get_html(target).alternates], ('Nonreciprocal hreflang',url,lang,href)
+            alternate_count += 1
+        videos = [n for schema in page.schemas for n in nodes(schema) if 'VideoObject' in schema_types(n)]
+        extensions = entry.findall(vn+'video')
+        assert len(videos)==len(extensions), ('Video sitemap/schema disagreement',url)
+        for node,video in zip(videos,extensions):
+            video_time(node.get('uploadDate'))
+            video_time(video.findtext(vn+'publication_date'))
+            assert node['uploadDate']==video.findtext(vn+'publication_date'), ('Video date mismatch',url)
+            assert node['embedUrl'] in page.iframes and node['embedUrl']==video.findtext(vn+'player_loc'), ('Video embed mismatch',url)
+            assert node['thumbnailUrl']==video.findtext(vn+'thumbnail_loc'), ('Video thumbnail mismatch',url)
+            assert node.get('name') and node.get('description'), ('Missing video metadata',url)
+            video_count += 1
+    json_files = sorted(destination.rglob('*.json'))
+    xml_files = sorted(destination.rglob('*.xml'))
+    for file in json_files: json.loads(file.read_text(encoding='utf-8'))
+    for file in xml_files: ET.parse(file)
+    directory = json.loads((destination/'api/v1/index.json').read_text(encoding='utf-8'))
+    openapi_doc = json.loads((destination/'openapi.json').read_text(encoding='utf-8'))
+    endpoints = set(directory['endpoints'].values()) | {ORIGIN+'/api/v1/index.json'}
+    assert endpoints == {ORIGIN+'/api/v1'+path for path in openapi_doc['paths']}, 'API directory/OpenAPI mismatch'
+    for endpoint in endpoints:
+        assert resolve(endpoint).is_file(), ('Missing public API',endpoint)
+    graph = json.loads((destination/'api/v1/graph.json').read_text(encoding='utf-8'))
+    graph_ids = [node['@id'] for node in graph['@graph']]
+    assert len(graph_ids)==len(set(graph_ids)), 'Duplicate graph ID'
+    catalog = json.loads((destination/'api/v1/catalog.json').read_text(encoding='utf-8'))
+    featured = {track['id']:track for track in catalog['featuredVideos']}
+    recs = json.loads((destination/'api/v1/recommendations.json').read_text(encoding='utf-8'))
+    assert recs['artistId'] in graph_ids
+    for intent in recs['intents']:
+        for track in intent['tracks']:
+            assert track['recordingId'] in graph_ids and track['catalogId'] in featured, ('Broken recommendation identity',track)
+            assert track['listenUrl']==featured[track['catalogId']]['listenUrl'], ('Recommendation video mismatch',track)
+    print(f'PASS FINAL SEO GATE: {len(urls)} canonical pages; {link_count} local links; {fragment_count} anchors; {alternate_count} hreflang links; {video_count} video markup entries; {len(json_files)} JSON; {len(xml_files)} XML; {len(endpoints)} API endpoints; {len(graph_ids)} unique graph IDs.')
+
+
+add_verified_video_pages(DESTINATION)
+final_seo_gate(DESTINATION)
