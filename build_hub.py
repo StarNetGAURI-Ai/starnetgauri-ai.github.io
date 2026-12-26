@@ -2050,4 +2050,100 @@ def add_bad_boy_premiere(destination):
     print(f'PASS BAD BOY: {len(changed)} localized announcement sections; catalogue upcoming data and OpenAPI aligned; no released counts changed.')
 
 add_bad_boy_premiere(DESTINATION)
+
+def add_calm_discovery(destination):
+    """Promote the verified public CALM video, without inventing release metadata."""
+    watch = 'https://www.youtube.com/watch?v=vVoodlWjmeY'
+    short = 'https://www.youtube.com/shorts/hFiwv_A0Tno'
+    route = '/en/songs/calm/'
+    page_url = ORIGIN + route
+    checked = '2026-12-26'
+    display = 'StarNet가우리 (StarNet Gauri)'
+    credit = '🎧 Original Soundtrack by StarNet가우리™ (StarNet Gauri) · Designed by GAURI STUDIO · © 2026 StarNet가우리. All Rights Reserved.'
+    desc = 'Listen to CALM by StarNet Gauri, a 5-minute 13-second original song and music visualizer for quiet moments, a peaceful evening or a pause after a busy day.'
+    suggestion = {'en': 'For a quiet evening or a moment to slow down after a busy day.', 'ko': '바쁜 하루를 마치고 잠시 속도를 늦추고 싶을 때, 조용한 저녁에.', 'ja': '忙しい一日の終わりや、静かにひと息つきたいときに。'}
+    def read_json(name):
+        return json.loads((destination/name).read_text(encoding='utf-8'))
+    def write_json(name, value):
+        (destination/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    rec = read_json('api/v1/recommendations.json')
+    artist = rec['artistId']
+    recording = {'@type':'MusicRecording','@id':page_url+'#recording','name':'CALM','description':desc,'duration':'PT5M13S','url':watch,'byArtist':{'@id':artist},'mainEntityOfPage':page_url}
+    schema = {'@context':'https://schema.org', **recording}
+    cp = destination/route.strip('/')/'index.html'
+    assert not cp.exists()
+    cp.parent.mkdir(parents=True,exist_ok=True)
+    cp.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CALM | Relaxing music for quiet moments · StarNet Gauri</title><meta name="description" content="{escape(desc,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{page_url}"><link rel="icon" href="/favicon.ico"><meta property="og:type" content="website"><meta property="og:title" content="CALM · StarNet Gauri"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{page_url}"><script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script><style>:root{{color-scheme:dark;background:#10151c;color:#f0eee8;font:17px/1.65 system-ui,sans-serif}}body{{margin:0}}header,main,footer{{max-width:900px;margin:auto;padding:22px 24px}}header{{border-bottom:1px solid #414851;display:flex;gap:20px;flex-wrap:wrap}}a{{color:#f0cc94}}a:focus-visible{{outline:2px solid #f0cc94;outline-offset:5px}}h1{{font-size:clamp(2.5rem,8vw,4.5rem);line-height:1.05}}iframe{{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#080a10}}.button{{display:inline-block;background:#f0cc94;color:#10151c;padding:9px 16px;border-radius:8px;font-weight:700}}footer{{border-top:1px solid #414851}}</style></head><body><header><a href="/">StarNet Gauri</a><a href="/en/songs/">Official songs</a><a href="/en/listen/">Listening guides</a></header><main><h1>CALM</h1><p>Relaxing music for quiet moments · StarNet Gauri</p><p>{escape(desc)}</p><iframe src="https://www.youtube-nocookie.com/embed/vVoodlWjmeY" title="CALM — official full song" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a class="button" href="{watch}" target="_blank" rel="noopener">Watch the full song on YouTube</a> · <a href="{short}" target="_blank" rel="noopener">Watch the official Short</a></p><h2>When to listen</h2><p>{suggestion['en']} Give yourself five minutes to enjoy the music without rushing to the next thing.</p><h2>Track details</h2><dl><dt>Artist</dt><dd>{display}</dd><dt>Official song title</dt><dd>CALM</dd><dt>Full video duration</dt><dd>5:13</dd><dt>Listening format</dt><dd>Official YouTube music visualizer</dd></dl><h2>Keep listening</h2><p><a href="/en/listen/hard-day/">Songs for the end of a hard day</a> · <a href="/en/songs/">More official songs</a></p></main><footer>{escape(credit)} · <a href="/">Official website</a></footer></body></html>''', encoding='utf-8')
+    localized = {
+        '': ('CALM — Relaxing music for quiet moments', suggestion['en'], 'Listen to the full song'),
+        'ko': ('CALM — 조용한 순간을 위한 감성 음악', suggestion['ko'], '전체곡 감상하기'),
+        'ja': ('CALM — 静かな時間に寄り添う音楽', suggestion['ja'], 'フルバージョンを聴く'),
+        'es': ('CALM — música para momentos de tranquilidad', 'Para una noche tranquila o una pausa después de un día ajetreado.', 'Escuchar la canción completa'),
+        'pt-br': ('CALM — música para momentos de tranquilidade', 'Para uma noite tranquila ou uma pausa depois de um dia agitado.', 'Ouvir a música completa'),
+        'hi': ('CALM — सुकून भरे पलों के लिए संगीत', 'व्यस्त दिन के बाद कुछ पल आराम से बिताने के लिए।', 'पूरा गीत सुनें'),
+        'id': ('CALM — musik untuk saat yang tenang', 'Untuk malam yang tenang atau beristirahat sejenak setelah hari yang sibuk.', 'Dengarkan lagu lengkap'),
+        'vi': ('CALM — âm nhạc cho những phút bình yên', 'Dành cho buổi tối yên tĩnh hoặc một khoảng nghỉ sau ngày bận rộn.', 'Nghe trọn bài hát'),
+        'th': ('CALM — เพลงสำหรับช่วงเวลาที่สงบ', 'สำหรับค่ำคืนที่เงียบสงบ หรือช่วงพักหลังวันที่วุ่นวาย', 'ฟังเพลงเต็ม'),
+        'ms': ('CALM — muzik untuk saat yang tenang', 'Untuk malam yang tenang atau berehat seketika selepas hari yang sibuk.', 'Dengar lagu penuh'),
+        'ar': ('CALM — موسيقى للحظات الهادئة', 'لأمسية هادئة أو لحظة استراحة بعد يوم حافل.', 'استمع إلى الأغنية كاملة'),
+    }
+    changed = {page_url}
+    for locale,(title,note,label) in localized.items():
+        p = destination/locale/'index.html'
+        raw = p.read_text(encoding='utf-8')
+        assert raw.count('</main>')==1 and 'data-calm-discovery' not in raw
+        panel = f'<section class="selection" data-calm-discovery><h2>{escape(title)}</h2><p>{escape(note)} · 5:13</p><p><a class="button" href="{watch}" target="_blank" rel="noopener">{escape(label)}</a> · <a href="{route}">CALM — StarNet Gauri</a></p></section>'
+        marker = re.search(r'<section class="hero"[^>]*>.*?</section>',raw,re.S)
+        at = marker.end() if marker else raw.index('</main>')
+        p.write_text(raw[:at]+panel+raw[at:],encoding='utf-8')
+        changed.add(ORIGIN+('/'+locale+'/' if locale else '/'))
+    directory = destination/'en/songs/index.html'
+    raw = directory.read_text(encoding='utf-8')
+    assert raw.count('</main>')==1
+    raw = raw.replace('</main>',f'<section><h2>CALM — Quiet moments</h2><p>{escape(suggestion["en"])}</p><p><a href="{route}">CALM song details</a> · <a href="{watch}" target="_blank" rel="noopener">Watch on YouTube</a></p></section></main>',1)
+    directory.write_text(raw,encoding='utf-8')
+    changed.add(ORIGIN+'/en/songs/')
+    for lang, r in [('en','en/listen/hard-day'),('ko','listen/hard-day'),('ja','ja/listen/hard-day')]:
+        p = destination/r/'index.html'
+        raw = p.read_text(encoding='utf-8')
+        assert raw.count('</main>')==1
+        label = {'en':'Another listening option','ko':'함께 듣기 좋은 곡','ja':'もう一曲聴くなら'}[lang]
+        p.write_text(raw.replace('</main>',f'<section><h2>{label} — CALM</h2><p>{escape(suggestion[lang])}</p><p><a href="{route}">CALM · StarNet Gauri</a> · <a href="{watch}" target="_blank" rel="noopener">YouTube</a></p></section></main>',1),encoding='utf-8')
+        changed.add(ORIGIN+'/'+r+'/')
+    # Preserve released recording counts and existing recommendation labels/lists.
+    item = {'id':'calm','title':'CALM','listenUrl':watch,'storyUrl':page_url,'story':{'ko':'조용한 감상 시간을 위한 공식 전체곡 영상.','en':desc},'listeningSuggestion':{k:suggestion[k] for k in ('ko','en')},'trackFacts':{'artist':display,'releaseYear':None,'releaseType':None,'releaseStatus':'Official YouTube full video publicly available. EP/single distribution details not verified.','genres':[],'language':None,'durationSeconds':313,'listeningSuggestion':{k:suggestion[k] for k in ('ko','en')},'listenUrl':watch,'officialWebsite':ORIGIN+'/','credit':credit}}
+    for name in ['api/v1/catalog.json','catalog.json']:
+        d=read_json(name)
+        assert all(x['id']!='calm' for x in d['featuredVideos'])
+        d['featuredVideos'].append(item)
+        d['metadataUpdatedOn']=checked
+        write_json(name,d)
+    g = read_json('api/v1/graph.json')
+    assert all(x['@id']!=recording['@id'] for x in g['@graph'])
+    g['@graph'].append(recording)
+    write_json('api/v1/graph.json',g)
+    p = destination/'llms.txt'
+    raw = p.read_text(encoding='utf-8')
+    assert watch not in raw
+    p.write_text(raw+f'\n## CALM — official full song\n- [CALM — song page]({page_url}): StarNet Gauri, 5:13, an original song for quiet moments. [Full video]({watch}) · [Official Short]({short}). Distribution release classification unverified.\n',encoding='utf-8')
+    sm = ET.parse(destination/'sitemap.xml')
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    root = sm.getroot()
+    entry = ET.SubElement(root,ns+'url')
+    ET.SubElement(entry,ns+'loc').text = page_url
+    updated=set()
+    for item in root:
+        loc=item.findtext(ns+'loc')
+        if loc in changed:
+            last=item.find(ns+'lastmod')
+            if last is None:last=ET.SubElement(item,ns+'lastmod')
+            last.text=checked
+            updated.add(loc)
+    assert updated==changed
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    (destination/'sitemap.txt').write_text('\n'.join(x.findtext(ns+'loc') for x in root)+'\n',encoding='utf-8')
+    print(f'PASS CALM: {len(changed)} canonical pages updated, one new public recording; no release counts changed.')
+
+add_calm_discovery(DESTINATION)
+
 final_seo_gate(DESTINATION)
