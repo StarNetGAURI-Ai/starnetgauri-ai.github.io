@@ -2165,4 +2165,153 @@ def add_calm_discovery(destination):
 
 add_calm_discovery(DESTINATION)
 
+def strengthen_nonbrand_music_discovery(destination):
+    """Editorial listening resources for real, non-brand music search intent."""
+    checked = '2026-12-27'
+    route = '/en/listen/relaxing-music/'
+    page_url = ORIGIN + route
+    artist_id = json.loads((destination/'api/v1/recommendations.json').read_text())['artistId']
+    channel_url = 'https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA'
+    changed = set()
+    def file_for(r):
+        return destination/r.strip('/')/'index.html'
+    def anchor(r, label):
+        assert file_for(r).is_file(), r
+        return f'<a href="{escape(r, quote=True)}">{escape(label)}</a>'
+    def native_link(url, label):
+        return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(label)}</a>'
+    def video_for(r):
+        raw = file_for(r).read_text()
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',raw,re.S):
+            schema=json.loads(block)
+            for node in schema.get('@graph',[schema]):
+                if 'VideoObject' in schema_types(node):
+                    watch=node.get('url')
+                    if not watch or not watch.startswith(('https://www.youtube.com/watch?v=', 'https://youtu.be/')):
+                        embed=node['embedUrl']
+                        watch='https://www.youtube.com/watch?v='+urlsplit(embed).path.rsplit('/',1)[1]
+                    return watch
+        raise AssertionError(r)
+    # The four official full-video pages are already built and checked by the
+    # video sitemap gate; reuse them, not guessed release or platform URLs.
+    quiet_tracks=[
+      ('CALM','/en/songs/calm/','5:13','A quiet beginning','A five-minute original music visualizer for a pause between activities. Start here if you just want to slow down.'),
+      ('Through Today','/en/songs/through-today/','3:01','A soulful vocal moment','An original a cappella song for the end of a long day; choose this if you prefer a voice to carry the feeling.'),
+      ('I BOUGHT FLOWERS','/en/songs/i-bought-flowers/','4:22','A little time for yourself','An original song about making time for yourself, paired with a quiet daisy visualizer. A gentle point to end your evening selection.'),
+      ('Chanson de l’ancien palais','/en/songs/chanson-de-l-ancien-palais/','3:59','A French chanson detour','A nostalgic French-language song for a café-like atmosphere, a quiet afternoon or an unhurried evening.'),
+    ]
+    watches={name:video_for(r) for name,r,_,_,_ in quiet_tracks}
+    assert watches=={'CALM':'https://www.youtube.com/watch?v=vVoodlWjmeY',
+       'Through Today':'https://www.youtube.com/watch?v=-f671nLOqAo',
+       'I BOUGHT FLOWERS':'https://www.youtube.com/watch?v=BpIQXX-CGVo',
+       'Chanson de l’ancien palais':'https://www.youtube.com/watch?v=hyNI1BYcfac'}
+    assert not file_for(route).exists()
+    title='Relaxing Music for Quiet Evenings | StarNet Gauri'
+    desc='Four original songs for a quiet evening: CALM, soulful a cappella, reflective music and French chanson. Choose a moment and listen to the full videos.'
+    h1='Relaxing music for a quiet evening'
+    intro='Looking for music to wind down after a busy day? This listening guide brings together four original songs and full-length music videos from independent Korean music project StarNet Gauri. Start with a short, quiet pause, move into a vocal song, or choose a nostalgic French chanson. These are the artist’s listening suggestions, not a promise of sleep or stress relief.'
+    cards=[]
+    for name,r,length,mood,summary in quiet_tracks:
+        cards.append(f'<article><p class="feeling">{escape(mood)} · {length}</p><h3>{anchor(r,name)}</h3><p>{escape(summary)}</p><p>{native_link(watches[name],"Watch the full song on YouTube")} · {anchor(r,"Song and video details")}</p></article>')
+    schema={'@context':'https://schema.org','@graph':[
+      {'@type':'CollectionPage','@id':page_url+'#webpage','url':page_url,'name':title,'description':desc,'inLanguage':'en','dateModified':checked,'isPartOf':{'@id':ORIGIN+'/#website'},'publisher':{'@id':artist_id},'mainEntity':{'@id':page_url+'#selection'}},
+      {'@type':'ItemList','@id':page_url+'#selection','name':'Four original songs for a quiet evening','itemListElement':[{'@type':'ListItem','position':i,'name':name,'url':ORIGIN+r} for i,(name,r,*_) in enumerate(quiet_tracks,1)]}
+    ]}
+    # Reuse the site's established listening-guide style rather than launching
+    # a disconnected marketing template.
+    guide_source=file_for('/en/listen/hard-day/').read_text()
+    style=re.search(r'<style>.*?</style>',guide_source,re.S)[0]
+    p=file_for(route)
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{page_url}"><link rel="icon" href="/favicon.ico"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{page_url}"><meta name="twitter:card" content="summary"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{style}</head><body><header><a class="brand" href="/">StarNet Gauri</a><nav aria-label="Music navigation"><a href="/en/listen/">Music by mood</a><a href="/en/songs/">Original songs</a><a href="{channel_url}">Official YouTube channel</a></nav></header><main><section class="hero"><h1>{escape(h1)}</h1><p class="intro">{escape(intro)}</p><a class="button channel-cta" href="{watches['CALM']}" target="_blank" rel="noopener">Start with CALM on YouTube</a></section><section class="selection"><h2>Four songs to choose from</h2><p class="lead">The full videos run from three to just over five minutes, so each can be a standalone listening moment. The French track is a different mood, rather than another version of the same recording.</p><div class="songs">{''.join(cards)}</div></section><section class="about"><h2>Which song fits this moment?</h2><p>If you have only five minutes, try CALM. If you want a vocal performance after a difficult day, move to Through Today; for an introspective song about caring for yourself, choose I BOUGHT FLOWERS. If you prefer French chanson and a café mood, choose Chanson de l’ancien palais. For all four, choose the volume and pace that suit your setting. The videos open on the official YouTube channel; availability may vary by location. No digital-store release is implied.</p><h2>Keep listening by mood</h2><p>{anchor('/en/listen/hard-day/','Comforting songs for a hard day')} · {anchor('/en/drive/','Night drive music')} · {anchor('/en/listen/emotional-kpop/','Emotional Korean pop and hip-hop')}</p><p>{native_link(channel_url,'Explore more original music on the official StarNet Gauri YouTube channel')}</p></section></main><footer>StarNet가우리 (StarNet Gauri) · Designed by GAURI STUDIO · © 2026 StarNet가우리. All Rights Reserved. · <a href="/">Official website</a></footer></body></html>''',encoding='utf-8')
+    changed.add(page_url)
+
+    # Preserve the current two/three-song selections, and add meaningfully
+    # different choices for listeners with a narrower search intent.
+    updates={
+      '/en/drive/':(
+        'Night Drive Music | Pop, Soul & Korean Hip-Hop – StarNet Gauri',
+        'Choose a night-drive soundtrack: reflective pop and soul, Korean hip-hop, quiet music or bass-heavy rap. Hear the original songs on YouTube.',
+        'Choose your night-drive mood',
+        f'<p>The existing three-song selection moves from reflective pop and soul to Korean hip-hop. If you want a different pace, try a quiet evening selection beginning with {anchor("/en/songs/calm/","CALM")}, or hear {native_link("https://www.youtube.com/watch?v=tnAEAISwwcQ","NO RULES — Ultra Low Bass Rap")} for a bass-heavy rap alternative. These are optional directions, not additions to the three-song playlist.</p><p>{anchor(route,"Find relaxing music for quiet evenings")} · {anchor("/en/listen/emotional-kpop/","Explore emotional Korean pop and hip-hop")}</p>'),
+      '/en/listen/emotional-kpop/':(
+        'Emotional K-pop & Korean Hip-Hop Songs | StarNet Gauri',
+        'Find emotional K-pop and Korean hip-hop songs for different moods: reflective lyrics, energetic dance music and original songs about self-acceptance.',
+        'Choose a song by sound and theme',
+        f'<p>For Korean-language hip-hop with a message of self-acceptance, start with {native_link("https://www.youtube.com/watch?v=m8q9w9liMfg","No Need To Prove (증명은 끝났어)")}. For movement and confidence, choose {native_link("https://www.youtube.com/watch?v=7HHBTNx-eQA","JUST WATCH")}, an original K-pop dance track. If you are looking for an introspective song about emotional honesty rather than dance music, try {anchor("/songs/born-to-feel/","Born to Feel")}.</p><p>{anchor("/en/listen/feel-good/","Find more upbeat K-pop")} · {anchor(route,"Choose quieter original music")}</p>'),
+      '/en/listen/hard-day/':(
+        'Comforting Songs for a Hard Day | StarNet Gauri',
+        'Explore original comforting songs for the end of a hard day: Still Here, Born to Feel, soulful a cappella, and quiet evening music. Full listening links.',
+        'A quiet pause or a song with words?',
+        f'<p>Still Here and Born to Feel offer two different perspectives on a difficult day. For a soulful vocal performance, try {anchor("/en/songs/through-today/","Through Today")}. For an original song about making time for yourself, choose {anchor("/en/songs/i-bought-flowers/","I BOUGHT FLOWERS")}. If you prefer to take five quiet minutes, begin with {anchor("/en/songs/calm/","CALM")}.</p><p>{anchor(route,"Explore four songs for a quiet evening")}</p>'),
+      '/en/listen/feel-good/':(
+        'Feel-Good K-pop Dance Songs & Upbeat Music | StarNet Gauri',
+        'Discover upbeat K-pop dance music with JUST WATCH and an official playlist of original songs for movement, confidence and a change of mood.',
+        'Start with a dance track, then explore the playlist',
+        f'<p>Try {native_link("https://www.youtube.com/watch?v=7HHBTNx-eQA","JUST WATCH")} if you want one energetic track. The official {native_link("https://www.youtube.com/playlist?list=PLVlekQFNBwPRneBqZB-4comPwUFl4Lg21","feel-good K-pop dance playlist")} offers a longer listening session. For a different sound with a reflective theme, {anchor("/en/listen/emotional-kpop/","compare Korean hip-hop and K-pop dance picks")}.</p>'),
+    }
+    def revise_metadata(raw, new_title, new_desc):
+        raw,n=re.subn(r'<title>.*?</title>',lambda _:f'<title>{escape(new_title)}</title>',raw,count=1,flags=re.S)
+        assert n==1
+        for attr,value in [('name="description"',new_desc),('property="og:title"',new_title),('property="og:description"',new_desc),('name="twitter:title"',new_title),('name="twitter:description"',new_desc)]:
+            raw,n=re.subn(r'(<meta '+re.escape(attr)+r' content=")[^"]*(")',lambda m:m[1]+escape(value,quote=True)+m[2],raw)
+            assert n==1,attr
+        def schema_update(m):
+            value=json.loads(m[1])
+            for node in value.get('@graph',[value]):
+                if any(k in schema_types(node) for k in ('WebPage','CollectionPage')):
+                    node['name']=new_title
+                    node['description']=new_desc
+                    node['dateModified']=checked
+            return '<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False)+'</script>'
+        raw=re.sub(r'<script type="application/ld\+json">(.*?)</script>',schema_update,raw,flags=re.S)
+        return raw
+    def insert(r, section, after_hero=False):
+        p=file_for(r)
+        raw=p.read_text()
+        assert 'data-nonbrand-search' not in raw and raw.count('</main>')==1,r
+        if after_hero:
+            match=re.search(r'<section class="hero"[^>]*>.*?</section>',raw,re.S)
+            assert match,r
+            raw=raw[:match.end()]+section+raw[match.end():]
+        else:
+            raw=raw.replace('</main>',section+'</main>',1)
+        p.write_text(raw,encoding='utf-8')
+        changed.add(ORIGIN+r)
+    for r,(new_title,new_desc,heading,body) in updates.items():
+        p=file_for(r)
+        p.write_text(revise_metadata(p.read_text(),new_title,new_desc),encoding='utf-8')
+        insert(r,f'<section class="about" data-nonbrand-search><h2>{escape(heading)}</h2>{body}</section>',after_hero=True)
+    # Give the new guide a genuine, crawlable route from the established
+    # English navigation hubs and from each of the four official song pages.
+    hub_note=f'<section class="selection" data-nonbrand-search><h2>{anchor(route,"Relaxing music for quiet evenings")}</h2><p>Choose four original full-length music videos: CALM, Through Today, I BOUGHT FLOWERS and French chanson. Pick a song for a quiet evening or a short pause.</p><p>{anchor(route,"Open the listening guide")} · {native_link(watches["CALM"],"Start with CALM on YouTube")}</p></section>'
+    for r in ('/','/en/listen/','/en/songs/'):
+        insert(r,hub_note,after_hero=True)
+    for name,r,_,_,_ in quiet_tracks:
+        insert(r,f'<section class="about" data-nonbrand-search><h2>More music for quiet evenings</h2><p>{anchor(route,"Four relaxing songs for a quiet evening")} — continue with a different vocal, reflective or French chanson mood.</p></section>')
+    # Only changed pages acquire a new lastmod. Add a single unique guide URL,
+    # not country copies or duplicate keyword variants.
+    sm=ET.parse(destination/'sitemap.xml')
+    ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    root=sm.getroot()
+    assert page_url not in [x.findtext(ns+'loc') for x in root]
+    entry=ET.SubElement(root,ns+'url')
+    ET.SubElement(entry,ns+'loc').text=page_url
+    updated=set()
+    for item in root:
+        loc=item.findtext(ns+'loc')
+        if loc in changed:
+            last=item.find(ns+'lastmod')
+            if last is None: last=ET.SubElement(item,ns+'lastmod')
+            last.text=checked
+            updated.add(loc)
+    assert updated==changed
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    (destination/'sitemap.txt').write_text('\n'.join(x.findtext(ns+'loc') for x in root)+'\n',encoding='utf-8')
+    assert page_url in (destination/'sitemap.txt').read_text().splitlines()
+    print(f'PASS NONBRAND DISCOVERY: {len(changed)-1} existing canonical pages strengthened, one original English guide, four verified full-video paths, all existing titles and release identities preserved outside the targeted guide pages.')
+
+strengthen_nonbrand_music_discovery(DESTINATION)
+
+
 final_seo_gate(DESTINATION)
