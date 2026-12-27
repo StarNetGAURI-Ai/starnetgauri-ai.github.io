@@ -12,6 +12,9 @@ KO = "/songs/beyond-goodbye/"
 EN = "/en/songs/beyond-goodbye/"
 COVER = "/assets/identity/beyond-goodbye-cover.jpg"
 DATE = "2026-12-27"
+PRESS_DATE = "2026-12-28"
+PRESS_URL = "https://doctortroller.com/featured-artists/starnet-gauri-beyond-goodbye"
+PRESS_TITLE = "What moves when the portrait stays still?"
 STYLE = """
 :root{color-scheme:dark;--bg:#09171b;--ink:#f4f0e8;--sub:#a5c3c2;--line:#2c464c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,sans-serif}
@@ -41,9 +44,11 @@ def add_beyond_goodbye(destination):
     cover_file.parent.mkdir(parents=True,exist_ok=True)
     cover_file.write_bytes(base64.b64decode(Path('release_assets/beyond-goodbye-cover.b64').read_text(),validate=True))
     assert cover_file.read_bytes().startswith(b'\xff\xd8')
-    recording={'@type':'MusicRecording','@id':ORIGIN+KO+'#recording','name':'BEYOND GOODBYE','url':ORIGIN+KO,'byArtist':{'@id':ARTIST_ID},'duration':'PT3M51S','description':DATA['en']['desc'],'image':ORIGIN+COVER,'subjectOf':{'@type':'CreativeWork','name':'BEYOND GOODBYE — official YouTube video','url':WATCH}}
+    recording={'@type':'MusicRecording','@id':ORIGIN+KO+'#recording','name':'BEYOND GOODBYE','url':ORIGIN+KO,'byArtist':{'@id':ARTIST_ID},'duration':'PT3M51S','description':DATA['en']['desc'],'image':ORIGIN+COVER,'subjectOf':[{'@type':'CreativeWork','name':'BEYOND GOODBYE — official YouTube video','url':WATCH}, {'@type':'Article','headline':PRESS_TITLE,'url':PRESS_URL,'inLanguage':'en','publisher':{'@type':'Organization','name':'Doctor Troller'}}]}
     for lang,route,other in [('ko',KO,EN),('en',EN,KO)]:
         d=DATA[lang]; t=escape(d['title'],quote=True); desc=escape(d['desc'],quote=True)
+        press_heading = '해외 매체 소개' if lang=='ko' else 'Press coverage'
+        press_description = '영국 Doctor Troller의 The Troller Edit / Soundcheck가 이 곡의 비주얼라이저와 제작 과정을 소개했습니다.' if lang=='ko' else 'Doctor Troller’s The Troller Edit / Soundcheck in the UK featured the visualizer and its creative process.'
         home='/'
         song_home='/en/songs/' if lang=='en' else '/songs/'
         artist={'@type':'MusicGroup','@id':ARTIST_ID,'name':'StarNet가우리','alternateName':'StarNet Gauri','url':ORIGIN+'/', 'sameAs':[CHANNEL]}
@@ -61,7 +66,7 @@ def add_beyond_goodbye(destination):
 <main><img class="hero" src="{COVER}" alt="BEYOND GOODBYE cinematic teal portrait artwork" width="1280" height="720">
 <section class="intro"><div><p class="overline">STARNET GAURI · ORIGINAL SOUNDTRACK</p><h1>BEYOND GOODBYE</h1><p>{d['subtitle']}</p><p>{d['body']}</p><a class="cta" href="{WATCH}" target="_blank" rel="noopener">{d['cta']} ▶</a></div>
 <dl class="facts"><dt>{d['artist']}</dt><dd>StarNet가우리 (StarNet Gauri)</dd><dt>{d['length']}</dt><dd>3:51</dd><dt>{d['format']}</dt><dd>{d['track']}</dd></dl></section>
-<section class="story"><h2>{d['heading']}</h2><blockquote class="quote">Some things don’t fade.<br>It’s still with me.</blockquote><p>{d['story']}</p><p>{d['credits']}<br>Designed by GAURI STUDIO</p><h2>{d['related']}</h2><p><a href="{d['relatedlink']}">{d['related']}</a> · <a href="{CHANNEL}" target="_blank" rel="noopener">StarNet Gauri YouTube</a></p></section></main>
+<section class="story"><h2>{d['heading']}</h2><blockquote class="quote">Some things don’t fade.<br>It’s still with me.</blockquote><p>{d['story']}</p><p>{d['credits']}<br>Designed by GAURI STUDIO</p><h2>{press_heading}</h2><p>{press_description} <a href="{PRESS_URL}" lang="en" target="_blank" rel="noopener">{PRESS_TITLE}</a></p><h2>{d['related']}</h2><p><a href="{d['relatedlink']}">{d['related']}</a> · <a href="{CHANNEL}" target="_blank" rel="noopener">StarNet Gauri YouTube</a></p></section></main>
 <footer>© 2026 StarNet가우리™. All Rights Reserved. <a href="{home}">{d['home']}</a></footer></body></html>'''
         dest=destination/route.strip('/')/'index.html'
         assert not dest.exists()
@@ -81,7 +86,7 @@ def add_beyond_goodbye(destination):
         path.write_text(html.replace('</main>',section+'</main>',1),encoding='utf-8')
         changed.add(ORIGIN+route)
     llms=destination/'llms.txt'
-    llms.write_text(llms.read_text(encoding='utf-8')+f'\n## BEYOND GOODBYE · StarNet Gauri\n- [Korean song story]({ORIGIN+KO}) | [English song story]({ORIGIN+EN}) | [Official public YouTube video]({WATCH}). Original soundtrack; 3:51. Editorial themes: memories that stay after goodbye, emotional reflection, quiet nights. No commercial release date or ISRC is asserted.\n',encoding='utf-8')
+    llms.write_text(llms.read_text(encoding='utf-8')+f'\n## BEYOND GOODBYE · StarNet Gauri\n- [Korean song story]({ORIGIN+KO}) | [English song story]({ORIGIN+EN}) | [Official public YouTube video]({WATCH}). Original soundtrack; 3:51. Editorial themes: memories that stay after goodbye, emotional reflection, quiet nights. No commercial release date or ISRC is asserted.\n- [Doctor Troller / Soundcheck editorial feature: {PRESS_TITLE}]({PRESS_URL}) (music and visual design).\n',encoding='utf-8')
     graph_path=destination/'api/v1/graph.json'
     graph=json.loads(graph_path.read_text(encoding='utf-8'))
     assert recording['@id'] not in {n['@id'] for n in graph['@graph']}
@@ -95,7 +100,7 @@ def add_beyond_goodbye(destination):
             entry=ET.SubElement(sm.getroot(),ns+'url'); ET.SubElement(entry,ns+'loc').text=url
         lm=entry.find(ns+'lastmod')
         if lm is None: lm=ET.SubElement(entry,ns+'lastmod')
-        lm.text=DATE
+        lm.text=PRESS_DATE if url in (ORIGIN+KO, ORIGIN+EN) else DATE
     sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     txt=destination/'sitemap.txt'; txt.write_text('\n'.join(n.findtext(ns+'loc') for n in sm.getroot())+'\n',encoding='utf-8')
     print('PASS BEYOND GOODBYE: two bilingual pages; official public YouTube link; cover, JSON-LD, graph and two sitemap formats; three editorial cross-links.')
