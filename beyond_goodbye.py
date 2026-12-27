@@ -19,7 +19,7 @@ a{color:inherit;text-underline-offset:5px}a:focus-visible{outline:2px solid #a5d
 header,main,footer{width:min(1100px,100% - 44px);margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);font-size:14px}
 .brand{text-decoration:none;letter-spacing:.08em;font-weight:700}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{color:var(--sub)}
-main{padding:32px 0 52px}.hero{border:1px solid var(--line);width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+main{padding:32px 0 52px}.hero{border:1px solid var(--line);width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:contain}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:60px;padding:35px 0 42px;border-bottom:1px solid var(--line)}
 .overline{font-size:12px;color:var(--sub);letter-spacing:.18em;margin:0}
 h1{font-family:Georgia,serif;letter-spacing:-.045em;font-size:clamp(36px,6vw,66px);font-weight:400;line-height:1.03;margin:13px 0 19px}
