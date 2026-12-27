@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 
 ORIGIN = "https://starnetgauri-ai.github.io"
 ARTIST_ID = "https://starnet-gauri-music.workspace-676069.chatgpt.site/#artist"
-WATCH = "https://www.youtube.com/watch?v=2kLbkweZS84"
+WATCH = "https://www.youtube.com/watch?v=TBvnk7W8Rf4"
 CHANNEL = "https://www.youtube.com/channel/UCDhAVti_Z11BN7d4jR64iUA"
 KO = "/songs/beyond-goodbye/"
 EN = "/en/songs/beyond-goodbye/"
