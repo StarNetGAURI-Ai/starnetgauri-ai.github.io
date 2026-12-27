@@ -2497,4 +2497,122 @@ extend_sound_reference(DESTINATION)
 from beyond_goodbye import add_beyond_goodbye
 add_beyond_goodbye(DESTINATION)
 
+
+def add_last_breath_standing(destination):
+    """Bilingual editorial watch pages for the verified public jazz visualizer."""
+    artist_id = 'https://starnet-gauri-music.workspace-676069.chatgpt.site/#artist'
+    title = 'LAST BREATH STANDING'
+    date = '2026-12-27'
+    watch = 'https://www.youtube.com/watch?v=sKipeX5w3m0'
+    embed = 'https://www.youtube.com/embed/sKipeX5w3m0'
+    blog = 'https://blog.naver.com/starnetgauri/224533053187'
+    ko, en = '/songs/last-breath-standing/', '/en/songs/last-breath-standing/'
+    recording = {'@type':'MusicRecording','@id':ORIGIN+ko+'#recording','name':title,
+                 'url':ORIGIN+ko,'byArtist':{'@id':artist_id},'genre':['Jazz','Soul'],
+                 'description':'Midnight jazz and deep soul with a black-and-white jazz-club visualizer.',
+                 'subjectOf':{'@type':'CreativeWork','name':title+' — official visualizer',
+                              'url':watch,'datePublished':date}}
+    copy = {
+        'ko': {
+            'title': title+' | 깊은 밤에 듣는 재즈·소울 — StarNet가우리',
+            'desc': 'StarNet가우리의 LAST BREATH STANDING. 흑백 재즈 클럽과 깊은 소울, 음악에 반응하는 84밴드 이퀄라이저를 만나는 심야 재즈 공식 영상.',
+            'subtitle':'하루가 끝나는 시간, 재즈와 소울의 여운',
+            'intro':'흑백 재즈 클럽의 분위기와 짙은 소울을 담은 StarNet가우리의 음악입니다. 음악에 반응하는 84밴드 이퀄라이저가 소리의 흐름을 빛의 리듬으로 보여줍니다.',
+            'story':'늦은 밤, 하루를 정리하거나 혼자만의 시간을 보내고 싶을 때 어울리는 음악입니다. 화면의 흑백 명암과 섬세하게 움직이는 이퀄라이저에 시선을 잠시 맡기고, 음악 자체의 깊이와 여백을 느껴보세요.',
+            'heading':'깊은 밤에 듣기 좋은 재즈·소울',
+            'home':'공식 홈페이지','songs':'곡 목록','other':'English','cta':'YouTube에서 전체 영상 감상',
+            'date':'공식 영상 공개: 2026년 12월 27일 (한국시간)','blog':'네이버 공식 음악노트',
+            'discovery':'곡 소개와 공식 영상','artist':'아티스트','genre':'장르'
+        },
+        'en': {
+            'title': title+' | Midnight Jazz & Soul — StarNet Gauri',
+            'desc':'LAST BREATH STANDING by StarNet Gauri: deep soul and midnight jazz in a black-and-white jazz-club visualizer with an audio-reactive 84-band equalizer.',
+            'subtitle':'A late-night moment with jazz and soul.',
+            'intro':'StarNet Gauri brings a black-and-white jazz-club atmosphere together with deep soul. An 84-band audio-reactive equalizer gives the sound a visible pulse.',
+            'story':'Made for the quiet part of the evening, when you want to unwind or spend time with your thoughts. Let the monochrome atmosphere and moving equalizer accompany the music, and take a moment to listen.',
+            'heading':'Midnight jazz for a quiet evening',
+            'home':'Official home','songs':'Song stories','other':'한국어','cta':'Watch the full visualizer on YouTube',
+            'date':'Official video published December 27, 2026 (KST)','blog':'Official Naver music note (Korean)',
+            'discovery':'Song story and official video','artist':'Artist','genre':'Genre'
+        }
+    }
+    style = '''
+    :root{color-scheme:dark;--bg:#111114;--paper:#efede7;--muted:#bcb8b0;--line:#3a393e}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.75 system-ui,-apple-system,sans-serif}
+    a{color:inherit;text-underline-offset:5px}a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    header,main,footer{max-width:1040px;width:calc(100% - 44px);margin:auto}
+    header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--line);padding:24px 0}
+    nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--muted)}.brand{font-weight:750;letter-spacing:.08em;text-decoration:none}
+    main{padding:42px 0 54px}.kicker{color:var(--muted);font-size:13px;letter-spacing:.13em}
+    h1{font:400 clamp(40px,7vw,78px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:10px 0 18px}
+    h2{font:400 clamp(23px,4vw,35px)/1.3 Georgia,serif}p{max-width:72ch}.player{width:100%;aspect-ratio:16/9;border:1px solid var(--line);display:block;background:#080808}
+    .cta{display:inline-block;padding:12px 20px;border-radius:4px;background:#e8e3d9;color:#141414;font-weight:700;text-decoration:none;margin:12px 0}
+    .facts{color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:24px}
+    .story{padding:10px 0 26px}footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+    '''
+    for lang, route, other in [('ko',ko,en),('en',en,ko)]:
+        d=copy[lang]
+        home='/ko/' if lang=='ko' else '/'
+        catalog='/songs/' if lang=='ko' else '/en/songs/'
+        artist={'@type':'MusicGroup','@id':artist_id,'name':'StarNet가우리','alternateName':'StarNet Gauri','url':ORIGIN+'/'}
+        page={'@type':'WebPage','@id':ORIGIN+route+'#webpage','url':ORIGIN+route,'name':d['title'],
+              'description':d['desc'],'inLanguage':lang,'mainEntity':{'@id':recording['@id']},
+              'isPartOf':{'@id':ORIGIN+'/#website'},'publisher':{'@id':artist_id}}
+        crumb={'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':d['home'],'item':ORIGIN+home},
+            {'@type':'ListItem','position':2,'name':d['songs'],'item':ORIGIN+catalog},
+            {'@type':'ListItem','position':3,'name':title,'item':ORIGIN+route}]}
+        schema=json.dumps({'@context':'https://schema.org','@graph':[artist,page,recording,crumb]},ensure_ascii=False)
+        t=escape(d['title'],quote=True); desc=escape(d['desc'],quote=True)
+        markup=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t}</title><meta name="description" content="{desc}"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{ORIGIN+route}"><link rel="alternate" hreflang="ko" href="{ORIGIN+ko}"><link rel="alternate" hreflang="en" href="{ORIGIN+en}"><link rel="alternate" hreflang="x-default" href="{ORIGIN+en}">
+<link rel="icon" type="image/jpeg" href="/assets/identity/artist-avatar.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="{t}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN+route}"><meta property="og:site_name" content="StarNet가우리">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{desc}">
+<script type="application/ld+json">{schema}</script><style>{style}</style></head>
+<body><header><a class="brand" href="{home}">STARNET GAURI</a><nav><a href="{catalog}">{d['songs']}</a><a href="{other}" lang="{'en' if lang=='ko' else 'ko'}">{d['other']}</a></nav></header>
+<main><p class="kicker">STARNET GAURI · MIDNIGHT JAZZ &amp; SOUL</p><h1>{title}</h1><p>{d['subtitle']}</p>
+<iframe class="player" src="{embed}" title="{title} — official YouTube visualizer" width="960" height="540" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p><a class="cta" href="{watch}" target="_blank" rel="noopener">{d['cta']} ▶</a></p><p class="facts">{d['artist']}: StarNet가우리™ (StarNet Gauri) · {d['genre']}: Midnight Jazz · Deep Jazz · Soul<br>{d['date']}</p>
+<section class="story"><h2>{d['heading']}</h2><p>{d['intro']}</p><p>{d['story']}</p><p><a href="{blog}" target="_blank" rel="noopener">{d['blog']}</a> · <a href="{catalog}">{d['songs']}</a></p>
+<p>🎧 Original Soundtrack by StarNet가우리™ (StarNet Gauri)<br>Designed by GAURI STUDIO</p></section></main><footer>© 2026 StarNet가우리. All Rights Reserved. · <a href="{home}">{d['home']}</a></footer></body></html>'''
+        target=destination/route.strip('/')/'index.html'
+        assert not target.exists(),route
+        target.parent.mkdir(parents=True)
+        target.write_text(markup,encoding='utf-8')
+    changed={ORIGIN+ko,ORIGIN+en}
+    for lang, route in [('en','/'),('ko','/ko/'),('ko','/songs/'),('en','/en/songs/')]:
+        target=destination/route.strip('/')/'index.html'
+        markup=target.read_text(encoding='utf-8')
+        d=copy[lang]; story=ko if lang=='ko' else en
+        section=f'<section class="about" id="last-breath-standing-discovery"><h2><a href="{story}">{title} — {escape(d["subtitle"])}</a></h2><p>{escape(d["intro"])}</p><p><a href="{story}">{d["discovery"]}</a> · <a href="{watch}" target="_blank" rel="noopener">YouTube</a></p></section>'
+        assert markup.count('</main>')==1 and 'id="last-breath-standing-discovery"' not in markup,route
+        target.write_text(markup.replace('</main>',section+'</main>',1),encoding='utf-8')
+        changed.add(ORIGIN+route)
+    graph_path=destination/'api/v1/graph.json'
+    graph=json.loads(graph_path.read_text(encoding='utf-8'))
+    assert recording['@id'] not in {node['@id'] for node in graph['@graph']}
+    graph['@graph'].append(recording)
+    graph_path.write_text(json.dumps(graph,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    llms=destination/'llms.txt'
+    llms.write_text(llms.read_text(encoding='utf-8')+f'\n## {title} · Midnight Jazz & Soul\n- [English song page]({ORIGIN+en}) | [Korean song page]({ORIGIN+ko}) | [Official YouTube visualizer]({watch}) | [Official Korean music note]({blog}). Published as a music visualizer on December 27, 2026 KST. Deep jazz, soul, late-night listening, black-and-white jazz-club atmosphere and audio-reactive equalizer. No unverified streaming release or licensing claim.\n',encoding='utf-8')
+    ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    sm=ET.parse(destination/'sitemap.xml')
+    existing={item.findtext(ns+'loc'):item for item in sm.getroot()}
+    for url in sorted(changed):
+        item=existing.get(url)
+        if item is None:
+            item=ET.SubElement(sm.getroot(),ns+'url')
+            ET.SubElement(item,ns+'loc').text=url
+        last=item.find(ns+'lastmod')
+        if last is None: last=ET.SubElement(item,ns+'lastmod')
+        last.text=date
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    (destination/'sitemap.txt').write_text('\n'.join(item.findtext(ns+'loc') for item in sm.getroot())+'\n',encoding='utf-8')
+    print('PASS LAST BREATH STANDING: bilingual song pages, official YouTube player, Korean blog, genre-specific editorial discovery, graph and sitemap; verified release claims only.')
+
+add_last_breath_standing(DESTINATION)
+
+
 final_seo_gate(DESTINATION)
