@@ -6,6 +6,8 @@ on:
     paths:
       - music-site.zip
       - build_hub.py
+      - beyond_goodbye.py
+      - release_assets/beyond-goodbye-cover.b64
       - localize_listening.py
       - listening-translations.json
       - home_localization.py
