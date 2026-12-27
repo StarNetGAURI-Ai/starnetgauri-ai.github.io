@@ -2435,4 +2435,63 @@ def expand_creator_discovery(destination):
 expand_creator_discovery(DESTINATION)
 
 
+# Verified against the artist's distribution dashboard, 2026-12-27.
+# These are recording identifiers, not a claim of unique compositions or current
+# availability in every social music picker. Preserve the curated catalogue.
+def extend_sound_reference(destination):
+    releases = [
+        ("Pulse", "0ba9vTBpQLLm5379ltbBvt", [("Take It Slow","QT6EC2546024"),("Recovery Generation","QT6EC2546025"),("STILL HERE","QT6EC2546026"),("Velvet Echoes","QT6EC2546027")]),
+        ("가을편지", "72RoL62J4aDwdkifJRu2b0", [("가을의 문턱","QT6EC2542726"),("가을밤","QT6EC2542727"),("가을의향기","QT6EC2542728"),("첫사랑","QT6EC2542729"),("가을이 오고 있어","QT6EC2542730")]),
+        ("Chanson de l’étoile","6WNCJfO6DZm4IKf7LFbMto",[("Sous la même étoile","QT6EB2557360"),("노래는바람을타고","QT6EB2557361")]),
+        ("Disconnection","2gN65bj5nbMMVRb0yPnogA",[("무나진 세대-단절","QT6EB2553664"),("다시피어난 꽃-단절(1st Movement)","QT6EB2553665"),("Silent Wound-단절(2st Movement)","QT6EB2553666"),("Become the Light-단절(3st Movement)","QT6EB2553667"),("At the End of Time-단절(4st Movement)","QT6EB2553668"),("빛의 숨결-단절(5st Movement)","QT6EB2553669")]),
+        ("風に乗る歌","58kujw9PZyoxX5hiOWEcCa",[("風に乗る歌","QT6EB2550706")]),
+        ("캣아이","1s1WQqQyIimlkwnkq9p5jl",[("캣아이","QT6EA2526749")]),
+        ("아름다운별","52eUsAqZE97jjjV0Sl8xNC",[("아름다운별","QT6EA2526737")]),
+        ("세러데이비너스","0I0hoiYHJdSZMEj037sCWE",[("세러데이비너스","QT6EA2526729")]),
+        ("비가내리면","5XbOqS4QHy9d4Pr3BfXnth",[("비가내리면","QT6EA2526724")]),
+        ("아담의노래","1LwBII5ziHHNI1MVat7gnM",[("아담의노래","QT6EA2526710")]),
+        ("Born to Feel","7GsLvMB5kkhTdD2MxYwuHl",[("Born to Feel","QT6E92541950")])
+    ]
+    ids=[code for _,_,tracks in releases for _,code in tracks]
+    assert len(ids)==len(set(ids))==24 and len(releases)==11
+    from html import escape as esc
+    changed=set()
+    for route,ko in [('/create/',True),('/en/create/',False)]:
+        path=destination/route.strip('/')/'index.html'
+        html=path.read_text(encoding='utf-8')
+        title='공식 발매 음원 찾기 — ISRC' if ko else 'Find released recordings by ISRC'
+        intro=('StarNet가우리의 발매작 11개에 포함된 녹음물 식별 코드 24개를 확인했습니다. 아래 Spotify 발매 페이지에서 음원을 확인하세요. Instagram 스토리의 음악 검색에는 ISRC: 뒤에 코드를 입력하고, TikTok에서는 공식 곡명과 아티스트명 StarNet Gauri 또는 StarNet가우리로 검색하세요. 배포 제출은 확인했지만 실제 앱의 국가별 음원 노출 및 사용 가능 여부는 별도로 확인해야 합니다. 아래 목록은 이용 허락을 부여하지 않습니다.' if ko else 'Explore 24 recording identifiers from 11 StarNet Gauri releases. Check the linked Spotify release for the matching recording. In the Instagram Stories music picker, search ISRC: followed by the code; on TikTok, search the exact title and StarNet Gauri or StarNet가우리. Delivery to social music services was confirmed in the distributor dashboard, but availability by app, region and use type must be checked separately. This reference grants no separate licence.')
+        panel='<section id="official-sounds" data-network><h2>'+title+'</h2><p>'+intro+'</p>'
+        for release,spotify,tracks in releases:
+            panel+='<details><summary>'+esc(release)+'</summary><p><a href="https://open.spotify.com/album/'+spotify+'">'+('Spotify 발매작 듣기' if ko else 'Listen to this release on Spotify')+'</a></p><ul>'
+            for track,code in tracks:
+                panel+='<li>'+esc(track)+' · <code>ISRC:'+code+'</code></li>'
+            panel+='</ul></details>'
+        panel+='</section>'
+        marker='<section id="templates">'
+        assert html.count(marker)==1 and 'id="official-sounds"' not in html
+        html=html.replace(marker,panel+marker,1)
+        path.write_text(html,encoding='utf-8')
+        changed.add(ORIGIN+route)
+    llms=destination/'llms.txt'
+    original=llms.read_text(encoding='utf-8')
+    assert '#official-sounds' not in original
+    llms.write_text(original+'\n## Released recording reference\n'
+        '- [English ISRC reference]('+ORIGIN+'/en/create/#official-sounds) and [Korean ISRC reference]('+ORIGIN+'/create/#official-sounds): 24 distinct recording codes across 11 releases with matched Spotify release links. These are identifiers, not a count of unique compositions or a guarantee of in-app sound availability.\n',encoding='utf-8')
+    sm=ET.parse(destination/'sitemap.xml')
+    ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    updated=set()
+    for item in sm.getroot():
+        if item.findtext(ns+'loc') in changed:
+            last=item.find(ns+'lastmod')
+            if last is None:last=ET.SubElement(item,ns+'lastmod')
+            last.text='2026-12-27'
+            updated.add(item.findtext(ns+'loc'))
+    assert updated==changed
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    print('PASS SOUND REFERENCE: 24 distinct ISRCs, 11 release-level links, two languages; no new canonicals or licence grant.')
+
+extend_sound_reference(DESTINATION)
+
+
 final_seo_gate(DESTINATION)
