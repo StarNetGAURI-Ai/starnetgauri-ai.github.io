@@ -2494,4 +2494,7 @@ def extend_sound_reference(destination):
 extend_sound_reference(DESTINATION)
 
 
+from beyond_goodbye import add_beyond_goodbye
+add_beyond_goodbye(DESTINATION)
+
 final_seo_gate(DESTINATION)
