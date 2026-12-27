@@ -50,6 +50,7 @@ def add_beyond_goodbye(destination):
         page={'@type':'WebPage','@id':ORIGIN+route+'#webpage','url':ORIGIN+route,'name':d['title'],'description':d['desc'],'inLanguage':lang,'mainEntity':{'@id':recording['@id']},'isPartOf':{'@id':ORIGIN+'/#website'},'publisher':{'@id':ARTIST_ID},'primaryImageOfPage':{'@type':'ImageObject','url':ORIGIN+COVER}}
         breadcrumb={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':d['home'],'item':ORIGIN+home},{'@type':'ListItem','position':2,'name':d['songs'],'item':ORIGIN+song_home},{'@type':'ListItem','position':3,'name':'BEYOND GOODBYE','item':ORIGIN+route}]}
         schema=json.dumps({'@context':'https://schema.org','@graph':[artist,page,recording,breadcrumb]},ensure_ascii=False).replace('</','<\\/')
+        verification = '<p id="soundcheck-verification" data-nosnippet>Gauri authorises the BEYOND GOODBYE submission and its representative for Soundcheck · Teal 27</p>' if lang == 'en' else ''
         html=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title>
 <meta name="description" content="{desc}"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{ORIGIN+route}"><link rel="alternate" hreflang="ko" href="{ORIGIN+KO}"><link rel="alternate" hreflang="en" href="{ORIGIN+EN}"><link rel="alternate" hreflang="x-default" href="{ORIGIN+KO}">
@@ -62,7 +63,7 @@ def add_beyond_goodbye(destination):
 <section class="intro"><div><p class="overline">STARNET GAURI · ORIGINAL SOUNDTRACK</p><h1>BEYOND GOODBYE</h1><p>{d['subtitle']}</p><p>{d['body']}</p><a class="cta" href="{WATCH}" target="_blank" rel="noopener">{d['cta']} ▶</a></div>
 <dl class="facts"><dt>{d['artist']}</dt><dd>StarNet가우리 (StarNet Gauri)</dd><dt>{d['length']}</dt><dd>3:51</dd><dt>{d['format']}</dt><dd>{d['track']}</dd></dl></section>
 <section class="story"><h2>{d['heading']}</h2><blockquote class="quote">Some things don’t fade.<br>It’s still with me.</blockquote><p>{d['story']}</p><p>{d['credits']}<br>Designed by GAURI STUDIO</p><h2>{d['related']}</h2><p><a href="{d['relatedlink']}">{d['related']}</a> · <a href="{CHANNEL}" target="_blank" rel="noopener">StarNet Gauri YouTube</a></p></section></main>
-<footer>© 2026 StarNet가우리™. All Rights Reserved. <a href="{home}">{d['home']}</a></footer></body></html>'''
+<footer>© 2026 StarNet가우리™. All Rights Reserved. <a href="{home}">{d['home']}</a>{verification}</footer></body></html>'''
         dest=destination/route.strip('/')/'index.html'
         assert not dest.exists()
         dest.parent.mkdir(parents=True)
