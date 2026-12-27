@@ -2314,4 +2314,125 @@ def strengthen_nonbrand_music_discovery(destination):
 strengthen_nonbrand_music_discovery(DESTINATION)
 
 
+def expand_creator_discovery(destination):
+    """Connect verified public videos to creator ideas and existing credit controls."""
+    checked = '2026-12-27'
+    # These are editorial suggestions, not licenses or newly claimed release data.
+    choices = [
+        ('CALM', '/en/songs/calm/', 'vVoodlWjmeY',
+         'Quiet morning · slow living · travel diary',
+         'Start with a wide, peaceful scene; move to small everyday details, then let the last shot breathe.',
+         '고요한 아침 · 슬로 라이프 · 여행 기록',
+         '평온한 풍경으로 시작해 일상의 디테일을 담고, 마지막 장면은 여유 있게 남겨 보세요.'),
+        ('Through Today', '/en/songs/through-today/', '-f671nLOqAo',
+         'A day in your life · personal story',
+         'Pair intimate vocal music with the small moments of an ordinary day, from the journey home to a quiet evening.',
+         '하루 기록 · 일상 감성 브이로그',
+         '집으로 돌아가는 길부터 고요한 저녁까지, 소소한 하루의 장면과 보컬을 연결해 보세요.'),
+        ('Chanson de l’ancien palais', '/en/songs/chanson-de-l-ancien-palais/', 'hyNI1BYcfac',
+         'French café · vintage travel · fashion',
+         'Try a restrained edit with warm afternoon light, architecture, and close-up café details.',
+         '프렌치 카페 · 빈티지 여행 · 패션',
+         '따뜻한 오후의 빛, 건축물과 카페의 작은 디테일을 차분하게 연결해 보세요.'),
+        ('JUST WATCH', '/songs/just-watch/', '7HHBTNx-eQA',
+         'Dance · street style · confident edits',
+         'Use a clear opening pose and cut on the beat for a compact, energetic dance or fashion edit.',
+         '댄스 · 스트리트 스타일 · 자신감 있는 편집',
+         '첫 장면의 포즈를 강렬하게 잡고 박자에 맞춰 전환하는 짧고 역동적인 영상을 제안해요.'),
+    ]
+    changed = set()
+    for title, story, video_id, *_ in choices:
+        html = (destination/story.strip('/')/'index.html').read_text(encoding='utf-8')
+        assert 'https://www.youtube.com/watch?v='+video_id in html, (story, video_id)
+    for lang, route in [('en','/en/create/'),('ko','/create/')]:
+        ko = lang == 'ko'
+        path = destination/route.strip('/')/'index.html'
+        html = path.read_text(encoding='utf-8')
+        assert html.count('<section id="creator-credit"') == 1 and 'id="creator-picks"' not in html
+        heading = '영상 분위기에 맞는 오리지널 음악' if ko else 'Original music ideas for your next video'
+        intro = ('공식 공개 영상으로 음악을 먼저 감상하고, 영상 소재에 어울리는 곡을 고르세요. '
+                 '다음 제안은 감상과 창작 아이디어이며 음원 이용허락이나 음원 다운로드를 제공하지 않습니다.'
+                 if ko else 'Preview official full-length music videos and find inspiration for your next edit. '
+                 'These are creative suggestions, not audio downloads or a grant of music rights.')
+        panel = '<section id="creator-picks" data-network><h2>'+heading+'</h2><p>'+intro+'</p><div data-network-grid>'
+        for title,story,video_id,theme_en,idea_en,theme_ko,idea_ko in choices:
+            watch = 'https://www.youtube.com/watch?v='+video_id
+            theme,idea = (theme_ko,idea_ko) if ko else (theme_en,idea_en)
+            panel += ('<article><h3>'+escape(title)+'</h3><p><strong>'+escape(theme)+'</strong></p><p>'
+                      +escape(idea)+'</p><p>'+network_link(watch,'공식 원곡 감상' if ko else 'Preview the full song')
+                      +' · '+network_link(story,'곡 소개' if ko else 'Song story')
+                      +( (' · '+network_link('https://www.youtube.com/shorts/hFiwv_A0Tno','공식 쇼츠' if ko else 'Official Short')) if title=='CALM' else '')
+                      +' · '+network_link('#creator-credit','출처 문구' if ko else 'Credit tool')+'</p></article>')
+            # Preserve pre-existing choices; add only missing verified public videos.
+            if 'data-listen="'+watch+'"' not in html:
+                credit = '🎧 Original Soundtrack: '+title+' — StarNet가우리™ (StarNet Gauri)\n'+watch+'\n'+ORIGIN+'/'
+                option = '<option value="'+escape(credit,quote=True)+'" data-listen="'+watch+'">'+escape(title)+'</option>'
+                assert html.count('</select>') == 1
+                html = html.replace('</select>',option+'</select>',1)
+            assert html.count('data-listen="'+watch+'"') == 1
+        panel += '</div>'
+        if ko:
+            panel += ('<h3>플랫폼에서 음원을 찾고 사용하는 방법</h3><ol>'
+                      '<li>유튜브 Shorts: 원곡 또는 공식 쇼츠에서 리믹스·사운드 사용 메뉴가 제공되는지 확인하고, 가능한 경우 앱의 공식 도구를 사용하세요. '
+                      '<a href="https://support.google.com/youtube/answer/10623810?hl=ko">YouTube 이용 안내</a>.</li>'
+                      '<li>틱톡·인스타그램: 앱의 음악 선택 화면에서 곡명과 StarNet Gauri 또는 StarNet가우리로 검색하세요. 정확한 음원과 이용 가능 조건이 확인된 경우에만 선택하세요. '
+                      '곡별 공식 사운드 등록, 국가별 제공 및 상업적 이용 가능 여부는 이 페이지에서 확인된 것이 아닙니다.</li>'
+                      '<li>광고·협찬·외부 편집·재배포에는 이용에 적합한 별도 권리가 필요할 수 있습니다. '
+                      '출처 문구만으로 권리가 생기지 않으며 Content ID 청구가 없음을 보장하지 않습니다.</li></ol>')
+        else:
+            panel += ('<h3>Find and use sounds through the platform</h3><ol>'
+                      '<li>YouTube Shorts: check whether Remix or Use sound is available on the original video or official Short. '
+                      'Use the in-app tools when offered. <a href="https://support.google.com/youtube/answer/10623810?hl=en">YouTube remix help</a>.</li>'
+                      '<li>TikTok and Instagram: search the in-app music picker using the exact song title and StarNet Gauri or StarNet가우리. '
+                      'Select only the matching sound if it is available for your intended use. Platform sound listings, territories and commercial eligibility have not been verified for every track here.</li>'
+                      '<li>Advertising, sponsored content, external edits and redistribution may require separate rights. '
+                      'Attribution does not grant a licence or guarantee freedom from copyright or Content ID claims.</li></ol>')
+        panel += '</section>'
+        marker = '<section id="templates">'
+        assert html.count(marker)==1
+        html = html.replace(marker,panel+marker,1)
+        path.write_text(html,encoding='utf-8')
+        changed.add(ORIGIN+route)
+    # Connect selected official song pages to the same existing creator guide.
+    for title, story, *_ in choices:
+        path = destination/story.strip('/')/'index.html'
+        html = path.read_text(encoding='utf-8')
+        ko = story.startswith('/songs/')
+        link = '/create/#creator-picks' if ko else '/en/create/#creator-picks'
+        section = ('<section data-creator-path><h2>'+('영상 창작자를 위한 음악 아이디어' if ko else 'Music ideas for video creators')+
+                   '</h2><p>'+network_link(link,'영상 소재별 추천곡과 이용 안내' if ko else 'Explore creator music ideas and platform-use guidance')+'</p></section>')
+        assert html.count('</main>')==1 and 'data-creator-path' not in html
+        path.write_text(html.replace('</main>',section+'</main>',1),encoding='utf-8')
+        changed.add(ORIGIN+story)
+    # Japanese listeners can find the English guide without claiming a Japanese version.
+    route = '/ja/'
+    path = destination/'ja/index.html'
+    html = path.read_text(encoding='utf-8')
+    panel = '<section data-creator-path><h2>動画クリエイター向け</h2><p><a href="/en/create/#creator-picks">映像の雰囲気に合う曲と利用上の注意（英語）</a></p></section>'
+    assert html.count('</main>')==1 and 'data-creator-path' not in html
+    path.write_text(html.replace('</main>',panel+'</main>',1),encoding='utf-8')
+    changed.add(ORIGIN+route)
+    llms = destination/'llms.txt'
+    original = llms.read_text(encoding='utf-8')
+    assert '#creator-picks' not in original
+    llms.write_text(original+'\n## Creator music discovery\n'
+                    '- [English creator music ideas]('+ORIGIN+'/en/create/#creator-picks) and '
+                    '[Korean creator music ideas]('+ORIGIN+'/create/#creator-picks): four editorial video-use ideas, official listening links and platform-use guidance. No separate licence is granted.\n',encoding='utf-8')
+    sm=ET.parse(destination/'sitemap.xml')
+    ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    updated=set()
+    for item in sm.getroot():
+        loc=item.findtext(ns+'loc')
+        if loc in changed:
+            last=item.find(ns+'lastmod')
+            if last is None:last=ET.SubElement(item,ns+'lastmod')
+            last.text=checked
+            updated.add(loc)
+    assert updated==changed
+    sm.write(destination/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    print(f'PASS CREATOR DISCOVERY: four public videos, two new credit choices, two existing creator pages, five cross-links; {len(changed)} existing canonical pages; no additional licensing or URLs.')
+
+expand_creator_discovery(DESTINATION)
+
+
 final_seo_gate(DESTINATION)
