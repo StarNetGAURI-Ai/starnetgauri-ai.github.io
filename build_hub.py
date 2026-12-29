@@ -39,6 +39,90 @@ with ZipFile('music-site.zip') as archive:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
+
+# The former introduction playlist no longer exists. Repair only its exact URL
+# and associated copy in the extracted snapshot before localized pages are built.
+# WORLD POP was verified as a public playlist on the official channel on 2026-12-29.
+_start_playlist_replacements = [
+    [
+        "https://www.youtube.com/playlist?list=PLFhDbFC5KlZ0",
+        "https://www.youtube.com/playlist?list=PLZPFJGY-nsiU"
+    ],
+    [
+        "Start here: five original songs",
+        "WORLD POP | Global Music by StarNet Gauri"
+    ],
+    [
+        "New to StarNet Gauri? Meet five original songs, from reflection to a burst of K-pop energy.",
+        "Discover StarNet Gauri’s official global playlist, with original songs in different languages and moods."
+    ],
+    [
+        "처음 만나는 StarNet가우리 · 대표곡 5곡",
+        "WORLD POP | StarNet가우리 글로벌 음악"
+    ],
+    [
+        "처음 만나는 StarNet가우리",
+        "WORLD POP | StarNet가우리 글로벌 음악"
+    ],
+    [
+        "어디서 시작할지 모르겠다면. 서로 다른 마음을 담은 다섯 곡을 한자리에서 만나봐.",
+        "여러 언어와 감정의 오리지널 음악을 담은 StarNet가우리 공식 글로벌 재생목록이야."
+    ],
+    [
+        "Start with five songs",
+        "Listen to WORLD POP"
+    ],
+    [
+        "처음이라면, 대표곡 5곡",
+        "처음이라면, WORLD POP"
+    ],
+    [
+        "The existing five-song introduction playlist below offers other moods and musical starting points; its track selection is separate from the three recordings featured on this guide.",
+        "The official WORLD POP playlist below offers other moods and musical starting points. The three recordings in this guide are individually linked above."
+    ],
+    [
+        "The five-song introduction below offers other moods when you are ready for a change.",
+        "The WORLD POP playlist below offers other moods when you are ready for a change."
+    ],
+    [
+        "Play the five-song introduction",
+        "Play WORLD POP"
+    ],
+    [
+        "아래의 기존 다섯 곡 소개 재생목록에서 또 다른 시작점을 고를 수 있어. 이 페이지의 세 곡 선택과 재생목록의 수록곡은 각각의 소개를 확인해줘.",
+        "아래의 WORLD POP 재생목록에서 또 다른 시작점을 고를 수 있어. 이 페이지의 세 곡은 위의 개별 링크에서 감상할 수 있어."
+    ],
+    [
+        "대표곡 다섯 곡을 한자리에서 들을 수 있어.",
+        "WORLD POP에서 여러 언어의 오리지널 음악을 이어 들을 수 있어."
+    ],
+    [
+        "대표곡 5곡 이어 듣기",
+        "WORLD POP 이어 듣기"
+    ],
+    [
+        "Keep listening: five original songs to introduce StarNet Gauri.",
+        "Keep listening: explore WORLD POP, StarNet Gauri’s official global playlist."
+    ],
+    [
+        "대표곡 이어 듣기 · Play the playlist",
+        "WORLD POP 이어 듣기 · Play the playlist"
+    ]
+]
+_start_playlist_old = _start_playlist_replacements[0][0]
+_start_playlist_fixed = 0
+for _start_file in DESTINATION.rglob('*'):
+    if not _start_file.is_file() or _start_file.suffix not in ('.html', '.json'):
+        continue
+    _start_text = _start_file.read_text(encoding='utf-8')
+    if _start_playlist_old not in _start_text:
+        continue
+    for _before, _after in _start_playlist_replacements:
+        _start_text = _start_text.replace(_before, _after)
+    _start_file.write_text(_start_text, encoding='utf-8')
+    _start_playlist_fixed += 1
+assert _start_playlist_fixed == 15, _start_playlist_fixed
+
 # Keep Naver's original ownership file available after every snapshot export.
 shutil.copyfile(NAVER_OWNERSHIP_FILE, DESTINATION / NAVER_OWNERSHIP_FILE)
 

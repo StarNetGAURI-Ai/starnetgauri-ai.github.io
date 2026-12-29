@@ -1,6 +1,6 @@
 {
   "apiVersion": "1.1",
-  "metadataUpdatedOn": "2026-12-03",
+  "metadataUpdatedOn": "2026-12-29",
   "publisher": "StarNet가우리",
   "website": "https://starnetgauri-ai.github.io/",
   "rights": "© 2026 StarNet가우리. All Rights Reserved.",
@@ -8,14 +8,14 @@
     {
       "id": "start",
       "title": {
-        "ko": "처음 만나는 StarNet가우리",
-        "en": "Start here: five original songs"
+        "ko": "WORLD POP | StarNet가우리 글로벌 음악",
+        "en": "WORLD POP | Global Music by StarNet Gauri"
       },
       "description": {
-        "ko": "어디서 시작할지 모르겠다면. 서로 다른 마음을 담은 다섯 곡을 한자리에서 만나봐.",
-        "en": "New to StarNet Gauri? Meet five original songs, from reflection to a burst of K-pop energy."
+        "ko": "여러 언어와 감정의 오리지널 음악을 담은 StarNet가우리 공식 글로벌 재생목록이야.",
+        "en": "Discover StarNet Gauri’s official global playlist, with original songs in different languages and moods."
       },
-      "listenUrl": "https://www.youtube.com/playlist?list=PLFhDbFC5KlZ0"
+      "listenUrl": "https://www.youtube.com/playlist?list=PLZPFJGY-nsiU"
     },
     {
       "id": "kpop",

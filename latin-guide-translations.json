@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-29",
   "source_units": [
     {
       "id": "l001",
@@ -535,11 +535,11 @@
     },
     {
       "id": "l134",
-      "text": "Begin with the story behind LOVE YOUR FATE if regret is what brought you here. Continue to Still Here when a modest next step feels more honest than a dramatic reinvention. The five-song introduction below offers other moods when you are ready for a change."
+      "text": "Begin with the story behind LOVE YOUR FATE if regret is what brought you here. Continue to Still Here when a modest next step feels more honest than a dramatic reinvention. The WORLD POP playlist below offers other moods when you are ready for a change."
     },
     {
       "id": "l135",
-      "text": "Play the five-song introduction"
+      "text": "Play WORLD POP"
     },
     {
       "id": "l136",
@@ -831,7 +831,7 @@
     },
     {
       "id": "l208",
-      "text": "Begin with whichever of the three stories feels closest to you. The existing five-song introduction playlist below offers other moods and musical starting points; its track selection is separate from the three recordings featured on this guide."
+      "text": "Begin with whichever of the three stories feels closest to you. The official WORLD POP playlist below offers other moods and musical starting points. The three recordings in this guide are individually linked above."
     },
     {
       "id": "l209",
@@ -977,8 +977,8 @@
       "l131": "LOVE YOUR FATE",
       "l132": "Inspirada en la idea de amor fati de Nietzsche, esta canción explora la aceptación de una vida que incluye dolor, fracaso y cicatrices. Su énfasis está en abrazar tu propia historia.",
       "l133": "Sigue escuchando a tu propio ritmo",
-      "l134": "Empieza con la historia de LOVE YOUR FATE si el arrepentimiento te trajo hasta aquí. Sigue con Still Here cuando un pequeño paso parezca más honesto que una reinvención radical. La playlist de presentación de cinco canciones que aparece abajo ofrece otros estados de ánimo cuando quieras un cambio.",
-      "l135": "Reproduce la presentación de cinco canciones",
+      "l134": "Empieza con la historia de LOVE YOUR FATE si el arrepentimiento te trajo hasta aquí. Sigue con Still Here cuando un pequeño paso parezca más honesto que una reinvención radical. La playlist WORLD POP de abajo ofrece otros estados de ánimo cuando quieras un cambio.",
+      "l135": "Reproduce WORLD POP",
       "l136": "¿Qué canción puedo probar si sigo lamentando decisiones del pasado?",
       "l137": "Empieza con LOVE YOUR FATE y su tema de aceptar tu propia historia. Still Here ofrece una segunda opción para cuando quieras enfocarte en estar presente hoy.",
       "l138": "K-pop para bailar y levantar el ánimo | StarNet Gauri",
@@ -1051,7 +1051,7 @@
       "l205": "«Original Soundtrack» es la denominación que se usa aquí para presentar la música original de StarNet Gauri. Estas selecciones ofrecen distintos puntos de partida emocionales para quienes descubren el proyecto por primera vez.",
       "l206": "Elige WHAT REMAINS o THE LAST CONFESSION para empezar con una canción en inglés. Prueba No Need To Prove si buscas hip-hop coreano. Cada opción enlaza a su grabación oficial en YouTube y a su propia página de canción.",
       "l207": "Explora otra parte del proyecto",
-      "l208": "Empieza con la historia de las tres que sientas más cercana. La playlist de presentación de cinco canciones que aparece abajo ofrece otros estados de ánimo y puntos de partida musicales; su selección de temas es independiente de las tres grabaciones destacadas en esta guía.",
+      "l208": "Empieza con la historia de las tres que sientas más cercana. La playlist oficial WORLD POP de abajo ofrece otros estados de ánimo y puntos de partida musicales. Las tres grabaciones de esta guía tienen enlaces individuales arriba.",
       "l209": "¿Dónde puedo consultar cómo se crean las letras y las voces?",
       "l210": "Los créditos de producción aparecen aquí y en las páginas de cada canción. Gauri desarrolla las letras y la dirección creativa con ChatGPT; las grabaciones y las voces se generan con Suno."
     },
@@ -1189,8 +1189,8 @@
       "l131": "LOVE YOUR FATE",
       "l132": "Inspirada na ideia de amor fati de Nietzsche, esta música explora a aceitação de uma vida que inclui dor, fracasso e cicatrizes. O foco está em abraçar a própria história.",
       "l133": "Continue ouvindo no seu ritmo",
-      "l134": "Comece pela história de LOVE YOUR FATE se foi o arrependimento que trouxe você até aqui. Continue com Still Here quando um pequeno próximo passo parecer mais sincero do que uma reinvenção radical. A apresentação de cinco músicas abaixo oferece outros climas para quando você quiser mudar.",
-      "l135": "Ouça a apresentação de cinco músicas",
+      "l134": "Comece pela história de LOVE YOUR FATE se foi o arrependimento que trouxe você até aqui. Continue com Still Here quando um pequeno próximo passo parecer mais sincero do que uma reinvenção radical. A playlist WORLD POP abaixo oferece outros climas para quando você quiser mudar.",
+      "l135": "Ouça WORLD POP",
       "l136": "Que música experimentar quando não paro de me arrepender de escolhas antigas?",
       "l137": "Comece com LOVE YOUR FATE e seu tema de aceitar a própria história. Still Here oferece uma segunda opção para ouvir quando você quer se concentrar em estar presente hoje.",
       "l138": "K-pop para dançar e se sentir bem | StarNet Gauri",
@@ -1263,7 +1263,7 @@
       "l205": "Original Soundtrack é a forma como a música autoral de StarNet Gauri é apresentada aqui. Estas seleções oferecem diferentes pontos de partida emocionais para quem está descobrindo o projeto pela primeira vez.",
       "l206": "Escolha WHAT REMAINS ou THE LAST CONFESSION para começar com uma música em inglês. Experimente No Need To Prove para ouvir hip-hop coreano. Cada seleção tem links para sua gravação oficial no YouTube e para a página da própria música.",
       "l207": "Explore outra parte do projeto",
-      "l208": "Comece pela história, entre as três, que mais se aproxima de você. A playlist de apresentação com cinco músicas já existente abaixo oferece outros climas e pontos de partida musicais; sua seleção de faixas é separada das três gravações destacadas neste guia.",
+      "l208": "Comece pela história, entre as três, que mais se aproxima de você. A playlist oficial WORLD POP abaixo oferece outros climas e pontos de partida musicais. As três gravações deste guia têm links individuais acima.",
       "l209": "Onde posso conferir como as letras e os vocais são feitos?",
       "l210": "Os créditos de produção aparecem aqui e nas páginas individuais das músicas. As letras e a direção criativa são desenvolvidas por Gauri com o ChatGPT; as gravações e os vocais são gerados com o Suno."
     },
@@ -1401,8 +1401,8 @@
       "l131": "LOVE YOUR FATE",
       "l132": "تستوحي الأغنية فكرة نيتشه «حبّ القدر»، وتتناول تقبّل حياة فيها الألم والفشل والندوب. محور القصة هو احتضان حكايتك كما هي.",
       "l133": "واصل الاستماع على مهل",
-      "l134": "ابدأ بقصة LOVE YOUR FATE إذا جاء بك الندم. ثم انتقل إلى Still Here عندما تبدو الخطوة الصغيرة أصدق من تغيير كبير. تقترح قائمة التعريف ذات الأغاني الخمس أدناه أجواء أخرى حين تريد التغيير.",
-      "l135": "شغّل قائمة التعريف ذات الأغاني الخمس",
+      "l134": "ابدأ بقصة LOVE YOUR FATE إذا جاء بك الندم. ثم انتقل إلى Still Here عندما تبدو الخطوة الصغيرة أصدق من تغيير كبير. تقترح قائمة WORLD POP أدناه أجواء أخرى حين تريد التغيير.",
+      "l135": "شغّل WORLD POP",
       "l136": "أي أغنية أجرّب عندما أندم باستمرار على اختيارات قديمة؟",
       "l137": "ابدأ بأغنية LOVE YOUR FATE وفكرتها عن تقبّل حكايتك. وتمنحك Still Here محطة ثانية عندما تريد التركيز على حضورك اليوم.",
       "l138": "موسيقى كيبوب راقصة لتغيير المزاج | StarNet Gauri",
@@ -1475,7 +1475,7 @@
       "l205": "Original Soundtrack هي العبارة المستخدمة هنا لتقديم موسيقى StarNet Gauri الأصلية. تمنح هذه الاختيارات بدايات شعورية مختلفة لمن يكتشف المشروع للمرة الأولى.",
       "l206": "اختر WHAT REMAINS أو THE LAST CONFESSION لتبدأ بأغنية بالإنجليزية. وجرّب No Need To Prove للهيب هوب الكوري. يقود كل اختيار إلى تسجيل YouTube الرسمي وصفحة الأغنية.",
       "l207": "اكتشف جانباً آخر من المشروع",
-      "l208": "ابدأ بالقصة الأقرب إليك من بين القصص الثلاث. تقترح قائمة التعريف الحالية ذات الأغاني الخمس أدناه أجواء وبدايات أخرى؛ وتختلف أغانيها عن التسجيلات الثلاثة المعروضة في هذا الدليل.",
+      "l208": "ابدأ بالقصة الأقرب إليك من بين القصص الثلاث. تقترح قائمة WORLD POP الرسمية أدناه أجواء وبدايات موسيقية أخرى. روابط التسجيلات الثلاثة في هذا الدليل موجودة أعلاه.",
       "l209": "أين أجد معلومات عن كتابة الكلمات وتوليد الأصوات؟",
       "l210": "ترد معلومات الإنتاج هنا وفي صفحات الأغاني. يطوّر Gauri الكلمات والتوجيه الإبداعي مع ChatGPT، وتُولّد التسجيلات والأصوات الغنائية باستخدام Suno."
     }
