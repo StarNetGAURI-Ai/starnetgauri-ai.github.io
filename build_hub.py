@@ -2718,4 +2718,65 @@ def add_last_breath_standing(destination):
 add_last_breath_standing(DESTINATION)
 
 
+# Verified, artist-submitted Rob Milo release listing (not an editorial recommendation).
+def add_rob_milo_release_listing(destination):
+    source = 'https://robmilo.com/new-music/starnet-gauri-chanson-de-l-ancien-palais/'
+    watch = 'https://www.youtube.com/watch?v=hyNI1BYcfac'
+    official = ORIGIN + '/en/songs/chanson-de-l-ancien-palais/'
+    date = '2026-12-25'
+    observed = '2026-12-31'
+    title = "Chanson de l'ancien palais"
+    path = destination / 'api/v1/coverage.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    assert not any(e['sourceUrl'] == source for e in data['entries'])
+    data['entries'].append({
+        'type': 'submittedReleaseListing', 'publisher': 'Rob Milo',
+        'title': title, 'publishedOn': date, 'observedOn': observed,
+        'sourceUrl': source, 'officialUrl': official, 'officialVideoUrl': watch,
+        'scope': 'Artist-submitted release listing in New music, week of 25 December 2026. The publisher explicitly states that these listings are not recommendations and do not affect its chart. No review score, listener count, ranking or rights grant is inferred.'
+    })
+    data['observedOn'] = observed
+    write_public_json(path, data)
+    texts = {
+        'ko': ('공개 음악 소개', 'Rob Milo의 2026년 12월 25일 발매 소개에 수록되었습니다. 아티스트가 제출한 공개 음악 목록으로, 매체의 추천이나 차트 순위가 아닙니다.', 'Rob Milo 곡 소개'),
+        'en': ('Public release listing', 'Listed in Rob Milo’s New music for the week of December 25, 2026. This is an artist-submitted listing, not an editorial recommendation or chart placing.', 'Read the Rob Milo listing'),
+        'fr': ('Présentation publique du titre', 'Le titre figure dans la liste New music de Rob Milo du 25 décembre 2026. Il s’agit d’une présentation soumise par l’artiste, et non d’une recommandation éditoriale ou d’un classement.', 'Voir la présentation chez Rob Milo')
+    }
+    routes = [('/songs/chanson-de-l-ancien-palais/', 'ko'),
+              ('/en/songs/chanson-de-l-ancien-palais/', 'en'),
+              ('/fr/songs/chanson-de-l-ancien-palais/', 'fr'),
+              ('/press/', 'en')]
+    for route, lang in routes:
+        page = destination / route.strip('/') / 'index.html'
+        markup = page.read_text(encoding='utf-8')
+        assert markup.count('</main>') == 1 and source not in markup
+        heading, description, label = texts[lang]
+        section = ('<section id="rob-milo-release-listing"><h2>' + escape(heading) +
+                   '</h2><p>' + escape(title) + ' · ' + escape(description) +
+                   '</p><p><a href="' + escape(source, quote=True) + '">' +
+                   escape(label) + '</a></p></section>')
+        page.write_text(markup.replace('</main>', section + '</main>', 1), encoding='utf-8')
+    llms = destination / 'llms.txt'
+    with llms.open('a', encoding='utf-8') as guide:
+        guide.write("\n## Public release listing (observed 2026-12-31)\n\n"
+                    f"- [Rob Milo — {title}]({source}) · 2026-12-25, artist-submitted New music listing (not an editorial recommendation or chart). [Official song page]({official}) | [Official YouTube video]({watch}).\n")
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    sitemap = ET.parse(destination / 'sitemap.xml')
+    changed = {ORIGIN + route for route, lang in routes}
+    found = set()
+    for item in sitemap.getroot():
+        url = item.findtext(ns + 'loc')
+        if url in changed:
+            last = item.find(ns + 'lastmod')
+            if last is None:
+                last = ET.SubElement(item, ns + 'lastmod')
+            last.text = observed
+            found.add(url)
+    assert found == changed
+    sitemap.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    print('PASS Rob Milo: verified artist-submitted listing; 3 song language pages, press, coverage API and llms.txt, no new canonical URLs or endorsement claims.')
+
+add_rob_milo_release_listing(DESTINATION)
+
+
 final_seo_gate(DESTINATION)
