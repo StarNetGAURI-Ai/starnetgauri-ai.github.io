@@ -2672,7 +2672,26 @@ def add_last_breath_standing(destination):
         d=copy[lang]; story=ko if lang=='ko' else en
         section=f'<section class="about" id="last-breath-standing-discovery"><h2><a href="{story}">{title} — {escape(d["subtitle"])}</a></h2><p>{escape(d["intro"])}</p><p><a href="{story}">{d["discovery"]}</a> · <a href="{watch}" target="_blank" rel="noopener">YouTube</a></p></section>'
         assert markup.count('</main>')==1 and 'id="last-breath-standing-discovery"' not in markup,route
-        target.write_text(markup.replace('</main>',section+'</main>',1),encoding='utf-8')
+        markup=markup.replace('</main>',section+'</main>',1)
+        if route in ('/songs/','/en/songs/'):
+            def add_recording_to_catalog(match):
+                data=json.loads(match.group(2))
+                for node in data.get('@graph',[data]):
+                    if node.get('@type') != 'CollectionPage':
+                        continue
+                    listing=node.get('mainEntity',{})
+                    if listing.get('@type') != 'ItemList':
+                        continue
+                    items=listing.setdefault('itemListElement',[])
+                    song_url=ORIGIN+story
+                    if not any(item.get('url')==song_url for item in items):
+                        items.append({'@type':'ListItem','position':len(items)+1,
+                                      'name':title,'url':song_url})
+                    listing['numberOfItems']=len(items)
+                return match.group(1)+json.dumps(data,ensure_ascii=False)+match.group(3)
+            markup=re.sub(r"""(<script[^>]*type=["']application/ld[+]json["'][^>]*>)(.*?)(</script>)""",
+                          add_recording_to_catalog,markup,flags=re.S)
+        target.write_text(markup,encoding='utf-8')
         changed.add(ORIGIN+route)
     graph_path=destination/'api/v1/graph.json'
     graph=json.loads(graph_path.read_text(encoding='utf-8'))
